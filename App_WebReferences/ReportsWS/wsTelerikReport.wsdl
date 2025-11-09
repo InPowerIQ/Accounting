@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="RunTelerikReport">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="dbUserID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="dbName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="dbPassword" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="RptSource" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="reportName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="paramList" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="destFileFormat" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RunTelerikReportResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RunTelerikReportResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RunBOTelerikReport">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="reportName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="paramList" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="destFileName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="destFileFormat" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RunBOTelerikReportResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RunBOTelerikReportResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetServerCurrentDate">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetServerCurrentDateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="GetServerCurrentDateResult" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetServerPath">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetServerPathResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetServerPathResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="RunTelerikReportSoapIn">
+    <wsdl:part name="parameters" element="tns:RunTelerikReport" />
+  </wsdl:message>
+  <wsdl:message name="RunTelerikReportSoapOut">
+    <wsdl:part name="parameters" element="tns:RunTelerikReportResponse" />
+  </wsdl:message>
+  <wsdl:message name="RunBOTelerikReportSoapIn">
+    <wsdl:part name="parameters" element="tns:RunBOTelerikReport" />
+  </wsdl:message>
+  <wsdl:message name="RunBOTelerikReportSoapOut">
+    <wsdl:part name="parameters" element="tns:RunBOTelerikReportResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetServerCurrentDateSoapIn">
+    <wsdl:part name="parameters" element="tns:GetServerCurrentDate" />
+  </wsdl:message>
+  <wsdl:message name="GetServerCurrentDateSoapOut">
+    <wsdl:part name="parameters" element="tns:GetServerCurrentDateResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetServerPathSoapIn">
+    <wsdl:part name="parameters" element="tns:GetServerPath" />
+  </wsdl:message>
+  <wsdl:message name="GetServerPathSoapOut">
+    <wsdl:part name="parameters" element="tns:GetServerPathResponse" />
+  </wsdl:message>
+  <wsdl:portType name="wsTelerikReportSoap">
+    <wsdl:operation name="RunTelerikReport">
+      <wsdl:input message="tns:RunTelerikReportSoapIn" />
+      <wsdl:output message="tns:RunTelerikReportSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RunBOTelerikReport">
+      <wsdl:input message="tns:RunBOTelerikReportSoapIn" />
+      <wsdl:output message="tns:RunBOTelerikReportSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServerCurrentDate">
+      <wsdl:input message="tns:GetServerCurrentDateSoapIn" />
+      <wsdl:output message="tns:GetServerCurrentDateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServerPath">
+      <wsdl:input message="tns:GetServerPathSoapIn" />
+      <wsdl:output message="tns:GetServerPathSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="wsTelerikReportSoap" type="tns:wsTelerikReportSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="RunTelerikReport">
+      <soap:operation soapAction="http://tempuri.org/RunTelerikReport" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RunBOTelerikReport">
+      <soap:operation soapAction="http://tempuri.org/RunBOTelerikReport" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServerCurrentDate">
+      <soap:operation soapAction="http://tempuri.org/GetServerCurrentDate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServerPath">
+      <soap:operation soapAction="http://tempuri.org/GetServerPath" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="wsTelerikReportSoap12" type="tns:wsTelerikReportSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="RunTelerikReport">
+      <soap12:operation soapAction="http://tempuri.org/RunTelerikReport" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RunBOTelerikReport">
+      <soap12:operation soapAction="http://tempuri.org/RunBOTelerikReport" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServerCurrentDate">
+      <soap12:operation soapAction="http://tempuri.org/GetServerCurrentDate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServerPath">
+      <soap12:operation soapAction="http://tempuri.org/GetServerPath" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="wsTelerikReport">
+    <wsdl:port name="wsTelerikReportSoap" binding="tns:wsTelerikReportSoap">
+      <soap:address location="http://reportscld.inpoweriq.com/wsTelerikReport.asmx" />
+    </wsdl:port>
+    <wsdl:port name="wsTelerikReportSoap12" binding="tns:wsTelerikReportSoap12">
+      <soap12:address location="http://reportscld.inpoweriq.com/wsTelerikReport.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

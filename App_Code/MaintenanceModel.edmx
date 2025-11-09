@@ -1,0 +1,2690 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="MaintenanceModel.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="11.2" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="MaintenanceModelStoreContainer">
+          <EntitySet Name="ACCNT_TYPES" EntityType="MaintenanceModel.Store.ACCNT_TYPES" store:Type="Tables" Schema="ACC4" />
+          <EntitySet Name="ACCOUNT_MENU_ACCESS" EntityType="MaintenanceModel.Store.ACCOUNT_MENU_ACCESS" store:Type="Tables" Schema="ACC4" />
+          <EntitySet Name="ACCOUNT_NAMES" EntityType="MaintenanceModel.Store.ACCOUNT_NAMES" store:Type="Tables" Schema="ACC4" />
+          <EntitySet Name="ACCOUNTING_MENUS" EntityType="MaintenanceModel.Store.ACCOUNTING_MENUS" store:Type="Tables" Schema="ACC4" />
+          <EntitySet Name="ACCOUNTS" EntityType="MaintenanceModel.Store.ACCOUNTS" store:Type="Tables" Schema="ACC4" />
+          <EntitySet Name="ATTACHMENT_TYPES" EntityType="MaintenanceModel.Store.ATTACHMENT_TYPES" store:Type="Tables" Schema="ACC4" />
+          <EntitySet Name="BANK_ACCOUNTS" EntityType="MaintenanceModel.Store.BANK_ACCOUNTS" store:Type="Tables" Schema="ACC4" />
+          <EntitySet Name="BILL_DETAILS" EntityType="MaintenanceModel.Store.BILL_DETAILS" store:Type="Tables" Schema="ACC4" />
+          <EntitySet Name="BILLS" EntityType="MaintenanceModel.Store.BILLS" store:Type="Tables" Schema="ACC4" />
+          <EntitySet Name="CHK_REGS" EntityType="MaintenanceModel.Store.CHK_REGS" store:Type="Tables" Schema="ACC4" />
+          <EntitySet Name="ECS_INTERFACE_ERRORS" EntityType="MaintenanceModel.Store.ECS_INTERFACE_ERRORS" store:Type="Tables" Schema="ACC4" />
+          <EntitySet Name="GL_PERIODS" EntityType="MaintenanceModel.Store.GL_PERIODS" store:Type="Tables" Schema="ACC4" />
+          <EntitySet Name="GL_REPORT_GROUP_USAGES" EntityType="MaintenanceModel.Store.GL_REPORT_GROUP_USAGES" store:Type="Tables" Schema="ACC4" />
+          <EntitySet Name="GL_REPORT_GROUPS" EntityType="MaintenanceModel.Store.GL_REPORT_GROUPS" store:Type="Tables" Schema="ACC4" />
+          <EntitySet Name="GL_REPORTS" EntityType="MaintenanceModel.Store.GL_REPORTS" store:Type="Tables" Schema="ACC4" />
+          <EntitySet Name="GLS" EntityType="MaintenanceModel.Store.GLS" store:Type="Tables" Schema="ACC4" />
+          <EntitySet Name="NAMED_ACCOUNTS" EntityType="MaintenanceModel.Store.NAMED_ACCOUNTS" store:Type="Tables" Schema="ACC4" />
+          <EntitySet Name="PARTIES" EntityType="MaintenanceModel.Store.PARTIES" store:Type="Tables" Schema="ACC4" />
+          <EntitySet Name="PARTY_TYPES" EntityType="MaintenanceModel.Store.PARTY_TYPES" store:Type="Tables" Schema="ACC4" />
+          <EntitySet Name="PARTY_USAGES" EntityType="MaintenanceModel.Store.PARTY_USAGES" store:Type="Tables" Schema="ACC4" />
+          <EntitySet Name="PAYMENTS" EntityType="MaintenanceModel.Store.PAYMENTS" store:Type="Tables" Schema="ACC4" />
+          <EntitySet Name="RECEIPTS" EntityType="MaintenanceModel.Store.RECEIPTS" store:Type="Tables" Schema="ACC4" />
+          <EntitySet Name="RECONCILIATIONS" EntityType="MaintenanceModel.Store.RECONCILIATIONS" store:Type="Tables" Schema="ACC4" />
+          <AssociationSet Name="ACC_ACC_TYP_FK" Association="MaintenanceModel.Store.ACC_ACC_TYP_FK">
+            <End Role="ACCNT_TYPES" EntitySet="ACCNT_TYPES" />
+            <End Role="ACCOUNTS" EntitySet="ACCOUNTS" />
+          </AssociationSet>
+          <AssociationSet Name="AM_AM_FK" Association="MaintenanceModel.Store.AM_AM_FK">
+            <End Role="ACCOUNTING_MENUS" EntitySet="ACCOUNTING_MENUS" />
+            <End Role="ACCOUNTING_MENUS1" EntitySet="ACCOUNTING_MENUS" />
+          </AssociationSet>
+          <AssociationSet Name="AMA_AM_FK" Association="MaintenanceModel.Store.AMA_AM_FK">
+            <End Role="ACCOUNTING_MENUS" EntitySet="ACCOUNTING_MENUS" />
+            <End Role="ACCOUNT_MENU_ACCESS" EntitySet="ACCOUNT_MENU_ACCESS" />
+          </AssociationSet>
+          <AssociationSet Name="BIL_ACC_FK" Association="MaintenanceModel.Store.BIL_ACC_FK">
+            <End Role="ACCOUNTS" EntitySet="ACCOUNTS" />
+            <End Role="BILLS" EntitySet="BILLS" />
+          </AssociationSet>
+          <AssociationSet Name="BIL_DET_ACC_FK" Association="MaintenanceModel.Store.BIL_DET_ACC_FK">
+            <End Role="ACCOUNTS" EntitySet="ACCOUNTS" />
+            <End Role="BILL_DETAILS" EntitySet="BILL_DETAILS" />
+          </AssociationSet>
+          <AssociationSet Name="BIL_DET_BIL_FK" Association="MaintenanceModel.Store.BIL_DET_BIL_FK">
+            <End Role="BILLS" EntitySet="BILLS" />
+            <End Role="BILL_DETAILS" EntitySet="BILL_DETAILS" />
+          </AssociationSet>
+          <AssociationSet Name="BIL_PTY_FK" Association="MaintenanceModel.Store.BIL_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="BILLS" EntitySet="BILLS" />
+          </AssociationSet>
+          <AssociationSet Name="CKR_BNK_ACC_FK" Association="MaintenanceModel.Store.CKR_BNK_ACC_FK">
+            <End Role="BANK_ACCOUNTS" EntitySet="BANK_ACCOUNTS" />
+            <End Role="CHK_REGS" EntitySet="CHK_REGS" />
+          </AssociationSet>
+          <AssociationSet Name="CKR_PTY_FK" Association="MaintenanceModel.Store.CKR_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="CHK_REGS" EntitySet="CHK_REGS" />
+          </AssociationSet>
+          <AssociationSet Name="CKR_RCNCL_FK" Association="MaintenanceModel.Store.CKR_RCNCL_FK">
+            <End Role="RECONCILIATIONS" EntitySet="RECONCILIATIONS" />
+            <End Role="CHK_REGS" EntitySet="CHK_REGS" />
+          </AssociationSet>
+          <AssociationSet Name="GL_ACC_FK" Association="MaintenanceModel.Store.GL_ACC_FK">
+            <End Role="ACCOUNTS" EntitySet="ACCOUNTS" />
+            <End Role="GLS" EntitySet="GLS" />
+          </AssociationSet>
+          <AssociationSet Name="GL_BIL_DET_FK" Association="MaintenanceModel.Store.GL_BIL_DET_FK">
+            <End Role="BILL_DETAILS" EntitySet="BILL_DETAILS" />
+            <End Role="GLS" EntitySet="GLS" />
+          </AssociationSet>
+          <AssociationSet Name="GL_CKR_FK" Association="MaintenanceModel.Store.GL_CKR_FK">
+            <End Role="CHK_REGS" EntitySet="CHK_REGS" />
+            <End Role="GLS" EntitySet="GLS" />
+          </AssociationSet>
+          <AssociationSet Name="GL_REC_FK" Association="MaintenanceModel.Store.GL_REC_FK">
+            <End Role="RECEIPTS" EntitySet="RECEIPTS" />
+            <End Role="GLS" EntitySet="GLS" />
+          </AssociationSet>
+          <AssociationSet Name="NA_ACC_FK" Association="MaintenanceModel.Store.NA_ACC_FK">
+            <End Role="ACCOUNTS" EntitySet="ACCOUNTS" />
+            <End Role="NAMED_ACCOUNTS" EntitySet="NAMED_ACCOUNTS" />
+          </AssociationSet>
+          <AssociationSet Name="NA_AN_FK" Association="MaintenanceModel.Store.NA_AN_FK">
+            <End Role="ACCOUNT_NAMES" EntitySet="ACCOUNT_NAMES" />
+            <End Role="NAMED_ACCOUNTS" EntitySet="NAMED_ACCOUNTS" />
+          </AssociationSet>
+          <AssociationSet Name="PTY_ACC_FK" Association="MaintenanceModel.Store.PTY_ACC_FK">
+            <End Role="ACCOUNTS" EntitySet="ACCOUNTS" />
+            <End Role="PARTIES" EntitySet="PARTIES" />
+          </AssociationSet>
+          <AssociationSet Name="PTY_USG_PTY_FK" Association="MaintenanceModel.Store.PTY_USG_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PARTY_USAGES" EntitySet="PARTY_USAGES" />
+          </AssociationSet>
+          <AssociationSet Name="PTY_USG_PTY_TYP_FK" Association="MaintenanceModel.Store.PTY_USG_PTY_TYP_FK">
+            <End Role="PARTY_TYPES" EntitySet="PARTY_TYPES" />
+            <End Role="PARTY_USAGES" EntitySet="PARTY_USAGES" />
+          </AssociationSet>
+          <AssociationSet Name="PYM_BIL_APPLIED_MEMO_FK" Association="MaintenanceModel.Store.PYM_BIL_APPLIED_MEMO_FK">
+            <End Role="BILLS" EntitySet="BILLS" />
+            <End Role="PAYMENTS" EntitySet="PAYMENTS" />
+          </AssociationSet>
+          <AssociationSet Name="PYM_BIL_FK" Association="MaintenanceModel.Store.PYM_BIL_FK">
+            <End Role="BILLS" EntitySet="BILLS" />
+            <End Role="PAYMENTS" EntitySet="PAYMENTS" />
+          </AssociationSet>
+          <AssociationSet Name="PYM_BNK_ACC_FK" Association="MaintenanceModel.Store.PYM_BNK_ACC_FK">
+            <End Role="BANK_ACCOUNTS" EntitySet="BANK_ACCOUNTS" />
+            <End Role="PAYMENTS" EntitySet="PAYMENTS" />
+          </AssociationSet>
+          <AssociationSet Name="PYM_CKR_FK" Association="MaintenanceModel.Store.PYM_CKR_FK">
+            <End Role="CHK_REGS" EntitySet="CHK_REGS" />
+            <End Role="PAYMENTS" EntitySet="PAYMENTS" />
+          </AssociationSet>
+          <AssociationSet Name="PYM_REC_FK" Association="MaintenanceModel.Store.PYM_REC_FK">
+            <End Role="RECEIPTS" EntitySet="RECEIPTS" />
+            <End Role="PAYMENTS" EntitySet="PAYMENTS" />
+          </AssociationSet>
+          <AssociationSet Name="RCNCL_BNK_ACC_FK" Association="MaintenanceModel.Store.RCNCL_BNK_ACC_FK">
+            <End Role="BANK_ACCOUNTS" EntitySet="BANK_ACCOUNTS" />
+            <End Role="RECONCILIATIONS" EntitySet="RECONCILIATIONS" />
+          </AssociationSet>
+          <AssociationSet Name="REC_ACC_FK" Association="MaintenanceModel.Store.REC_ACC_FK">
+            <End Role="ACCOUNTS" EntitySet="ACCOUNTS" />
+            <End Role="RECEIPTS" EntitySet="RECEIPTS" />
+          </AssociationSet>
+          <AssociationSet Name="REC_CKR_FK" Association="MaintenanceModel.Store.REC_CKR_FK">
+            <End Role="CHK_REGS" EntitySet="CHK_REGS" />
+            <End Role="RECEIPTS" EntitySet="RECEIPTS" />
+          </AssociationSet>
+          <AssociationSet Name="REC_PTY_FK" Association="MaintenanceModel.Store.REC_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="RECEIPTS" EntitySet="RECEIPTS" />
+          </AssociationSet>
+          <AssociationSet Name="RG_RG_FK" Association="MaintenanceModel.Store.RG_RG_FK">
+            <End Role="GL_REPORT_GROUPS" EntitySet="GL_REPORT_GROUPS" />
+            <End Role="GL_REPORT_GROUPS1" EntitySet="GL_REPORT_GROUPS" />
+          </AssociationSet>
+          <AssociationSet Name="RG_RPT_FK" Association="MaintenanceModel.Store.RG_RPT_FK">
+            <End Role="GL_REPORTS" EntitySet="GL_REPORTS" />
+            <End Role="GL_REPORT_GROUPS" EntitySet="GL_REPORT_GROUPS" />
+          </AssociationSet>
+          <AssociationSet Name="RGU_ACC_TYP_FK" Association="MaintenanceModel.Store.RGU_ACC_TYP_FK">
+            <End Role="ACCNT_TYPES" EntitySet="ACCNT_TYPES" />
+            <End Role="GL_REPORT_GROUP_USAGES" EntitySet="GL_REPORT_GROUP_USAGES" />
+          </AssociationSet>
+          <AssociationSet Name="RGU_RG_FK" Association="MaintenanceModel.Store.RGU_RG_FK">
+            <End Role="GL_REPORT_GROUPS" EntitySet="GL_REPORT_GROUPS" />
+            <End Role="GL_REPORT_GROUP_USAGES" EntitySet="GL_REPORT_GROUP_USAGES" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="ACCNT_TYPES">
+          <Key>
+            <PropertyRef Name="ACC_TYP_ID" />
+          </Key>
+          <Property Name="ACC_TYP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ACC_TYP_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="CATEGORY" Type="varchar2" Nullable="false" MaxLength="16" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ACCOUNT_MENU_ACCESS">
+          <Key>
+            <PropertyRef Name="ACNT_MNU_ACC_ID" />
+          </Key>
+          <Property Name="ACNT_MNU_ACC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="GRANTED_ROLE" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="ACC_MNU_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ACCOUNT_NAMES">
+          <Key>
+            <PropertyRef Name="ACC_NAME_CODE" />
+          </Key>
+          <Property Name="ACC_NAME_CODE" Type="varchar2" Nullable="false" MaxLength="10" StoreGeneratedPattern="Identity" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ACCOUNTING_MENUS">
+          <Key>
+            <PropertyRef Name="ACC_MNU_ID" />
+          </Key>
+          <Property Name="ACC_MNU_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="MENU_NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="MENU_ACTION" Type="varchar2" MaxLength="128" />
+          <Property Name="NEED_SEPERATOR_BEFORE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="DISPLAY_SEQ" Type="number" Nullable="false" Precision="6" />
+          <Property Name="PARENT_ACC_MNU_ID" Type="number" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ACCOUNTS">
+          <Key>
+            <PropertyRef Name="ACC_ID" />
+          </Key>
+          <Property Name="ACC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ACC_TYP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ACC_NUM" Type="varchar2" Nullable="false" MaxLength="15" />
+          <Property Name="NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="EFF_DATE" Type="date" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ATTACHMENT_TYPES">
+          <Key>
+            <PropertyRef Name="ATT_TYP_ID" />
+          </Key>
+          <Property Name="ATT_TYP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ATT_TYP_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="SHOW_IN_HIERARCHY" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="BANK_ACCOUNTS">
+          <Key>
+            <PropertyRef Name="BNK_ACC_ID" />
+          </Key>
+          <Property Name="BNK_ACC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="BNK_ACC_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="BNK_ACC_NUM" Type="varchar2" MaxLength="40" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="BILL_DETAILS">
+          <Key>
+            <PropertyRef Name="BIL_DET_ID" />
+          </Key>
+          <Property Name="BIL_DET_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ACC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="BIL_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="LINE_NUM" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ITEM_CODE" Type="varchar2" MaxLength="10" />
+          <Property Name="ITEM_DESCRIPTION" Type="varchar2" MaxLength="80" />
+          <Property Name="QTY" Type="number" Nullable="false" Precision="12" Scale="4" />
+          <Property Name="PRICE" Type="number" Nullable="false" Precision="12" Scale="4" />
+          <Property Name="MEMO" Type="varchar2" MaxLength="80" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="BILLS">
+          <Key>
+            <PropertyRef Name="BIL_ID" />
+          </Key>
+          <Property Name="BIL_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="INV_NUM" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="BIL_TYPE" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="DATE_BILLED" Type="date" Nullable="false" />
+          <Property Name="DATE_DUE" Type="date" Nullable="false" />
+          <Property Name="PO_NUM" Type="varchar2" MaxLength="10" />
+          <Property Name="MEMO" Type="varchar2" MaxLength="40" />
+          <Property Name="ACC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="MEMO_TYPE" Type="varchar2" MaxLength="1" />
+          <Property Name="GL_DATE" Type="date" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CHK_REGS">
+          <Key>
+            <PropertyRef Name="CKR_ID" />
+          </Key>
+          <Property Name="CKR_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CKR_TYPE" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="CKR_DATE" Type="date" Nullable="false" />
+          <Property Name="PTY_ID" Type="number" Precision="10" />
+          <Property Name="DOC_NUM" Type="number" Precision="6" />
+          <Property Name="AMOUNT_CHK" Type="number" Precision="12" Scale="2" />
+          <Property Name="AMOUNT_DEP" Type="number" Precision="12" Scale="2" />
+          <Property Name="MEMO" Type="varchar2" MaxLength="40" />
+          <Property Name="CKR_BATCH" Type="number" Precision="10" />
+          <Property Name="BNK_ACC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="RCNCL_ID" Type="number" Precision="10" />
+          <Property Name="GL_DATE" Type="date" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ECS_INTERFACE_ERRORS">
+          <Key>
+            <PropertyRef Name="ERROR_CODE" />
+          </Key>
+          <Property Name="ERROR_CODE" Type="varchar2" Nullable="false" MaxLength="5" />
+          <Property Name="ERR_MSG" Type="varchar2" Nullable="false" MaxLength="80" />
+        </EntityType>
+        <EntityType Name="GL_PERIODS">
+          <Key>
+            <PropertyRef Name="GLP_ID" />
+          </Key>
+          <Property Name="GLP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="YEAR" Type="number" Nullable="false" Precision="4" />
+          <Property Name="QUARTER" Type="number" Nullable="false" Precision="1" />
+          <Property Name="MONTH" Type="number" Nullable="false" Precision="2" />
+          <Property Name="START_DATE" Type="date" Nullable="false" />
+          <Property Name="END_DATE" Type="date" Nullable="false" />
+          <Property Name="CLOSED_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="GL_REPORT_GROUP_USAGES">
+          <Key>
+            <PropertyRef Name="RGU_ID" />
+          </Key>
+          <Property Name="RGU_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="RG_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ACC_TYP_ID" Type="number" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="DISPLAY_SEQ" Type="number" Precision="10" />
+          <Property Name="DISPLAY_MULTIPLY_FACTOR" Type="number" Precision="10" Scale="3" />
+          <Property Name="AMT_CALC_FCT" Type="varchar2" MaxLength="250" />
+          <Property Name="DISPLAY_DESCRIPTION" Type="varchar2" MaxLength="60" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="TOTAL_MULTIPLY_FACTOR" Type="number" Precision="10" Scale="3" />
+        </EntityType>
+        <EntityType Name="GL_REPORT_GROUPS">
+          <Key>
+            <PropertyRef Name="RG_ID" />
+          </Key>
+          <Property Name="RG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="RPT_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="NAME" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="TOTAL_MULTIPLY_FACTOR" Type="number" Nullable="false" Precision="10" Scale="3" />
+          <Property Name="RG_ID_PARENT" Type="number" Precision="10" />
+          <Property Name="DISPLAY_SEQ" Type="number" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="DISPLAY_MULTIPLY_FACTOR" Type="number" Precision="10" Scale="3" />
+        </EntityType>
+        <EntityType Name="GL_REPORTS">
+          <Key>
+            <PropertyRef Name="RPT_ID" />
+          </Key>
+          <Property Name="RPT_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="NAME" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="TITLE" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="GLS">
+          <Key>
+            <PropertyRef Name="GL_ID" />
+          </Key>
+          <Property Name="GL_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ACC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="GL_TYPE" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="GL_DATE" Type="date" Nullable="false" />
+          <Property Name="CKR_ID" Type="number" Precision="10" />
+          <Property Name="ALT_ACCNT" Type="varchar2" MaxLength="10" />
+          <Property Name="AMOUNT_DB" Type="number" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="AMOUNT_CR" Type="number" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="MEMO" Type="varchar2" MaxLength="40" />
+          <Property Name="BIL_DET_ID" Type="number" Precision="10" />
+          <Property Name="RCP_ID" Type="number" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="NAMED_ACCOUNTS">
+          <Key>
+            <PropertyRef Name="NA_ID" />
+          </Key>
+          <Property Name="NA_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ACC_NAME_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="ACC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="OTHER_CRITERIA" Type="varchar2" MaxLength="30" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PARTIES">
+          <Key>
+            <PropertyRef Name="PTY_ID" />
+          </Key>
+          <Property Name="PTY_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PARTY_NUM" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="NAME_F" Type="varchar2" MaxLength="20" />
+          <Property Name="NAME_MI" Type="varchar2" MaxLength="1" />
+          <Property Name="CITY" Type="varchar2" MaxLength="15" />
+          <Property Name="ADDRESS" Type="varchar2" MaxLength="40" />
+          <Property Name="STATE" Type="varchar2" MaxLength="2" />
+          <Property Name="ZIP" Type="varchar2" MaxLength="5" />
+          <Property Name="ZIP_EXT" Type="varchar2" MaxLength="4" />
+          <Property Name="BIRTH_DATE" Type="date" />
+          <Property Name="PHONE_1" Type="varchar2" MaxLength="20" />
+          <Property Name="PHONE_2" Type="varchar2" MaxLength="20" />
+          <Property Name="PHONE_3" Type="varchar2" MaxLength="20" />
+          <Property Name="FAX" Type="varchar2" MaxLength="20" />
+          <Property Name="E_M" Type="varchar2" MaxLength="50" />
+          <Property Name="WEB" Type="varchar2" MaxLength="100" />
+          <Property Name="MEMO" Type="varchar2" MaxLength="80" />
+          <Property Name="GENDER" Type="varchar2" MaxLength="1" />
+          <Property Name="TITLE" Type="varchar2" MaxLength="10" />
+          <Property Name="ACC_ID" Type="number" Precision="10" />
+          <Property Name="SEND_1099_FLAG" Type="varchar2" MaxLength="1" />
+          <Property Name="ADDRESS_2" Type="varchar2" MaxLength="40" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="ADMITTED_FLAG" Type="varchar2" MaxLength="1" />
+          <Property Name="ACA_CLASS_ID" Type="number" Precision="10" />
+          <Property Name="GRD_YR_ID" Type="number" Precision="10" />
+          <Property Name="PARTY_ID_2" Type="varchar2" MaxLength="10" />
+          <Property Name="MIDDLE_NAME" Type="varchar2" MaxLength="20" />
+          <Property Name="PREFERRED_NAME" Type="varchar2" MaxLength="20" />
+          <Property Name="HONORIFIC" Type="varchar2" MaxLength="12" />
+          <Property Name="OTHER_NAME_1" Type="varchar2" MaxLength="20" />
+          <Property Name="OTHER_NAME_2" Type="varchar2" MaxLength="20" />
+          <Property Name="CK1" Type="varchar2" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="PARTY_TYPES">
+          <Key>
+            <PropertyRef Name="PTY_TYP_ID" />
+          </Key>
+          <Property Name="PTY_TYP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_TYP_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PARTY_USAGES">
+          <Key>
+            <PropertyRef Name="PTY_USG_ID" />
+          </Key>
+          <Property Name="PTY_USG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PTY_TYP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PTY_USG_MODIFIER" Type="varchar2" MaxLength="30" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PAYMENTS">
+          <Key>
+            <PropertyRef Name="PYM_ID" />
+          </Key>
+          <Property Name="PYM_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="BIL_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PYM_NUM" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PYM_TYPE" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PYM_DATE" Type="date" Nullable="false" />
+          <Property Name="AMOUNT" Type="number" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="CKR_ID" Type="number" Precision="10" />
+          <Property Name="DOC_NUM" Type="number" Precision="6" />
+          <Property Name="MEDIUM" Type="varchar2" MaxLength="2" />
+          <Property Name="PO_NUM" Type="varchar2" MaxLength="10" />
+          <Property Name="MEMO" Type="varchar2" MaxLength="40" />
+          <Property Name="BNK_ACC_ID" Type="number" Precision="10" />
+          <Property Name="BIL_ID_APPLIED_MEMO" Type="number" Precision="10" />
+          <Property Name="RCP_ID" Type="number" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="RECEIPTS">
+          <Key>
+            <PropertyRef Name="RCP_ID" />
+          </Key>
+          <Property Name="RCP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ACC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="RCP_DATE" Type="date" Nullable="false" />
+          <Property Name="MEDIUM" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DOC_NUM" Type="varchar2" MaxLength="20" />
+          <Property Name="AMOUNT" Type="number" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="CKR_ID" Type="number" Precision="10" />
+          <Property Name="MEMO" Type="varchar2" MaxLength="80" />
+          <Property Name="GL_DATE" Type="date" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="RECONCILIATIONS">
+          <Key>
+            <PropertyRef Name="RCNCL_ID" />
+          </Key>
+          <Property Name="RCNCL_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="BNK_ACC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="BNK_STATEMENT_DATE" Type="date" Nullable="false" />
+          <Property Name="BEGINNING_BALANCE" Type="number" Nullable="false" Precision="14" Scale="2" />
+          <Property Name="ENDING_BALANCE" Type="number" Nullable="false" Precision="14" Scale="2" />
+          <Property Name="FINISHED_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <Association Name="ACC_ACC_TYP_FK">
+          <End Role="ACCNT_TYPES" Type="MaintenanceModel.Store.ACCNT_TYPES" Multiplicity="1" />
+          <End Role="ACCOUNTS" Type="MaintenanceModel.Store.ACCOUNTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCNT_TYPES">
+              <PropertyRef Name="ACC_TYP_ID" />
+            </Principal>
+            <Dependent Role="ACCOUNTS">
+              <PropertyRef Name="ACC_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="AM_AM_FK">
+          <End Role="ACCOUNTING_MENUS" Type="MaintenanceModel.Store.ACCOUNTING_MENUS" Multiplicity="0..1" />
+          <End Role="ACCOUNTING_MENUS1" Type="MaintenanceModel.Store.ACCOUNTING_MENUS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCOUNTING_MENUS">
+              <PropertyRef Name="ACC_MNU_ID" />
+            </Principal>
+            <Dependent Role="ACCOUNTING_MENUS1">
+              <PropertyRef Name="PARENT_ACC_MNU_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="AMA_AM_FK">
+          <End Role="ACCOUNTING_MENUS" Type="MaintenanceModel.Store.ACCOUNTING_MENUS" Multiplicity="1" />
+          <End Role="ACCOUNT_MENU_ACCESS" Type="MaintenanceModel.Store.ACCOUNT_MENU_ACCESS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCOUNTING_MENUS">
+              <PropertyRef Name="ACC_MNU_ID" />
+            </Principal>
+            <Dependent Role="ACCOUNT_MENU_ACCESS">
+              <PropertyRef Name="ACC_MNU_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="BIL_ACC_FK">
+          <End Role="ACCOUNTS" Type="MaintenanceModel.Store.ACCOUNTS" Multiplicity="1" />
+          <End Role="BILLS" Type="MaintenanceModel.Store.BILLS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCOUNTS">
+              <PropertyRef Name="ACC_ID" />
+            </Principal>
+            <Dependent Role="BILLS">
+              <PropertyRef Name="ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="BIL_DET_ACC_FK">
+          <End Role="ACCOUNTS" Type="MaintenanceModel.Store.ACCOUNTS" Multiplicity="1" />
+          <End Role="BILL_DETAILS" Type="MaintenanceModel.Store.BILL_DETAILS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCOUNTS">
+              <PropertyRef Name="ACC_ID" />
+            </Principal>
+            <Dependent Role="BILL_DETAILS">
+              <PropertyRef Name="ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="BIL_DET_BIL_FK">
+          <End Role="BILLS" Type="MaintenanceModel.Store.BILLS" Multiplicity="1" />
+          <End Role="BILL_DETAILS" Type="MaintenanceModel.Store.BILL_DETAILS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BILLS">
+              <PropertyRef Name="BIL_ID" />
+            </Principal>
+            <Dependent Role="BILL_DETAILS">
+              <PropertyRef Name="BIL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="BIL_PTY_FK">
+          <End Role="PARTIES" Type="MaintenanceModel.Store.PARTIES" Multiplicity="1" />
+          <End Role="BILLS" Type="MaintenanceModel.Store.BILLS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="BILLS">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CKR_BNK_ACC_FK">
+          <End Role="BANK_ACCOUNTS" Type="MaintenanceModel.Store.BANK_ACCOUNTS" Multiplicity="1" />
+          <End Role="CHK_REGS" Type="MaintenanceModel.Store.CHK_REGS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BANK_ACCOUNTS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Principal>
+            <Dependent Role="CHK_REGS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CKR_PTY_FK">
+          <End Role="PARTIES" Type="MaintenanceModel.Store.PARTIES" Multiplicity="0..1" />
+          <End Role="CHK_REGS" Type="MaintenanceModel.Store.CHK_REGS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="CHK_REGS">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CKR_RCNCL_FK">
+          <End Role="RECONCILIATIONS" Type="MaintenanceModel.Store.RECONCILIATIONS" Multiplicity="0..1" />
+          <End Role="CHK_REGS" Type="MaintenanceModel.Store.CHK_REGS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RECONCILIATIONS">
+              <PropertyRef Name="RCNCL_ID" />
+            </Principal>
+            <Dependent Role="CHK_REGS">
+              <PropertyRef Name="RCNCL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="GL_ACC_FK">
+          <End Role="ACCOUNTS" Type="MaintenanceModel.Store.ACCOUNTS" Multiplicity="1" />
+          <End Role="GLS" Type="MaintenanceModel.Store.GLS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCOUNTS">
+              <PropertyRef Name="ACC_ID" />
+            </Principal>
+            <Dependent Role="GLS">
+              <PropertyRef Name="ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="GL_BIL_DET_FK">
+          <End Role="BILL_DETAILS" Type="MaintenanceModel.Store.BILL_DETAILS" Multiplicity="0..1" />
+          <End Role="GLS" Type="MaintenanceModel.Store.GLS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BILL_DETAILS">
+              <PropertyRef Name="BIL_DET_ID" />
+            </Principal>
+            <Dependent Role="GLS">
+              <PropertyRef Name="BIL_DET_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="GL_CKR_FK">
+          <End Role="CHK_REGS" Type="MaintenanceModel.Store.CHK_REGS" Multiplicity="0..1" />
+          <End Role="GLS" Type="MaintenanceModel.Store.GLS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CHK_REGS">
+              <PropertyRef Name="CKR_ID" />
+            </Principal>
+            <Dependent Role="GLS">
+              <PropertyRef Name="CKR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="GL_REC_FK">
+          <End Role="RECEIPTS" Type="MaintenanceModel.Store.RECEIPTS" Multiplicity="0..1" />
+          <End Role="GLS" Type="MaintenanceModel.Store.GLS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RECEIPTS">
+              <PropertyRef Name="RCP_ID" />
+            </Principal>
+            <Dependent Role="GLS">
+              <PropertyRef Name="RCP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="NA_ACC_FK">
+          <End Role="ACCOUNTS" Type="MaintenanceModel.Store.ACCOUNTS" Multiplicity="1" />
+          <End Role="NAMED_ACCOUNTS" Type="MaintenanceModel.Store.NAMED_ACCOUNTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCOUNTS">
+              <PropertyRef Name="ACC_ID" />
+            </Principal>
+            <Dependent Role="NAMED_ACCOUNTS">
+              <PropertyRef Name="ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="NA_AN_FK">
+          <End Role="ACCOUNT_NAMES" Type="MaintenanceModel.Store.ACCOUNT_NAMES" Multiplicity="1" />
+          <End Role="NAMED_ACCOUNTS" Type="MaintenanceModel.Store.NAMED_ACCOUNTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCOUNT_NAMES">
+              <PropertyRef Name="ACC_NAME_CODE" />
+            </Principal>
+            <Dependent Role="NAMED_ACCOUNTS">
+              <PropertyRef Name="ACC_NAME_CODE" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PTY_ACC_FK">
+          <End Role="ACCOUNTS" Type="MaintenanceModel.Store.ACCOUNTS" Multiplicity="0..1" />
+          <End Role="PARTIES" Type="MaintenanceModel.Store.PARTIES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCOUNTS">
+              <PropertyRef Name="ACC_ID" />
+            </Principal>
+            <Dependent Role="PARTIES">
+              <PropertyRef Name="ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PTY_USG_PTY_FK">
+          <End Role="PARTIES" Type="MaintenanceModel.Store.PARTIES" Multiplicity="1" />
+          <End Role="PARTY_USAGES" Type="MaintenanceModel.Store.PARTY_USAGES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PARTY_USAGES">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PTY_USG_PTY_TYP_FK">
+          <End Role="PARTY_TYPES" Type="MaintenanceModel.Store.PARTY_TYPES" Multiplicity="1" />
+          <End Role="PARTY_USAGES" Type="MaintenanceModel.Store.PARTY_USAGES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTY_TYPES">
+              <PropertyRef Name="PTY_TYP_ID" />
+            </Principal>
+            <Dependent Role="PARTY_USAGES">
+              <PropertyRef Name="PTY_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PYM_BIL_APPLIED_MEMO_FK">
+          <End Role="BILLS" Type="MaintenanceModel.Store.BILLS" Multiplicity="0..1" />
+          <End Role="PAYMENTS" Type="MaintenanceModel.Store.PAYMENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BILLS">
+              <PropertyRef Name="BIL_ID" />
+            </Principal>
+            <Dependent Role="PAYMENTS">
+              <PropertyRef Name="BIL_ID_APPLIED_MEMO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PYM_BIL_FK">
+          <End Role="BILLS" Type="MaintenanceModel.Store.BILLS" Multiplicity="1" />
+          <End Role="PAYMENTS" Type="MaintenanceModel.Store.PAYMENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BILLS">
+              <PropertyRef Name="BIL_ID" />
+            </Principal>
+            <Dependent Role="PAYMENTS">
+              <PropertyRef Name="BIL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PYM_BNK_ACC_FK">
+          <End Role="BANK_ACCOUNTS" Type="MaintenanceModel.Store.BANK_ACCOUNTS" Multiplicity="0..1" />
+          <End Role="PAYMENTS" Type="MaintenanceModel.Store.PAYMENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BANK_ACCOUNTS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Principal>
+            <Dependent Role="PAYMENTS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PYM_CKR_FK">
+          <End Role="CHK_REGS" Type="MaintenanceModel.Store.CHK_REGS" Multiplicity="0..1" />
+          <End Role="PAYMENTS" Type="MaintenanceModel.Store.PAYMENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CHK_REGS">
+              <PropertyRef Name="CKR_ID" />
+            </Principal>
+            <Dependent Role="PAYMENTS">
+              <PropertyRef Name="CKR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PYM_REC_FK">
+          <End Role="RECEIPTS" Type="MaintenanceModel.Store.RECEIPTS" Multiplicity="0..1" />
+          <End Role="PAYMENTS" Type="MaintenanceModel.Store.PAYMENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RECEIPTS">
+              <PropertyRef Name="RCP_ID" />
+            </Principal>
+            <Dependent Role="PAYMENTS">
+              <PropertyRef Name="RCP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="RCNCL_BNK_ACC_FK">
+          <End Role="BANK_ACCOUNTS" Type="MaintenanceModel.Store.BANK_ACCOUNTS" Multiplicity="1" />
+          <End Role="RECONCILIATIONS" Type="MaintenanceModel.Store.RECONCILIATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BANK_ACCOUNTS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Principal>
+            <Dependent Role="RECONCILIATIONS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="REC_ACC_FK">
+          <End Role="ACCOUNTS" Type="MaintenanceModel.Store.ACCOUNTS" Multiplicity="1" />
+          <End Role="RECEIPTS" Type="MaintenanceModel.Store.RECEIPTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCOUNTS">
+              <PropertyRef Name="ACC_ID" />
+            </Principal>
+            <Dependent Role="RECEIPTS">
+              <PropertyRef Name="ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="REC_CKR_FK">
+          <End Role="CHK_REGS" Type="MaintenanceModel.Store.CHK_REGS" Multiplicity="0..1" />
+          <End Role="RECEIPTS" Type="MaintenanceModel.Store.RECEIPTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CHK_REGS">
+              <PropertyRef Name="CKR_ID" />
+            </Principal>
+            <Dependent Role="RECEIPTS">
+              <PropertyRef Name="CKR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="REC_PTY_FK">
+          <End Role="PARTIES" Type="MaintenanceModel.Store.PARTIES" Multiplicity="1" />
+          <End Role="RECEIPTS" Type="MaintenanceModel.Store.RECEIPTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="RECEIPTS">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="RG_RG_FK">
+          <End Role="GL_REPORT_GROUPS" Type="MaintenanceModel.Store.GL_REPORT_GROUPS" Multiplicity="0..1" />
+          <End Role="GL_REPORT_GROUPS1" Type="MaintenanceModel.Store.GL_REPORT_GROUPS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GL_REPORT_GROUPS">
+              <PropertyRef Name="RG_ID" />
+            </Principal>
+            <Dependent Role="GL_REPORT_GROUPS1">
+              <PropertyRef Name="RG_ID_PARENT" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="RG_RPT_FK">
+          <End Role="GL_REPORTS" Type="MaintenanceModel.Store.GL_REPORTS" Multiplicity="1" />
+          <End Role="GL_REPORT_GROUPS" Type="MaintenanceModel.Store.GL_REPORT_GROUPS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GL_REPORTS">
+              <PropertyRef Name="RPT_ID" />
+            </Principal>
+            <Dependent Role="GL_REPORT_GROUPS">
+              <PropertyRef Name="RPT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="RGU_ACC_TYP_FK">
+          <End Role="ACCNT_TYPES" Type="MaintenanceModel.Store.ACCNT_TYPES" Multiplicity="0..1" />
+          <End Role="GL_REPORT_GROUP_USAGES" Type="MaintenanceModel.Store.GL_REPORT_GROUP_USAGES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCNT_TYPES">
+              <PropertyRef Name="ACC_TYP_ID" />
+            </Principal>
+            <Dependent Role="GL_REPORT_GROUP_USAGES">
+              <PropertyRef Name="ACC_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="RGU_RG_FK">
+          <End Role="GL_REPORT_GROUPS" Type="MaintenanceModel.Store.GL_REPORT_GROUPS" Multiplicity="1" />
+          <End Role="GL_REPORT_GROUP_USAGES" Type="MaintenanceModel.Store.GL_REPORT_GROUP_USAGES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GL_REPORT_GROUPS">
+              <PropertyRef Name="RG_ID" />
+            </Principal>
+            <Dependent Role="GL_REPORT_GROUP_USAGES">
+              <PropertyRef Name="RG_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="MaintenanceModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="Maintenance" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="ACCNT_TYPES" EntityType="MaintenanceModel.ACCNT_TYPES" />
+          <EntitySet Name="ACCOUNTS" EntityType="MaintenanceModel.ACCOUNT" />
+          <AssociationSet Name="ACC_ACC_TYP_FK" Association="MaintenanceModel.ACC_ACC_TYP_FK">
+            <End Role="ACCNT_TYPES" EntitySet="ACCNT_TYPES" />
+            <End Role="ACCOUNT" EntitySet="ACCOUNTS" />
+          </AssociationSet>
+          <EntitySet Name="ATTACHMENT_TYPES" EntityType="MaintenanceModel.ATTACHMENT_TYPES" />
+          <EntitySet Name="GL_PERIODS" EntityType="MaintenanceModel.GL_PERIODS" />
+          <EntitySet Name="PARTY_TYPES" EntityType="MaintenanceModel.PARTY_TYPES" />
+          <EntitySet Name="ACCOUNT_MENU_ACCESS" EntityType="MaintenanceModel.ACCOUNT_MENU_ACCESS" />
+          <EntitySet Name="ACCOUNTING_MENUS" EntityType="MaintenanceModel.ACCOUNTING_MENUS" />
+          <AssociationSet Name="AMA_AM_FK" Association="MaintenanceModel.AMA_AM_FK">
+            <End Role="ACCOUNTING_MENUS" EntitySet="ACCOUNTING_MENUS" />
+            <End Role="ACCOUNT_MENU_ACCESS" EntitySet="ACCOUNT_MENU_ACCESS" />
+          </AssociationSet>
+          <AssociationSet Name="AM_AM_FK" Association="MaintenanceModel.AM_AM_FK">
+            <End Role="ACCOUNTING_MENUS" EntitySet="ACCOUNTING_MENUS" />
+            <End Role="ACCOUNTING_MENUS1" EntitySet="ACCOUNTING_MENUS" />
+          </AssociationSet>
+          <EntitySet Name="PARTIES" EntityType="MaintenanceModel.PARTy" />
+          <EntitySet Name="PARTY_USAGES" EntityType="MaintenanceModel.PARTY_USAGES" />
+          <AssociationSet Name="PTY_ACC_FK" Association="MaintenanceModel.PTY_ACC_FK">
+            <End Role="ACCOUNT" EntitySet="ACCOUNTS" />
+            <End Role="PARTy" EntitySet="PARTIES" />
+          </AssociationSet>
+          <AssociationSet Name="PTY_USG_PTY_FK" Association="MaintenanceModel.PTY_USG_PTY_FK">
+            <End Role="PARTy" EntitySet="PARTIES" />
+            <End Role="PARTY_USAGES" EntitySet="PARTY_USAGES" />
+          </AssociationSet>
+          <AssociationSet Name="PTY_USG_PTY_TYP_FK" Association="MaintenanceModel.PTY_USG_PTY_TYP_FK">
+            <End Role="PARTY_TYPES" EntitySet="PARTY_TYPES" />
+            <End Role="PARTY_USAGES" EntitySet="PARTY_USAGES" />
+          </AssociationSet>
+          <EntitySet Name="BILL_DETAILS" EntityType="MaintenanceModel.BILL_DETAILS" />
+          <EntitySet Name="BILLS" EntityType="MaintenanceModel.BILL" />
+          <AssociationSet Name="BIL_ACC_FK" Association="MaintenanceModel.BIL_ACC_FK">
+            <End Role="ACCOUNT" EntitySet="ACCOUNTS" />
+            <End Role="BILL" EntitySet="BILLS" />
+          </AssociationSet>
+          <AssociationSet Name="BIL_DET_ACC_FK" Association="MaintenanceModel.BIL_DET_ACC_FK">
+            <End Role="ACCOUNT" EntitySet="ACCOUNTS" />
+            <End Role="BILL_DETAILS" EntitySet="BILL_DETAILS" />
+          </AssociationSet>
+          <AssociationSet Name="BIL_DET_BIL_FK" Association="MaintenanceModel.BIL_DET_BIL_FK">
+            <End Role="BILL" EntitySet="BILLS" />
+            <End Role="BILL_DETAILS" EntitySet="BILL_DETAILS" />
+          </AssociationSet>
+          <AssociationSet Name="BIL_PTY_FK" Association="MaintenanceModel.BIL_PTY_FK">
+            <End Role="PARTy" EntitySet="PARTIES" />
+            <End Role="BILL" EntitySet="BILLS" />
+          </AssociationSet>
+          <EntitySet Name="GL_REPORT_GROUP_USAGES" EntityType="MaintenanceModel.GL_REPORT_GROUP_USAGES" />
+          <EntitySet Name="GL_REPORT_GROUPS" EntityType="MaintenanceModel.GL_REPORT_GROUPS" />
+          <EntitySet Name="GL_REPORTS" EntityType="MaintenanceModel.GL_REPORTS" />
+          <AssociationSet Name="RGU_ACC_TYP_FK" Association="MaintenanceModel.RGU_ACC_TYP_FK">
+            <End Role="ACCNT_TYPES" EntitySet="ACCNT_TYPES" />
+            <End Role="GL_REPORT_GROUP_USAGES" EntitySet="GL_REPORT_GROUP_USAGES" />
+          </AssociationSet>
+          <AssociationSet Name="RGU_RG_FK" Association="MaintenanceModel.RGU_RG_FK">
+            <End Role="GL_REPORT_GROUPS" EntitySet="GL_REPORT_GROUPS" />
+            <End Role="GL_REPORT_GROUP_USAGES" EntitySet="GL_REPORT_GROUP_USAGES" />
+          </AssociationSet>
+          <AssociationSet Name="RG_RG_FK" Association="MaintenanceModel.RG_RG_FK">
+            <End Role="GL_REPORT_GROUPS" EntitySet="GL_REPORT_GROUPS" />
+            <End Role="GL_REPORT_GROUPS1" EntitySet="GL_REPORT_GROUPS" />
+          </AssociationSet>
+          <AssociationSet Name="RG_RPT_FK" Association="MaintenanceModel.RG_RPT_FK">
+            <End Role="GL_REPORTS" EntitySet="GL_REPORTS" />
+            <End Role="GL_REPORT_GROUPS" EntitySet="GL_REPORT_GROUPS" />
+          </AssociationSet>
+          <EntitySet Name="ACCOUNT_NAMES" EntityType="MaintenanceModel.ACCOUNT_NAMES" />
+          <EntitySet Name="BANK_ACCOUNTS" EntityType="MaintenanceModel.BANK_ACCOUNTS" />
+          <EntitySet Name="NAMED_ACCOUNTS" EntityType="MaintenanceModel.NAMED_ACCOUNTS" />
+          <AssociationSet Name="NA_AN_FK" Association="MaintenanceModel.NA_AN_FK">
+            <End Role="ACCOUNT_NAMES" EntitySet="ACCOUNT_NAMES" />
+            <End Role="NAMED_ACCOUNTS" EntitySet="NAMED_ACCOUNTS" />
+          </AssociationSet>
+          <AssociationSet Name="NA_ACC_FK" Association="MaintenanceModel.NA_ACC_FK">
+            <End Role="ACCOUNT" EntitySet="ACCOUNTS" />
+            <End Role="NAMED_ACCOUNTS" EntitySet="NAMED_ACCOUNTS" />
+          </AssociationSet>
+          <EntitySet Name="RECONCILIATIONS" EntityType="MaintenanceModel.RECONCILIATION" />
+          <AssociationSet Name="RCNCL_BNK_ACC_FK" Association="MaintenanceModel.RCNCL_BNK_ACC_FK">
+            <End Role="BANK_ACCOUNTS" EntitySet="BANK_ACCOUNTS" />
+            <End Role="RECONCILIATION" EntitySet="RECONCILIATIONS" />
+          </AssociationSet>
+          <EntitySet Name="PAYMENTS" EntityType="MaintenanceModel.PAYMENT" />
+          <AssociationSet Name="PYM_BNK_ACC_FK" Association="MaintenanceModel.PYM_BNK_ACC_FK">
+            <End Role="BANK_ACCOUNTS" EntitySet="BANK_ACCOUNTS" />
+            <End Role="PAYMENT" EntitySet="PAYMENTS" />
+          </AssociationSet>
+          <AssociationSet Name="PYM_BIL_APPLIED_MEMO_FK" Association="MaintenanceModel.PYM_BIL_APPLIED_MEMO_FK">
+            <End Role="BILL" EntitySet="BILLS" />
+            <End Role="PAYMENT" EntitySet="PAYMENTS" />
+          </AssociationSet>
+          <AssociationSet Name="PYM_BIL_FK" Association="MaintenanceModel.PYM_BIL_FK">
+            <End Role="BILL" EntitySet="BILLS" />
+            <End Role="PAYMENT" EntitySet="PAYMENTS" />
+          </AssociationSet>
+          <EntitySet Name="CHK_REGS" EntityType="MaintenanceModel.CHK_REGS" />
+          <AssociationSet Name="CKR_BNK_ACC_FK" Association="MaintenanceModel.CKR_BNK_ACC_FK">
+            <End Role="BANK_ACCOUNTS" EntitySet="BANK_ACCOUNTS" />
+            <End Role="CHK_REGS" EntitySet="CHK_REGS" />
+          </AssociationSet>
+          <AssociationSet Name="CKR_PTY_FK" Association="MaintenanceModel.CKR_PTY_FK">
+            <End Role="PARTy" EntitySet="PARTIES" />
+            <End Role="CHK_REGS" EntitySet="CHK_REGS" />
+          </AssociationSet>
+          <AssociationSet Name="CKR_RCNCL_FK" Association="MaintenanceModel.CKR_RCNCL_FK">
+            <End Role="RECONCILIATION" EntitySet="RECONCILIATIONS" />
+            <End Role="CHK_REGS" EntitySet="CHK_REGS" />
+          </AssociationSet>
+          <AssociationSet Name="PYM_CKR_FK" Association="MaintenanceModel.PYM_CKR_FK">
+            <End Role="CHK_REGS" EntitySet="CHK_REGS" />
+            <End Role="PAYMENT" EntitySet="PAYMENTS" />
+          </AssociationSet>
+          <EntitySet Name="GLS" EntityType="MaintenanceModel.GL" />
+          <AssociationSet Name="GL_ACC_FK" Association="MaintenanceModel.GL_ACC_FK">
+            <End Role="ACCOUNT" EntitySet="ACCOUNTS" />
+            <End Role="GL" EntitySet="GLS" />
+          </AssociationSet>
+          <AssociationSet Name="GL_BIL_DET_FK" Association="MaintenanceModel.GL_BIL_DET_FK">
+            <End Role="BILL_DETAILS" EntitySet="BILL_DETAILS" />
+            <End Role="GL" EntitySet="GLS" />
+          </AssociationSet>
+          <AssociationSet Name="GL_CKR_FK" Association="MaintenanceModel.GL_CKR_FK">
+            <End Role="CHK_REGS" EntitySet="CHK_REGS" />
+            <End Role="GL" EntitySet="GLS" />
+          </AssociationSet>
+          <EntitySet Name="ECS_INTERFACE_ERRORS" EntityType="MaintenanceModel.ECS_INTERFACE_ERRORS" />
+          <EntitySet Name="RECEIPTS" EntityType="MaintenanceModel.RECEIPT" />
+          <AssociationSet Name="REC_ACC_FK" Association="MaintenanceModel.REC_ACC_FK">
+            <End Role="ACCOUNT" EntitySet="ACCOUNTS" />
+            <End Role="RECEIPT" EntitySet="RECEIPTS" />
+          </AssociationSet>
+          <AssociationSet Name="REC_CKR_FK" Association="MaintenanceModel.REC_CKR_FK">
+            <End Role="CHK_REGS" EntitySet="CHK_REGS" />
+            <End Role="RECEIPT" EntitySet="RECEIPTS" />
+          </AssociationSet>
+          <AssociationSet Name="GL_REC_FK" Association="MaintenanceModel.GL_REC_FK">
+            <End Role="RECEIPT" EntitySet="RECEIPTS" />
+            <End Role="GL" EntitySet="GLS" />
+          </AssociationSet>
+          <AssociationSet Name="REC_PTY_FK" Association="MaintenanceModel.REC_PTY_FK">
+            <End Role="PARTy" EntitySet="PARTIES" />
+            <End Role="RECEIPT" EntitySet="RECEIPTS" />
+          </AssociationSet>
+          <AssociationSet Name="PYM_REC_FK" Association="MaintenanceModel.PYM_REC_FK">
+            <End Role="RECEIPT" EntitySet="RECEIPTS" />
+            <End Role="PAYMENT" EntitySet="PAYMENTS" />
+          </AssociationSet>
+          </EntityContainer>
+        <EntityType Name="ACCNT_TYPES">
+          <Key>
+            <PropertyRef Name="ACC_TYP_ID" />
+          </Key>
+          <Property Type="Int32" Name="ACC_TYP_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="ACC_TYP_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CATEGORY" Nullable="false" MaxLength="16" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="ACCOUNTS" Relationship="MaintenanceModel.ACC_ACC_TYP_FK" FromRole="ACCNT_TYPES" ToRole="ACCOUNT" />
+          <NavigationProperty Name="GL_REPORT_GROUP_USAGES" Relationship="MaintenanceModel.RGU_ACC_TYP_FK" FromRole="ACCNT_TYPES" ToRole="GL_REPORT_GROUP_USAGES" />
+        </EntityType>
+        <EntityType Name="ACCOUNT">
+          <Key>
+            <PropertyRef Name="ACC_ID" />
+          </Key>
+          <Property Type="Int32" Name="ACC_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="ACC_TYP_ID" Nullable="false" />
+          <Property Type="String" Name="ACC_NUM" Nullable="false" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NAME" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="EFF_DATE" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="ACCNT_TYPES" Relationship="MaintenanceModel.ACC_ACC_TYP_FK" FromRole="ACCOUNT" ToRole="ACCNT_TYPES" />
+          <NavigationProperty Name="PARTIES" Relationship="MaintenanceModel.PTY_ACC_FK" FromRole="ACCOUNT" ToRole="PARTy" />
+          <NavigationProperty Name="BILLS" Relationship="MaintenanceModel.BIL_ACC_FK" FromRole="ACCOUNT" ToRole="BILL" />
+          <NavigationProperty Name="BILL_DETAILS" Relationship="MaintenanceModel.BIL_DET_ACC_FK" FromRole="ACCOUNT" ToRole="BILL_DETAILS" />
+          <NavigationProperty Name="NAMED_ACCOUNTS" Relationship="MaintenanceModel.NA_ACC_FK" FromRole="ACCOUNT" ToRole="NAMED_ACCOUNTS" />
+          <NavigationProperty Name="GLS" Relationship="MaintenanceModel.GL_ACC_FK" FromRole="ACCOUNT" ToRole="GL" />
+          <NavigationProperty Name="RECEIPTS" Relationship="MaintenanceModel.REC_ACC_FK" FromRole="ACCOUNT" ToRole="RECEIPT" />
+        </EntityType>
+        <Association Name="ACC_ACC_TYP_FK">
+          <End Type="MaintenanceModel.ACCNT_TYPES" Role="ACCNT_TYPES" Multiplicity="1" />
+          <End Type="MaintenanceModel.ACCOUNT" Role="ACCOUNT" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCNT_TYPES">
+              <PropertyRef Name="ACC_TYP_ID" />
+            </Principal>
+            <Dependent Role="ACCOUNT">
+              <PropertyRef Name="ACC_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="ATTACHMENT_TYPES">
+          <Key>
+            <PropertyRef Name="ATT_TYP_ID" />
+          </Key>
+          <Property Type="Int32" Name="ATT_TYP_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="ATT_TYP_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SHOW_IN_HIERARCHY" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+        </EntityType>
+        <EntityType Name="GL_PERIODS">
+          <Key>
+            <PropertyRef Name="GLP_ID" />
+          </Key>
+          <Property Type="Int32" Name="GLP_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="NAME" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="Int16" Name="YEAR" Nullable="false" />
+          <Property Type="Int16" Name="QUARTER" Nullable="false" />
+          <Property Type="Int16" Name="MONTH" Nullable="false" />
+          <Property Type="DateTime" Name="START_DATE" Nullable="false" />
+          <Property Type="DateTime" Name="END_DATE" Nullable="false" />
+          <Property Type="String" Name="CLOSED_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PARTY_TYPES">
+          <Key>
+            <PropertyRef Name="PTY_TYP_ID" />
+          </Key>
+          <Property Type="Int32" Name="PTY_TYP_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="PTY_TYP_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="PARTY_USAGES" Relationship="MaintenanceModel.PTY_USG_PTY_TYP_FK" FromRole="PARTY_TYPES" ToRole="PARTY_USAGES" />
+        </EntityType>
+        <EntityType Name="ACCOUNT_MENU_ACCESS">
+          <Key>
+            <PropertyRef Name="ACNT_MNU_ACC_ID" />
+          </Key>
+          <Property Type="Int32" Name="ACNT_MNU_ACC_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="GRANTED_ROLE" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ACC_MNU_ID" Nullable="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="ACCOUNTING_MENUS" Relationship="MaintenanceModel.AMA_AM_FK" FromRole="ACCOUNT_MENU_ACCESS" ToRole="ACCOUNTING_MENUS" />
+        </EntityType>
+        <EntityType Name="ACCOUNTING_MENUS">
+          <Key>
+            <PropertyRef Name="ACC_MNU_ID" />
+          </Key>
+          <Property Type="Int32" Name="ACC_MNU_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="MENU_NAME" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MENU_ACTION" MaxLength="128" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NEED_SEPERATOR_BEFORE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="DISPLAY_SEQ" Nullable="false" />
+          <Property Type="Int32" Name="PARENT_ACC_MNU_ID" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="ACCOUNT_MENU_ACCESS" Relationship="MaintenanceModel.AMA_AM_FK" FromRole="ACCOUNTING_MENUS" ToRole="ACCOUNT_MENU_ACCESS" />
+          <NavigationProperty Name="ACCOUNTING_MENUS1" Relationship="MaintenanceModel.AM_AM_FK" FromRole="ACCOUNTING_MENUS" ToRole="ACCOUNTING_MENUS1" />
+          <NavigationProperty Name="ACCOUNTING_MENUS2" Relationship="MaintenanceModel.AM_AM_FK" FromRole="ACCOUNTING_MENUS1" ToRole="ACCOUNTING_MENUS" />
+        </EntityType>
+        <Association Name="AMA_AM_FK">
+          <End Type="MaintenanceModel.ACCOUNTING_MENUS" Role="ACCOUNTING_MENUS" Multiplicity="1" />
+          <End Type="MaintenanceModel.ACCOUNT_MENU_ACCESS" Role="ACCOUNT_MENU_ACCESS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCOUNTING_MENUS">
+              <PropertyRef Name="ACC_MNU_ID" />
+            </Principal>
+            <Dependent Role="ACCOUNT_MENU_ACCESS">
+              <PropertyRef Name="ACC_MNU_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="AM_AM_FK">
+          <End Type="MaintenanceModel.ACCOUNTING_MENUS" Role="ACCOUNTING_MENUS" Multiplicity="0..1" />
+          <End Type="MaintenanceModel.ACCOUNTING_MENUS" Role="ACCOUNTING_MENUS1" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCOUNTING_MENUS">
+              <PropertyRef Name="ACC_MNU_ID" />
+            </Principal>
+            <Dependent Role="ACCOUNTING_MENUS1">
+              <PropertyRef Name="PARENT_ACC_MNU_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="PARTy">
+          <Key>
+            <PropertyRef Name="PTY_ID" />
+          </Key>
+          <Property Type="Int32" Name="PTY_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="PARTY_NUM" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NAME" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NAME_F" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NAME_MI" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CITY" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ADDRESS" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="STATE" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ZIP" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ZIP_EXT" MaxLength="4" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="BIRTH_DATE" />
+          <Property Type="String" Name="PHONE_1" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PHONE_2" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PHONE_3" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FAX" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="E_M" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="WEB" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MEMO" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="GENDER" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="TITLE" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ACC_ID" />
+          <Property Type="String" Name="SEND_1099_FLAG" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ADDRESS_2" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="ADMITTED_FLAG" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ACA_CLASS_ID" />
+          <Property Type="Int32" Name="GRD_YR_ID" />
+          <Property Type="String" Name="PARTY_ID_2" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MIDDLE_NAME" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PREFERRED_NAME" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="HONORIFIC" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="OTHER_NAME_1" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="OTHER_NAME_2" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CK1" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="ACCOUNT" Relationship="MaintenanceModel.PTY_ACC_FK" FromRole="PARTy" ToRole="ACCOUNT" />
+          <NavigationProperty Name="PARTY_USAGES" Relationship="MaintenanceModel.PTY_USG_PTY_FK" FromRole="PARTy" ToRole="PARTY_USAGES" />
+          <NavigationProperty Name="BILLS" Relationship="MaintenanceModel.BIL_PTY_FK" FromRole="PARTy" ToRole="BILL" />
+          <NavigationProperty Name="CHK_REGS" Relationship="MaintenanceModel.CKR_PTY_FK" FromRole="PARTy" ToRole="CHK_REGS" />
+          <NavigationProperty Name="RECEIPTS" Relationship="MaintenanceModel.REC_PTY_FK" FromRole="PARTy" ToRole="RECEIPT" />
+        </EntityType>
+        <EntityType Name="PARTY_USAGES">
+          <Key>
+            <PropertyRef Name="PTY_USG_ID" />
+          </Key>
+          <Property Type="Int32" Name="PTY_USG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="PTY_ID" Nullable="false" />
+          <Property Type="Int32" Name="PTY_TYP_ID" Nullable="false" />
+          <Property Type="String" Name="PTY_USG_MODIFIER" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="PARTy" Relationship="MaintenanceModel.PTY_USG_PTY_FK" FromRole="PARTY_USAGES" ToRole="PARTy" />
+          <NavigationProperty Name="PARTY_TYPES" Relationship="MaintenanceModel.PTY_USG_PTY_TYP_FK" FromRole="PARTY_USAGES" ToRole="PARTY_TYPES" />
+        </EntityType>
+        <Association Name="PTY_ACC_FK">
+          <End Type="MaintenanceModel.ACCOUNT" Role="ACCOUNT" Multiplicity="0..1" />
+          <End Type="MaintenanceModel.PARTy" Role="PARTy" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCOUNT">
+              <PropertyRef Name="ACC_ID" />
+            </Principal>
+            <Dependent Role="PARTy">
+              <PropertyRef Name="ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PTY_USG_PTY_FK">
+          <End Type="MaintenanceModel.PARTy" Role="PARTy" Multiplicity="1" />
+          <End Type="MaintenanceModel.PARTY_USAGES" Role="PARTY_USAGES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTy">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PARTY_USAGES">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PTY_USG_PTY_TYP_FK">
+          <End Type="MaintenanceModel.PARTY_TYPES" Role="PARTY_TYPES" Multiplicity="1" />
+          <End Type="MaintenanceModel.PARTY_USAGES" Role="PARTY_USAGES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTY_TYPES">
+              <PropertyRef Name="PTY_TYP_ID" />
+            </Principal>
+            <Dependent Role="PARTY_USAGES">
+              <PropertyRef Name="PTY_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="BILL_DETAILS">
+          <Key>
+            <PropertyRef Name="BIL_DET_ID" />
+          </Key>
+          <Property Type="Int32" Name="BIL_DET_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="ACC_ID" Nullable="false" />
+          <Property Type="Int32" Name="BIL_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="LINE_NUM" Nullable="false" />
+          <Property Type="String" Name="ITEM_CODE" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ITEM_DESCRIPTION" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="Decimal" Name="QTY" Nullable="false" Precision="12" Scale="4" />
+          <Property Type="Decimal" Name="PRICE" Nullable="false" Precision="12" Scale="4" />
+          <Property Type="String" Name="MEMO" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="ACCOUNT" Relationship="MaintenanceModel.BIL_DET_ACC_FK" FromRole="BILL_DETAILS" ToRole="ACCOUNT" />
+          <NavigationProperty Name="BILL" Relationship="MaintenanceModel.BIL_DET_BIL_FK" FromRole="BILL_DETAILS" ToRole="BILL" />
+          <NavigationProperty Name="GLS" Relationship="MaintenanceModel.GL_BIL_DET_FK" FromRole="BILL_DETAILS" ToRole="GL" />
+        </EntityType>
+        <EntityType Name="BILL">
+          <Key>
+            <PropertyRef Name="BIL_ID" />
+          </Key>
+          <Property Type="Int32" Name="BIL_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="PTY_ID" Nullable="false" />
+          <Property Type="String" Name="INV_NUM" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BIL_TYPE" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="DATE_BILLED" Nullable="false" />
+          <Property Type="DateTime" Name="DATE_DUE" Nullable="false" />
+          <Property Type="String" Name="PO_NUM" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MEMO" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ACC_ID" Nullable="false" />
+          <Property Type="String" Name="MEMO_TYPE" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="GL_DATE" Nullable="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="ACCOUNT" Relationship="MaintenanceModel.BIL_ACC_FK" FromRole="BILL" ToRole="ACCOUNT" />
+          <NavigationProperty Name="BILL_DETAILS" Relationship="MaintenanceModel.BIL_DET_BIL_FK" FromRole="BILL" ToRole="BILL_DETAILS" />
+          <NavigationProperty Name="PARTy" Relationship="MaintenanceModel.BIL_PTY_FK" FromRole="BILL" ToRole="PARTy" />
+          <NavigationProperty Name="PAYMENTS" Relationship="MaintenanceModel.PYM_BIL_APPLIED_MEMO_FK" FromRole="BILL" ToRole="PAYMENT" />
+          <NavigationProperty Name="PAYMENTS1" Relationship="MaintenanceModel.PYM_BIL_FK" FromRole="BILL" ToRole="PAYMENT" />
+        </EntityType>
+        <Association Name="BIL_ACC_FK">
+          <End Type="MaintenanceModel.ACCOUNT" Role="ACCOUNT" Multiplicity="1" />
+          <End Type="MaintenanceModel.BILL" Role="BILL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCOUNT">
+              <PropertyRef Name="ACC_ID" />
+            </Principal>
+            <Dependent Role="BILL">
+              <PropertyRef Name="ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="BIL_DET_ACC_FK">
+          <End Type="MaintenanceModel.ACCOUNT" Role="ACCOUNT" Multiplicity="1" />
+          <End Type="MaintenanceModel.BILL_DETAILS" Role="BILL_DETAILS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCOUNT">
+              <PropertyRef Name="ACC_ID" />
+            </Principal>
+            <Dependent Role="BILL_DETAILS">
+              <PropertyRef Name="ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="BIL_DET_BIL_FK">
+          <End Type="MaintenanceModel.BILL" Role="BILL" Multiplicity="1" />
+          <End Type="MaintenanceModel.BILL_DETAILS" Role="BILL_DETAILS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BILL">
+              <PropertyRef Name="BIL_ID" />
+            </Principal>
+            <Dependent Role="BILL_DETAILS">
+              <PropertyRef Name="BIL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="BIL_PTY_FK">
+          <End Type="MaintenanceModel.PARTy" Role="PARTy" Multiplicity="1" />
+          <End Type="MaintenanceModel.BILL" Role="BILL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTy">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="BILL">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="GL_REPORT_GROUP_USAGES">
+          <Key>
+            <PropertyRef Name="RGU_ID" />
+          </Key>
+          <Property Type="Int32" Name="RGU_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="RG_ID" Nullable="false" />
+          <Property Type="Int32" Name="ACC_TYP_ID" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="DISPLAY_SEQ" />
+          <Property Type="Int16" Name="DISPLAY_MULTIPLY_FACTOR" />
+          <Property Type="String" Name="AMT_CALC_FCT" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DISPLAY_DESCRIPTION" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Int16" Name="TOTAL_MULTIPLY_FACTOR" />
+          <NavigationProperty Name="ACCNT_TYPES" Relationship="MaintenanceModel.RGU_ACC_TYP_FK" FromRole="GL_REPORT_GROUP_USAGES" ToRole="ACCNT_TYPES" />
+          <NavigationProperty Name="GL_REPORT_GROUPS" Relationship="MaintenanceModel.RGU_RG_FK" FromRole="GL_REPORT_GROUP_USAGES" ToRole="GL_REPORT_GROUPS" />
+        </EntityType>
+        <EntityType Name="GL_REPORT_GROUPS">
+          <Key>
+            <PropertyRef Name="RG_ID" />
+          </Key>
+          <Property Type="Int32" Name="RG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="RPT_ID" Nullable="false" />
+          <Property Type="String" Name="NAME" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int16" Name="TOTAL_MULTIPLY_FACTOR" Nullable="false" />
+          <Property Type="Int32" Name="RG_ID_PARENT" />
+          <Property Type="Int32" Name="DISPLAY_SEQ" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Int16" Name="DISPLAY_MULTIPLY_FACTOR" Nullable="false" />
+          <NavigationProperty Name="GL_REPORT_GROUP_USAGES" Relationship="MaintenanceModel.RGU_RG_FK" FromRole="GL_REPORT_GROUPS" ToRole="GL_REPORT_GROUP_USAGES" />
+          <NavigationProperty Name="GL_REPORT_GROUPS1" Relationship="MaintenanceModel.RG_RG_FK" FromRole="GL_REPORT_GROUPS" ToRole="GL_REPORT_GROUPS1" />
+          <NavigationProperty Name="GL_REPORT_GROUPS2" Relationship="MaintenanceModel.RG_RG_FK" FromRole="GL_REPORT_GROUPS1" ToRole="GL_REPORT_GROUPS" />
+          <NavigationProperty Name="GL_REPORTS" Relationship="MaintenanceModel.RG_RPT_FK" FromRole="GL_REPORT_GROUPS" ToRole="GL_REPORTS" />
+        </EntityType>
+        <EntityType Name="GL_REPORTS">
+          <Key>
+            <PropertyRef Name="RPT_ID" />
+          </Key>
+          <Property Type="Int32" Name="RPT_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="NAME" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="TITLE" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="GL_REPORT_GROUPS" Relationship="MaintenanceModel.RG_RPT_FK" FromRole="GL_REPORTS" ToRole="GL_REPORT_GROUPS" />
+        </EntityType>
+        <Association Name="RGU_ACC_TYP_FK">
+          <End Type="MaintenanceModel.ACCNT_TYPES" Role="ACCNT_TYPES" Multiplicity="0..1" />
+          <End Type="MaintenanceModel.GL_REPORT_GROUP_USAGES" Role="GL_REPORT_GROUP_USAGES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCNT_TYPES">
+              <PropertyRef Name="ACC_TYP_ID" />
+            </Principal>
+            <Dependent Role="GL_REPORT_GROUP_USAGES">
+              <PropertyRef Name="ACC_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="RGU_RG_FK">
+          <End Type="MaintenanceModel.GL_REPORT_GROUPS" Role="GL_REPORT_GROUPS" Multiplicity="1" />
+          <End Type="MaintenanceModel.GL_REPORT_GROUP_USAGES" Role="GL_REPORT_GROUP_USAGES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GL_REPORT_GROUPS">
+              <PropertyRef Name="RG_ID" />
+            </Principal>
+            <Dependent Role="GL_REPORT_GROUP_USAGES">
+              <PropertyRef Name="RG_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="RG_RG_FK">
+          <End Type="MaintenanceModel.GL_REPORT_GROUPS" Role="GL_REPORT_GROUPS" Multiplicity="0..1" />
+          <End Type="MaintenanceModel.GL_REPORT_GROUPS" Role="GL_REPORT_GROUPS1" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GL_REPORT_GROUPS">
+              <PropertyRef Name="RG_ID" />
+            </Principal>
+            <Dependent Role="GL_REPORT_GROUPS1">
+              <PropertyRef Name="RG_ID_PARENT" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="RG_RPT_FK">
+          <End Type="MaintenanceModel.GL_REPORTS" Role="GL_REPORTS" Multiplicity="1" />
+          <End Type="MaintenanceModel.GL_REPORT_GROUPS" Role="GL_REPORT_GROUPS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GL_REPORTS">
+              <PropertyRef Name="RPT_ID" />
+            </Principal>
+            <Dependent Role="GL_REPORT_GROUPS">
+              <PropertyRef Name="RPT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="ACCOUNT_NAMES">
+          <Key>
+            <PropertyRef Name="ACC_NAME_CODE" />
+          </Key>
+          <Property Type="String" Name="ACC_NAME_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="NAMED_ACCOUNTS" Relationship="MaintenanceModel.NA_AN_FK" FromRole="ACCOUNT_NAMES" ToRole="NAMED_ACCOUNTS" />
+        </EntityType>
+        <EntityType Name="BANK_ACCOUNTS">
+          <Key>
+            <PropertyRef Name="BNK_ACC_ID" />
+          </Key>
+          <Property Type="Int32" Name="BNK_ACC_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="BNK_ACC_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BNK_ACC_NUM" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="RECONCILIATIONS" Relationship="MaintenanceModel.RCNCL_BNK_ACC_FK" FromRole="BANK_ACCOUNTS" ToRole="RECONCILIATION" />
+          <NavigationProperty Name="PAYMENTS" Relationship="MaintenanceModel.PYM_BNK_ACC_FK" FromRole="BANK_ACCOUNTS" ToRole="PAYMENT" />
+          <NavigationProperty Name="CHK_REGS" Relationship="MaintenanceModel.CKR_BNK_ACC_FK" FromRole="BANK_ACCOUNTS" ToRole="CHK_REGS" />
+        </EntityType>
+        <EntityType Name="NAMED_ACCOUNTS">
+          <Key>
+            <PropertyRef Name="NA_ID" />
+          </Key>
+          <Property Type="Int32" Name="NA_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="ACC_NAME_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ACC_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="OTHER_CRITERIA" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="ACCOUNT_NAMES" Relationship="MaintenanceModel.NA_AN_FK" FromRole="NAMED_ACCOUNTS" ToRole="ACCOUNT_NAMES" />
+          <NavigationProperty Name="ACCOUNT" Relationship="MaintenanceModel.NA_ACC_FK" FromRole="NAMED_ACCOUNTS" ToRole="ACCOUNT" />
+        </EntityType>
+        <Association Name="NA_AN_FK">
+          <End Type="MaintenanceModel.ACCOUNT_NAMES" Role="ACCOUNT_NAMES" Multiplicity="1" />
+          <End Type="MaintenanceModel.NAMED_ACCOUNTS" Role="NAMED_ACCOUNTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCOUNT_NAMES">
+              <PropertyRef Name="ACC_NAME_CODE" />
+            </Principal>
+            <Dependent Role="NAMED_ACCOUNTS">
+              <PropertyRef Name="ACC_NAME_CODE" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="NA_ACC_FK">
+          <End Type="MaintenanceModel.ACCOUNT" Role="ACCOUNT" Multiplicity="1" />
+          <End Type="MaintenanceModel.NAMED_ACCOUNTS" Role="NAMED_ACCOUNTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCOUNT">
+              <PropertyRef Name="ACC_ID" />
+            </Principal>
+            <Dependent Role="NAMED_ACCOUNTS">
+              <PropertyRef Name="ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="RECONCILIATION">
+          <Key>
+            <PropertyRef Name="RCNCL_ID" />
+          </Key>
+          <Property Type="Int32" Name="RCNCL_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="BNK_ACC_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="DateTime" Name="BNK_STATEMENT_DATE" Nullable="false" />
+          <Property Type="Decimal" Name="BEGINNING_BALANCE" Nullable="false" Precision="14" Scale="2" />
+          <Property Type="Decimal" Name="ENDING_BALANCE" Nullable="false" Precision="14" Scale="2" />
+          <Property Type="String" Name="FINISHED_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="BANK_ACCOUNTS" Relationship="MaintenanceModel.RCNCL_BNK_ACC_FK" FromRole="RECONCILIATION" ToRole="BANK_ACCOUNTS" />
+          <NavigationProperty Name="CHK_REGS" Relationship="MaintenanceModel.CKR_RCNCL_FK" FromRole="RECONCILIATION" ToRole="CHK_REGS" />
+        </EntityType>
+        <Association Name="RCNCL_BNK_ACC_FK">
+          <End Type="MaintenanceModel.BANK_ACCOUNTS" Role="BANK_ACCOUNTS" Multiplicity="1" />
+          <End Type="MaintenanceModel.RECONCILIATION" Role="RECONCILIATION" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BANK_ACCOUNTS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Principal>
+            <Dependent Role="RECONCILIATION">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="PAYMENT">
+          <Key>
+            <PropertyRef Name="PYM_ID" />
+          </Key>
+          <Property Type="Int32" Name="PYM_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="BIL_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="PYM_NUM" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="PYM_TYPE" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="PYM_DATE" Nullable="false" />
+          <Property Type="Decimal" Name="AMOUNT" Nullable="false" Precision="12" Scale="2" />
+          <Property Type="Int32" Name="CKR_ID" />
+          <Property Type="Int32" Name="DOC_NUM" />
+          <Property Type="String" Name="MEDIUM" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PO_NUM" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MEMO" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="BNK_ACC_ID" />
+          <Property Type="Int32" Name="BIL_ID_APPLIED_MEMO" />
+          <Property Type="Int32" Name="RCP_ID" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="BANK_ACCOUNTS" Relationship="MaintenanceModel.PYM_BNK_ACC_FK" FromRole="PAYMENT" ToRole="BANK_ACCOUNTS" />
+          <NavigationProperty Name="BILL" Relationship="MaintenanceModel.PYM_BIL_APPLIED_MEMO_FK" FromRole="PAYMENT" ToRole="BILL" />
+          <NavigationProperty Name="BILL1" Relationship="MaintenanceModel.PYM_BIL_FK" FromRole="PAYMENT" ToRole="BILL" />
+          <NavigationProperty Name="CHK_REGS" Relationship="MaintenanceModel.PYM_CKR_FK" FromRole="PAYMENT" ToRole="CHK_REGS" />
+          <NavigationProperty Name="RECEIPT" Relationship="MaintenanceModel.PYM_REC_FK" FromRole="PAYMENT" ToRole="RECEIPT" />
+        </EntityType>
+        <Association Name="PYM_BNK_ACC_FK">
+          <End Type="MaintenanceModel.BANK_ACCOUNTS" Role="BANK_ACCOUNTS" Multiplicity="0..1" />
+          <End Type="MaintenanceModel.PAYMENT" Role="PAYMENT" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BANK_ACCOUNTS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Principal>
+            <Dependent Role="PAYMENT">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PYM_BIL_APPLIED_MEMO_FK">
+          <End Type="MaintenanceModel.BILL" Role="BILL" Multiplicity="0..1" />
+          <End Type="MaintenanceModel.PAYMENT" Role="PAYMENT" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BILL">
+              <PropertyRef Name="BIL_ID" />
+            </Principal>
+            <Dependent Role="PAYMENT">
+              <PropertyRef Name="BIL_ID_APPLIED_MEMO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PYM_BIL_FK">
+          <End Type="MaintenanceModel.BILL" Role="BILL" Multiplicity="1" />
+          <End Type="MaintenanceModel.PAYMENT" Role="PAYMENT" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BILL">
+              <PropertyRef Name="BIL_ID" />
+            </Principal>
+            <Dependent Role="PAYMENT">
+              <PropertyRef Name="BIL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="CHK_REGS">
+          <Key>
+            <PropertyRef Name="CKR_ID" />
+          </Key>
+          <Property Type="Int32" Name="CKR_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CKR_TYPE" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CKR_DATE" Nullable="false" />
+          <Property Type="Int32" Name="PTY_ID" />
+          <Property Type="Int32" Name="DOC_NUM" />
+          <Property Type="Decimal" Name="AMOUNT_CHK" Precision="12" Scale="2" />
+          <Property Type="Decimal" Name="AMOUNT_DEP" Precision="12" Scale="2" />
+          <Property Type="String" Name="MEMO" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="CKR_BATCH" />
+          <Property Type="Int32" Name="BNK_ACC_ID" Nullable="false" />
+          <Property Type="Int32" Name="RCNCL_ID" />
+          <Property Type="DateTime" Name="GL_DATE" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="BANK_ACCOUNTS" Relationship="MaintenanceModel.CKR_BNK_ACC_FK" FromRole="CHK_REGS" ToRole="BANK_ACCOUNTS" />
+          <NavigationProperty Name="PARTy" Relationship="MaintenanceModel.CKR_PTY_FK" FromRole="CHK_REGS" ToRole="PARTy" />
+          <NavigationProperty Name="RECONCILIATION" Relationship="MaintenanceModel.CKR_RCNCL_FK" FromRole="CHK_REGS" ToRole="RECONCILIATION" />
+          <NavigationProperty Name="PAYMENTS" Relationship="MaintenanceModel.PYM_CKR_FK" FromRole="CHK_REGS" ToRole="PAYMENT" />
+          <NavigationProperty Name="GLS" Relationship="MaintenanceModel.GL_CKR_FK" FromRole="CHK_REGS" ToRole="GL" />
+          <NavigationProperty Name="RECEIPTS" Relationship="MaintenanceModel.REC_CKR_FK" FromRole="CHK_REGS" ToRole="RECEIPT" />
+        </EntityType>
+        <Association Name="CKR_BNK_ACC_FK">
+          <End Type="MaintenanceModel.BANK_ACCOUNTS" Role="BANK_ACCOUNTS" Multiplicity="1" />
+          <End Type="MaintenanceModel.CHK_REGS" Role="CHK_REGS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BANK_ACCOUNTS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Principal>
+            <Dependent Role="CHK_REGS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CKR_PTY_FK">
+          <End Type="MaintenanceModel.PARTy" Role="PARTy" Multiplicity="0..1" />
+          <End Type="MaintenanceModel.CHK_REGS" Role="CHK_REGS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTy">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="CHK_REGS">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CKR_RCNCL_FK">
+          <End Type="MaintenanceModel.RECONCILIATION" Role="RECONCILIATION" Multiplicity="0..1" />
+          <End Type="MaintenanceModel.CHK_REGS" Role="CHK_REGS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RECONCILIATION">
+              <PropertyRef Name="RCNCL_ID" />
+            </Principal>
+            <Dependent Role="CHK_REGS">
+              <PropertyRef Name="RCNCL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PYM_CKR_FK">
+          <End Type="MaintenanceModel.CHK_REGS" Role="CHK_REGS" Multiplicity="0..1" />
+          <End Type="MaintenanceModel.PAYMENT" Role="PAYMENT" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CHK_REGS">
+              <PropertyRef Name="CKR_ID" />
+            </Principal>
+            <Dependent Role="PAYMENT">
+              <PropertyRef Name="CKR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="GL">
+          <Key>
+            <PropertyRef Name="GL_ID" />
+          </Key>
+          <Property Type="Int32" Name="GL_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="ACC_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="GL_TYPE" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="GL_DATE" Nullable="false" />
+          <Property Type="Int32" Name="CKR_ID" />
+          <Property Type="String" Name="ALT_ACCNT" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Decimal" Name="AMOUNT_DB" Nullable="false" Precision="12" Scale="2" />
+          <Property Type="Decimal" Name="AMOUNT_CR" Nullable="false" Precision="12" Scale="2" />
+          <Property Type="String" Name="MEMO" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="BIL_DET_ID" />
+          <Property Type="Int32" Name="RCP_ID" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="ACCOUNT" Relationship="MaintenanceModel.GL_ACC_FK" FromRole="GL" ToRole="ACCOUNT" />
+          <NavigationProperty Name="BILL_DETAILS" Relationship="MaintenanceModel.GL_BIL_DET_FK" FromRole="GL" ToRole="BILL_DETAILS" />
+          <NavigationProperty Name="CHK_REGS" Relationship="MaintenanceModel.GL_CKR_FK" FromRole="GL" ToRole="CHK_REGS" />
+          <NavigationProperty Name="RECEIPT" Relationship="MaintenanceModel.GL_REC_FK" FromRole="GL" ToRole="RECEIPT" />
+        </EntityType>
+        <Association Name="GL_ACC_FK">
+          <End Type="MaintenanceModel.ACCOUNT" Role="ACCOUNT" Multiplicity="1" />
+          <End Type="MaintenanceModel.GL" Role="GL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCOUNT">
+              <PropertyRef Name="ACC_ID" />
+            </Principal>
+            <Dependent Role="GL">
+              <PropertyRef Name="ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="GL_BIL_DET_FK">
+          <End Type="MaintenanceModel.BILL_DETAILS" Role="BILL_DETAILS" Multiplicity="0..1" />
+          <End Type="MaintenanceModel.GL" Role="GL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BILL_DETAILS">
+              <PropertyRef Name="BIL_DET_ID" />
+            </Principal>
+            <Dependent Role="GL">
+              <PropertyRef Name="BIL_DET_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="GL_CKR_FK">
+          <End Type="MaintenanceModel.CHK_REGS" Role="CHK_REGS" Multiplicity="0..1" />
+          <End Type="MaintenanceModel.GL" Role="GL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CHK_REGS">
+              <PropertyRef Name="CKR_ID" />
+            </Principal>
+            <Dependent Role="GL">
+              <PropertyRef Name="CKR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="ECS_INTERFACE_ERRORS">
+          <Key>
+            <PropertyRef Name="ERROR_CODE" />
+          </Key>
+          <Property Type="String" Name="ERROR_CODE" Nullable="false" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ERR_MSG" Nullable="false" MaxLength="80" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="RECEIPT">
+          <Key>
+            <PropertyRef Name="RCP_ID" />
+          </Key>
+          <Property Type="Int32" Name="RCP_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="PTY_ID" Nullable="false" />
+          <Property Type="Int32" Name="ACC_ID" Nullable="false" />
+          <Property Type="DateTime" Name="RCP_DATE" Nullable="false" />
+          <Property Type="String" Name="MEDIUM" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DOC_NUM" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="Decimal" Name="AMOUNT" Nullable="false" Precision="12" Scale="2" />
+          <Property Type="Int32" Name="CKR_ID" />
+          <Property Type="String" Name="MEMO" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="GL_DATE" Nullable="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="ACCOUNT" Relationship="MaintenanceModel.REC_ACC_FK" FromRole="RECEIPT" ToRole="ACCOUNT" />
+          <NavigationProperty Name="CHK_REGS" Relationship="MaintenanceModel.REC_CKR_FK" FromRole="RECEIPT" ToRole="CHK_REGS" />
+          <NavigationProperty Name="GLS" Relationship="MaintenanceModel.GL_REC_FK" FromRole="RECEIPT" ToRole="GL" />
+          <NavigationProperty Name="PARTy" Relationship="MaintenanceModel.REC_PTY_FK" FromRole="RECEIPT" ToRole="PARTy" />
+          <NavigationProperty Name="PAYMENTS" Relationship="MaintenanceModel.PYM_REC_FK" FromRole="RECEIPT" ToRole="PAYMENT" />
+        </EntityType>
+        <Association Name="REC_ACC_FK">
+          <End Type="MaintenanceModel.ACCOUNT" Role="ACCOUNT" Multiplicity="1" />
+          <End Type="MaintenanceModel.RECEIPT" Role="RECEIPT" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCOUNT">
+              <PropertyRef Name="ACC_ID" />
+            </Principal>
+            <Dependent Role="RECEIPT">
+              <PropertyRef Name="ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="REC_CKR_FK">
+          <End Type="MaintenanceModel.CHK_REGS" Role="CHK_REGS" Multiplicity="0..1" />
+          <End Type="MaintenanceModel.RECEIPT" Role="RECEIPT" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CHK_REGS">
+              <PropertyRef Name="CKR_ID" />
+            </Principal>
+            <Dependent Role="RECEIPT">
+              <PropertyRef Name="CKR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="GL_REC_FK">
+          <End Type="MaintenanceModel.RECEIPT" Role="RECEIPT" Multiplicity="0..1" />
+          <End Type="MaintenanceModel.GL" Role="GL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RECEIPT">
+              <PropertyRef Name="RCP_ID" />
+            </Principal>
+            <Dependent Role="GL">
+              <PropertyRef Name="RCP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="REC_PTY_FK">
+          <End Type="MaintenanceModel.PARTy" Role="PARTy" Multiplicity="1" />
+          <End Type="MaintenanceModel.RECEIPT" Role="RECEIPT" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTy">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="RECEIPT">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PYM_REC_FK">
+          <End Type="MaintenanceModel.RECEIPT" Role="RECEIPT" Multiplicity="0..1" />
+          <End Type="MaintenanceModel.PAYMENT" Role="PAYMENT" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RECEIPT">
+              <PropertyRef Name="RCP_ID" />
+            </Principal>
+            <Dependent Role="PAYMENT">
+              <PropertyRef Name="RCP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="MaintenanceModelStoreContainer" CdmEntityContainer="Maintenance">
+          <EntitySetMapping Name="ACCNT_TYPES">
+            <EntityTypeMapping TypeName="MaintenanceModel.ACCNT_TYPES">
+              <MappingFragment StoreEntitySet="ACCNT_TYPES">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CATEGORY" ColumnName="CATEGORY" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ACC_TYP_CODE" ColumnName="ACC_TYP_CODE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="ACC_TYP_ID" ColumnName="ACC_TYP_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ACCOUNTS">
+            <EntityTypeMapping TypeName="MaintenanceModel.ACCOUNT">
+              <MappingFragment StoreEntitySet="ACCOUNTS">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="EFF_DATE" ColumnName="EFF_DATE" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="ACC_NUM" ColumnName="ACC_NUM" />
+                <ScalarProperty Name="ACC_TYP_ID" ColumnName="ACC_TYP_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="ACC_ID" ColumnName="ACC_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ATTACHMENT_TYPES">
+            <EntityTypeMapping TypeName="MaintenanceModel.ATTACHMENT_TYPES">
+              <MappingFragment StoreEntitySet="ATTACHMENT_TYPES">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="SHOW_IN_HIERARCHY" ColumnName="SHOW_IN_HIERARCHY" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ATT_TYP_CODE" ColumnName="ATT_TYP_CODE" />
+                <ScalarProperty Name="ATT_TYP_ID" ColumnName="ATT_TYP_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GL_PERIODS">
+            <EntityTypeMapping TypeName="MaintenanceModel.GL_PERIODS">
+              <MappingFragment StoreEntitySet="GL_PERIODS">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CLOSED_FLAG" ColumnName="CLOSED_FLAG" />
+                <ScalarProperty Name="END_DATE" ColumnName="END_DATE" />
+                <ScalarProperty Name="START_DATE" ColumnName="START_DATE" />
+                <ScalarProperty Name="MONTH" ColumnName="MONTH" />
+                <ScalarProperty Name="QUARTER" ColumnName="QUARTER" />
+                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="GLP_ID" ColumnName="GLP_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PARTY_TYPES">
+            <EntityTypeMapping TypeName="MaintenanceModel.PARTY_TYPES">
+              <MappingFragment StoreEntitySet="PARTY_TYPES">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="PTY_TYP_CODE" ColumnName="PTY_TYP_CODE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PTY_TYP_ID" ColumnName="PTY_TYP_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ACCOUNT_MENU_ACCESS">
+            <EntityTypeMapping TypeName="MaintenanceModel.ACCOUNT_MENU_ACCESS">
+              <MappingFragment StoreEntitySet="ACCOUNT_MENU_ACCESS">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ACC_MNU_ID" ColumnName="ACC_MNU_ID" />
+                <ScalarProperty Name="GRANTED_ROLE" ColumnName="GRANTED_ROLE" />
+                <ScalarProperty Name="ACNT_MNU_ACC_ID" ColumnName="ACNT_MNU_ACC_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ACCOUNTING_MENUS">
+            <EntityTypeMapping TypeName="MaintenanceModel.ACCOUNTING_MENUS">
+              <MappingFragment StoreEntitySet="ACCOUNTING_MENUS">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="PARENT_ACC_MNU_ID" ColumnName="PARENT_ACC_MNU_ID" />
+                <ScalarProperty Name="DISPLAY_SEQ" ColumnName="DISPLAY_SEQ" />
+                <ScalarProperty Name="NEED_SEPERATOR_BEFORE_FLAG" ColumnName="NEED_SEPERATOR_BEFORE_FLAG" />
+                <ScalarProperty Name="MENU_ACTION" ColumnName="MENU_ACTION" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="MENU_NAME" ColumnName="MENU_NAME" />
+                <ScalarProperty Name="ACC_MNU_ID" ColumnName="ACC_MNU_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PARTIES">
+            <EntityTypeMapping TypeName="MaintenanceModel.PARTy">
+              <MappingFragment StoreEntitySet="PARTIES">
+                <ScalarProperty Name="CK1" ColumnName="CK1" />
+                <ScalarProperty Name="OTHER_NAME_2" ColumnName="OTHER_NAME_2" />
+                <ScalarProperty Name="OTHER_NAME_1" ColumnName="OTHER_NAME_1" />
+                <ScalarProperty Name="HONORIFIC" ColumnName="HONORIFIC" />
+                <ScalarProperty Name="PREFERRED_NAME" ColumnName="PREFERRED_NAME" />
+                <ScalarProperty Name="MIDDLE_NAME" ColumnName="MIDDLE_NAME" />
+                <ScalarProperty Name="PARTY_ID_2" ColumnName="PARTY_ID_2" />
+                <ScalarProperty Name="GRD_YR_ID" ColumnName="GRD_YR_ID" />
+                <ScalarProperty Name="ACA_CLASS_ID" ColumnName="ACA_CLASS_ID" />
+                <ScalarProperty Name="ADMITTED_FLAG" ColumnName="ADMITTED_FLAG" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ADDRESS_2" ColumnName="ADDRESS_2" />
+                <ScalarProperty Name="SEND_1099_FLAG" ColumnName="SEND_1099_FLAG" />
+                <ScalarProperty Name="ACC_ID" ColumnName="ACC_ID" />
+                <ScalarProperty Name="TITLE" ColumnName="TITLE" />
+                <ScalarProperty Name="GENDER" ColumnName="GENDER" />
+                <ScalarProperty Name="MEMO" ColumnName="MEMO" />
+                <ScalarProperty Name="WEB" ColumnName="WEB" />
+                <ScalarProperty Name="E_M" ColumnName="E_M" />
+                <ScalarProperty Name="FAX" ColumnName="FAX" />
+                <ScalarProperty Name="PHONE_3" ColumnName="PHONE_3" />
+                <ScalarProperty Name="PHONE_2" ColumnName="PHONE_2" />
+                <ScalarProperty Name="PHONE_1" ColumnName="PHONE_1" />
+                <ScalarProperty Name="BIRTH_DATE" ColumnName="BIRTH_DATE" />
+                <ScalarProperty Name="ZIP_EXT" ColumnName="ZIP_EXT" />
+                <ScalarProperty Name="ZIP" ColumnName="ZIP" />
+                <ScalarProperty Name="STATE" ColumnName="STATE" />
+                <ScalarProperty Name="ADDRESS" ColumnName="ADDRESS" />
+                <ScalarProperty Name="CITY" ColumnName="CITY" />
+                <ScalarProperty Name="NAME_MI" ColumnName="NAME_MI" />
+                <ScalarProperty Name="NAME_F" ColumnName="NAME_F" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="PARTY_NUM" ColumnName="PARTY_NUM" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PARTY_USAGES">
+            <EntityTypeMapping TypeName="MaintenanceModel.PARTY_USAGES">
+              <MappingFragment StoreEntitySet="PARTY_USAGES">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="PTY_USG_MODIFIER" ColumnName="PTY_USG_MODIFIER" />
+                <ScalarProperty Name="PTY_TYP_ID" ColumnName="PTY_TYP_ID" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PTY_USG_ID" ColumnName="PTY_USG_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BILL_DETAILS">
+            <EntityTypeMapping TypeName="MaintenanceModel.BILL_DETAILS">
+              <MappingFragment StoreEntitySet="BILL_DETAILS">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="MEMO" ColumnName="MEMO" />
+                <ScalarProperty Name="PRICE" ColumnName="PRICE" />
+                <ScalarProperty Name="QTY" ColumnName="QTY" />
+                <ScalarProperty Name="ITEM_DESCRIPTION" ColumnName="ITEM_DESCRIPTION" />
+                <ScalarProperty Name="ITEM_CODE" ColumnName="ITEM_CODE" />
+                <ScalarProperty Name="LINE_NUM" ColumnName="LINE_NUM" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="BIL_ID" ColumnName="BIL_ID" />
+                <ScalarProperty Name="ACC_ID" ColumnName="ACC_ID" />
+                <ScalarProperty Name="BIL_DET_ID" ColumnName="BIL_DET_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BILLS">
+            <EntityTypeMapping TypeName="MaintenanceModel.BILL">
+              <MappingFragment StoreEntitySet="BILLS">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="GL_DATE" ColumnName="GL_DATE" />
+                <ScalarProperty Name="MEMO_TYPE" ColumnName="MEMO_TYPE" />
+                <ScalarProperty Name="ACC_ID" ColumnName="ACC_ID" />
+                <ScalarProperty Name="MEMO" ColumnName="MEMO" />
+                <ScalarProperty Name="PO_NUM" ColumnName="PO_NUM" />
+                <ScalarProperty Name="DATE_DUE" ColumnName="DATE_DUE" />
+                <ScalarProperty Name="DATE_BILLED" ColumnName="DATE_BILLED" />
+                <ScalarProperty Name="BIL_TYPE" ColumnName="BIL_TYPE" />
+                <ScalarProperty Name="INV_NUM" ColumnName="INV_NUM" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="BIL_ID" ColumnName="BIL_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GL_REPORT_GROUP_USAGES">
+            <EntityTypeMapping TypeName="MaintenanceModel.GL_REPORT_GROUP_USAGES">
+              <MappingFragment StoreEntitySet="GL_REPORT_GROUP_USAGES">
+                <ScalarProperty Name="TOTAL_MULTIPLY_FACTOR" ColumnName="TOTAL_MULTIPLY_FACTOR" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="DISPLAY_DESCRIPTION" ColumnName="DISPLAY_DESCRIPTION" />
+                <ScalarProperty Name="AMT_CALC_FCT" ColumnName="AMT_CALC_FCT" />
+                <ScalarProperty Name="DISPLAY_MULTIPLY_FACTOR" ColumnName="DISPLAY_MULTIPLY_FACTOR" />
+                <ScalarProperty Name="DISPLAY_SEQ" ColumnName="DISPLAY_SEQ" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="ACC_TYP_ID" ColumnName="ACC_TYP_ID" />
+                <ScalarProperty Name="RG_ID" ColumnName="RG_ID" />
+                <ScalarProperty Name="RGU_ID" ColumnName="RGU_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GL_REPORT_GROUPS">
+            <EntityTypeMapping TypeName="MaintenanceModel.GL_REPORT_GROUPS">
+              <MappingFragment StoreEntitySet="GL_REPORT_GROUPS">
+                <ScalarProperty Name="DISPLAY_MULTIPLY_FACTOR" ColumnName="DISPLAY_MULTIPLY_FACTOR" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="DISPLAY_SEQ" ColumnName="DISPLAY_SEQ" />
+                <ScalarProperty Name="RG_ID_PARENT" ColumnName="RG_ID_PARENT" />
+                <ScalarProperty Name="TOTAL_MULTIPLY_FACTOR" ColumnName="TOTAL_MULTIPLY_FACTOR" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="RPT_ID" ColumnName="RPT_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="RG_ID" ColumnName="RG_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GL_REPORTS">
+            <EntityTypeMapping TypeName="MaintenanceModel.GL_REPORTS">
+              <MappingFragment StoreEntitySet="GL_REPORTS">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="TITLE" ColumnName="TITLE" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="RPT_ID" ColumnName="RPT_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ACCOUNT_NAMES">
+            <EntityTypeMapping TypeName="MaintenanceModel.ACCOUNT_NAMES">
+              <MappingFragment StoreEntitySet="ACCOUNT_NAMES">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ACC_NAME_CODE" ColumnName="ACC_NAME_CODE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BANK_ACCOUNTS">
+            <EntityTypeMapping TypeName="MaintenanceModel.BANK_ACCOUNTS">
+              <MappingFragment StoreEntitySet="BANK_ACCOUNTS">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="BNK_ACC_NUM" ColumnName="BNK_ACC_NUM" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="BNK_ACC_CODE" ColumnName="BNK_ACC_CODE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="BNK_ACC_ID" ColumnName="BNK_ACC_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="NAMED_ACCOUNTS">
+            <EntityTypeMapping TypeName="MaintenanceModel.NAMED_ACCOUNTS">
+              <MappingFragment StoreEntitySet="NAMED_ACCOUNTS">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="OTHER_CRITERIA" ColumnName="OTHER_CRITERIA" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="ACC_ID" ColumnName="ACC_ID" />
+                <ScalarProperty Name="ACC_NAME_CODE" ColumnName="ACC_NAME_CODE" />
+                <ScalarProperty Name="NA_ID" ColumnName="NA_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="RECONCILIATIONS">
+            <EntityTypeMapping TypeName="MaintenanceModel.RECONCILIATION">
+              <MappingFragment StoreEntitySet="RECONCILIATIONS">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="FINISHED_FLAG" ColumnName="FINISHED_FLAG" />
+                <ScalarProperty Name="ENDING_BALANCE" ColumnName="ENDING_BALANCE" />
+                <ScalarProperty Name="BEGINNING_BALANCE" ColumnName="BEGINNING_BALANCE" />
+                <ScalarProperty Name="BNK_STATEMENT_DATE" ColumnName="BNK_STATEMENT_DATE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="BNK_ACC_ID" ColumnName="BNK_ACC_ID" />
+                <ScalarProperty Name="RCNCL_ID" ColumnName="RCNCL_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PAYMENTS">
+            <EntityTypeMapping TypeName="MaintenanceModel.PAYMENT">
+              <MappingFragment StoreEntitySet="PAYMENTS">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="RCP_ID" ColumnName="RCP_ID" />
+                <ScalarProperty Name="BIL_ID_APPLIED_MEMO" ColumnName="BIL_ID_APPLIED_MEMO" />
+                <ScalarProperty Name="BNK_ACC_ID" ColumnName="BNK_ACC_ID" />
+                <ScalarProperty Name="MEMO" ColumnName="MEMO" />
+                <ScalarProperty Name="PO_NUM" ColumnName="PO_NUM" />
+                <ScalarProperty Name="MEDIUM" ColumnName="MEDIUM" />
+                <ScalarProperty Name="DOC_NUM" ColumnName="DOC_NUM" />
+                <ScalarProperty Name="CKR_ID" ColumnName="CKR_ID" />
+                <ScalarProperty Name="AMOUNT" ColumnName="AMOUNT" />
+                <ScalarProperty Name="PYM_DATE" ColumnName="PYM_DATE" />
+                <ScalarProperty Name="PYM_TYPE" ColumnName="PYM_TYPE" />
+                <ScalarProperty Name="PYM_NUM" ColumnName="PYM_NUM" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="BIL_ID" ColumnName="BIL_ID" />
+                <ScalarProperty Name="PYM_ID" ColumnName="PYM_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CHK_REGS">
+            <EntityTypeMapping TypeName="MaintenanceModel.CHK_REGS">
+              <MappingFragment StoreEntitySet="CHK_REGS">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="GL_DATE" ColumnName="GL_DATE" />
+                <ScalarProperty Name="RCNCL_ID" ColumnName="RCNCL_ID" />
+                <ScalarProperty Name="BNK_ACC_ID" ColumnName="BNK_ACC_ID" />
+                <ScalarProperty Name="CKR_BATCH" ColumnName="CKR_BATCH" />
+                <ScalarProperty Name="MEMO" ColumnName="MEMO" />
+                <ScalarProperty Name="AMOUNT_DEP" ColumnName="AMOUNT_DEP" />
+                <ScalarProperty Name="AMOUNT_CHK" ColumnName="AMOUNT_CHK" />
+                <ScalarProperty Name="DOC_NUM" ColumnName="DOC_NUM" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="CKR_DATE" ColumnName="CKR_DATE" />
+                <ScalarProperty Name="CKR_TYPE" ColumnName="CKR_TYPE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CKR_ID" ColumnName="CKR_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GLS">
+            <EntityTypeMapping TypeName="MaintenanceModel.GL">
+              <MappingFragment StoreEntitySet="GLS">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="RCP_ID" ColumnName="RCP_ID" />
+                <ScalarProperty Name="BIL_DET_ID" ColumnName="BIL_DET_ID" />
+                <ScalarProperty Name="MEMO" ColumnName="MEMO" />
+                <ScalarProperty Name="AMOUNT_CR" ColumnName="AMOUNT_CR" />
+                <ScalarProperty Name="AMOUNT_DB" ColumnName="AMOUNT_DB" />
+                <ScalarProperty Name="ALT_ACCNT" ColumnName="ALT_ACCNT" />
+                <ScalarProperty Name="CKR_ID" ColumnName="CKR_ID" />
+                <ScalarProperty Name="GL_DATE" ColumnName="GL_DATE" />
+                <ScalarProperty Name="GL_TYPE" ColumnName="GL_TYPE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="ACC_ID" ColumnName="ACC_ID" />
+                <ScalarProperty Name="GL_ID" ColumnName="GL_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ECS_INTERFACE_ERRORS">
+            <EntityTypeMapping TypeName="MaintenanceModel.ECS_INTERFACE_ERRORS">
+              <MappingFragment StoreEntitySet="ECS_INTERFACE_ERRORS">
+                <ScalarProperty Name="ERR_MSG" ColumnName="ERR_MSG" />
+                <ScalarProperty Name="ERROR_CODE" ColumnName="ERROR_CODE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="RECEIPTS">
+            <EntityTypeMapping TypeName="MaintenanceModel.RECEIPT">
+              <MappingFragment StoreEntitySet="RECEIPTS">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="GL_DATE" ColumnName="GL_DATE" />
+                <ScalarProperty Name="MEMO" ColumnName="MEMO" />
+                <ScalarProperty Name="CKR_ID" ColumnName="CKR_ID" />
+                <ScalarProperty Name="AMOUNT" ColumnName="AMOUNT" />
+                <ScalarProperty Name="DOC_NUM" ColumnName="DOC_NUM" />
+                <ScalarProperty Name="MEDIUM" ColumnName="MEDIUM" />
+                <ScalarProperty Name="RCP_DATE" ColumnName="RCP_DATE" />
+                <ScalarProperty Name="ACC_ID" ColumnName="ACC_ID" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="RCP_ID" ColumnName="RCP_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="False" />
+        <DesignerProperty Name="EnablePluralization" Value="True" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="MaintenanceModel" ZoomLevel="77">
+        <EntityTypeShape EntityType="MaintenanceModel.ACCNT_TYPES" Width="1.5" PointX="5.375" PointY="5.75" Height="2.7494921874999996" />
+        <EntityTypeShape EntityType="MaintenanceModel.ACCOUNT" Width="1.5" PointX="7.625" PointY="5.625" Height="3.1340950520833326" />
+        <AssociationConnector Association="MaintenanceModel.ACC_ACC_TYP_FK" >
+          <ConnectorPoint PointX="6.875" PointY="7.2857950260416668" />
+          <ConnectorPoint PointX="7.322916666666667" PointY="7.285795026041666" />
+          <ConnectorPoint PointX="7.489583333333333" PointY="7.2857950260416668" />
+          <ConnectorPoint PointX="7.625" PointY="7.2857950260416668" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="MaintenanceModel.ATTACHMENT_TYPES" Width="1.5" PointX="0.75" PointY="0.75" Height="2.7494921874999996" />
+        <EntityTypeShape EntityType="MaintenanceModel.GL_PERIODS" Width="1.5" PointX="3.75" PointY="0.75" Height="3.5186979166666674" />
+        <EntityTypeShape EntityType="MaintenanceModel.PARTY_TYPES" Width="1.5" PointX="0.75" PointY="4.75" Height="2.5571907552083353" />
+        <EntityTypeShape EntityType="MaintenanceModel.ACCOUNT_MENU_ACCESS" Width="1.5" PointX="3" PointY="10.625" Height="2.5571907552083317" />
+        <EntityTypeShape EntityType="MaintenanceModel.ACCOUNTING_MENUS" Width="1.5" PointX="0.75" PointY="10" Height="3.7109993489583317" />
+        <AssociationConnector Association="MaintenanceModel.AMA_AM_FK" >
+          <ConnectorPoint PointX="2.25" PointY="11.903595377604166" />
+          <ConnectorPoint PointX="3" PointY="11.903595377604166" />
+        </AssociationConnector>
+        <AssociationConnector Association="MaintenanceModel.AM_AM_FK" >
+          <ConnectorPoint PointX="1.2819230769230767" PointY="13.710999348958332" />
+          <ConnectorPoint PointX="1.2819230769230767" PointY="13.960999348958332" />
+          <ConnectorPoint PointX="1.7284615384615383" PointY="13.960999348958332" />
+          <ConnectorPoint PointX="1.7284615384615383" PointY="13.710999348958332" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="MaintenanceModel.PARTy" Width="1.5" PointX="9.875" PointY="2.875" Height="8.7108365885416674" />
+        <EntityTypeShape EntityType="MaintenanceModel.PARTY_USAGES" Width="1.5" PointX="12.125" PointY="5.75" Height="3.1340950520833317" />
+        <AssociationConnector Association="MaintenanceModel.PTY_ACC_FK" >
+          <ConnectorPoint PointX="9.125" PointY="7.52460824512736" />
+          <ConnectorPoint PointX="9.4791666666666661" PointY="7.524608245127359" />
+          <ConnectorPoint PointX="9.7395833333333339" PointY="7.52460824512736" />
+          <ConnectorPoint PointX="9.875" PointY="7.52460824512736" />
+        </AssociationConnector>
+        <AssociationConnector Association="MaintenanceModel.PTY_USG_PTY_FK" >
+          <ConnectorPoint PointX="11.375" PointY="7.3170475260416659" />
+          <ConnectorPoint PointX="11.729166666666666" PointY="7.317047526041665" />
+          <ConnectorPoint PointX="11.895833333333334" PointY="7.3170475260416659" />
+          <ConnectorPoint PointX="12.125" PointY="7.3170475260416659" />
+        </AssociationConnector>
+        <AssociationConnector Association="MaintenanceModel.PTY_USG_PTY_TYP_FK" >
+          <ConnectorPoint PointX="2.25" PointY="6.12474609375" />
+          <ConnectorPoint PointX="5.125" PointY="6.12474609375" />
+          <ConnectorPoint PointX="5.125" PointY="9.9706022135416656" />
+          <ConnectorPoint PointX="7.166666666666667" PointY="9.9706022135416639" />
+          <ConnectorPoint PointX="7.489583333333333" PointY="9.9706022135416656" />
+          <ConnectorPoint PointX="9.5" PointY="9.9706022135416656" />
+          <ConnectorPoint PointX="9.5" PointY="12.220439453125003" />
+          <ConnectorPoint PointX="9.5416666666666661" PointY="12.220439453125001" />
+          <ConnectorPoint PointX="9.8333333333333339" PointY="12.220439453125003" />
+          <ConnectorPoint PointX="11.75" PointY="12.220439453125003" />
+          <ConnectorPoint PointX="11.75" PointY="9.1340950520833317" />
+          <ConnectorPoint PointX="12.875" PointY="9.1340950520833317" />
+          <ConnectorPoint PointX="12.875" PointY="8.8840950520833317" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="MaintenanceModel.BILL_DETAILS" Width="1.5" PointX="17.375" PointY="5.25" Height="4.0956022135416674" />
+        <EntityTypeShape EntityType="MaintenanceModel.BILL" Width="1.5" PointX="15.125" PointY="5" Height="4.6725065104166674" />
+        <AssociationConnector Association="MaintenanceModel.BIL_ACC_FK" >
+          <ConnectorPoint PointX="9.125" PointY="6.5435521225636792" />
+          <ConnectorPoint PointX="9.625" PointY="6.5435521225636792" />
+          <ConnectorPoint PointX="9.625" PointY="12.787740885416667" />
+          <ConnectorPoint PointX="10.541666666666666" PointY="12.787740885416667" />
+          <ConnectorPoint PointX="10.708333333333334" PointY="12.787740885416667" />
+          <ConnectorPoint PointX="12.125" PointY="12.787740885416667" />
+          <ConnectorPoint PointX="12.125" PointY="10.322734375" />
+          <ConnectorPoint PointX="15.875" PointY="10.322734375" />
+          <ConnectorPoint PointX="15.875" PointY="10.057109375" />
+        </AssociationConnector>
+        <AssociationConnector Association="MaintenanceModel.BIL_DET_ACC_FK" >
+          <ConnectorPoint PointX="9.125" PointY="8.3536101686604827" />
+          <ConnectorPoint PointX="9.4791666666666661" PointY="8.3536101686604809" />
+          <ConnectorPoint PointX="9.7395833333333339" PointY="8.3536101686604827" />
+          <ConnectorPoint PointX="9.75" PointY="8.3536101686604827" />
+          <ConnectorPoint PointX="9.75" PointY="12.412740885416667" />
+          <ConnectorPoint PointX="10.541666666666666" PointY="12.412740885416667" />
+          <ConnectorPoint PointX="10.708333333333334" PointY="12.412740885416667" />
+          <ConnectorPoint PointX="11.875" PointY="12.412740885416667" />
+          <ConnectorPoint PointX="11.875" PointY="10.307109375" />
+          <ConnectorPoint PointX="17.125" PointY="10.307109375" />
+          <ConnectorPoint PointX="17.125" PointY="10.125" />
+          <ConnectorPoint PointX="17.871092812500002" PointY="10.125" />
+          <ConnectorPoint PointX="17.871092812500002" PointY="9.5379036458333335" />
+        </AssociationConnector>
+        <AssociationConnector Association="MaintenanceModel.BIL_DET_BIL_FK" >
+          <ConnectorPoint PointX="16.625" PointY="7.3939518229166667" />
+          <ConnectorPoint PointX="17.375" PointY="7.3939518229166667" />
+        </AssociationConnector>
+        <AssociationConnector Association="MaintenanceModel.BIL_PTY_FK" >
+          <ConnectorPoint PointX="11.375" PointY="9.6581022135416656" />
+          <ConnectorPoint PointX="11.666666666666666" PointY="9.6581022135416656" />
+          <ConnectorPoint PointX="11.895833333333334" PointY="9.6581022135416656" />
+          <ConnectorPoint PointX="15.125" PointY="9.6581022135416656" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="MaintenanceModel.GL_REPORT_GROUP_USAGES" Width="1.5" PointX="12.875" PointY="10.5" Height="3.9033007812500031" />
+        <EntityTypeShape EntityType="MaintenanceModel.GL_REPORT_GROUPS" Width="1.5" PointX="7.625" PointY="13" Height="4.0956022135416674" />
+        <EntityTypeShape EntityType="MaintenanceModel.GL_REPORTS" Width="1.5" PointX="5.375" PointY="13.75" Height="2.7494921875000031" />
+        <AssociationConnector Association="MaintenanceModel.RGU_ACC_TYP_FK" >
+          <ConnectorPoint PointX="6.875" PointY="8.8840950520833335" />
+          <ConnectorPoint PointX="7.25" PointY="9.2590950520833335" />
+          <ConnectorPoint PointX="7.25" PointY="12.618032226562502" />
+          <ConnectorPoint PointX="7.322916666666667" PointY="12.618032226562502" />
+          <ConnectorPoint PointX="7.489583333333333" PointY="12.618032226562502" />
+          <ConnectorPoint PointX="8.2916666666666661" PointY="12.618032226562502" />
+          <ConnectorPoint PointX="8.4583333333333339" PointY="12.618032226562502" />
+          <ConnectorPoint PointX="8.6979186666666664" PointY="12.618032226562502" />
+          <ConnectorPoint PointX="8.8645853333333342" PointY="12.618032226562502" />
+          <ConnectorPoint PointX="9.5416666666666661" PointY="12.618032226562502" />
+          <ConnectorPoint PointX="9.7083333333333339" PointY="12.618032226562502" />
+          <ConnectorPoint PointX="10.541666666666666" PointY="12.618032226562502" />
+          <ConnectorPoint PointX="10.708333333333334" PointY="12.618032226562502" />
+          <ConnectorPoint PointX="12.041666666666666" PointY="12.618032226562502" />
+          <ConnectorPoint PointX="12.208333333333334" PointY="12.618032226562502" />
+          <ConnectorPoint PointX="12.875" PointY="12.618032226562502" />
+        </AssociationConnector>
+        <AssociationConnector Association="MaintenanceModel.RGU_RG_FK" >
+          <ConnectorPoint PointX="9.125" PointY="13.701650390625002" />
+          <ConnectorPoint PointX="10.541666666666666" PointY="13.701650390625002" />
+          <ConnectorPoint PointX="10.708333333333334" PointY="13.701650390625002" />
+          <ConnectorPoint PointX="12.479166666666666" PointY="13.701650390625002" />
+          <ConnectorPoint PointX="12.708333333333334" PointY="13.701650390625002" />
+          <ConnectorPoint PointX="12.875" PointY="13.701650390625002" />
+        </AssociationConnector>
+        <AssociationConnector Association="MaintenanceModel.RG_RG_FK" >
+          <ConnectorPoint PointX="8.1569230769230767" PointY="17.095602213541667" />
+          <ConnectorPoint PointX="8.1569230769230767" PointY="17.345602213541667" />
+          <ConnectorPoint PointX="8.60346153846154" PointY="17.345602213541667" />
+          <ConnectorPoint PointX="8.60346153846154" PointY="17.095602213541667" />
+        </AssociationConnector>
+        <AssociationConnector Association="MaintenanceModel.RG_RPT_FK" >
+          <ConnectorPoint PointX="6.875" PointY="15.124746093750002" />
+          <ConnectorPoint PointX="7.322916666666667" PointY="15.124746093750002" />
+          <ConnectorPoint PointX="7.489583333333333" PointY="15.124746093750002" />
+          <ConnectorPoint PointX="7.625" PointY="15.124746093750002" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="MaintenanceModel.ACCOUNT_NAMES" Width="1.5" PointX="10.625" PointY="0.75" Height="2.3648893229166674" />
+        <EntityTypeShape EntityType="MaintenanceModel.BANK_ACCOUNTS" Width="1.5" PointX="6.375" PointY="2.125" Height="2.7494921875000031" />
+        <EntityTypeShape EntityType="MaintenanceModel.NAMED_ACCOUNTS" Width="1.5" PointX="12.875" PointY="2.375" Height="3.1340950520833388" />
+        <AssociationConnector Association="MaintenanceModel.NA_AN_FK" >
+          <ConnectorPoint PointX="12.125" PointY="2.7449446614583337" />
+          <ConnectorPoint PointX="12.875" PointY="2.7449446614583337" />
+        </AssociationConnector>
+        <AssociationConnector Association="MaintenanceModel.NA_ACC_FK" >
+          <ConnectorPoint PointX="8.531252" PointY="5.625" />
+          <ConnectorPoint PointX="8.531252" PointY="3.035" />
+          <ConnectorPoint PointX="10.39" PointY="3.035" />
+          <ConnectorPoint PointX="10.39" PointY="3.2648893229166691" />
+          <ConnectorPoint PointX="12.5" PointY="3.2648893229166691" />
+          <ConnectorPoint PointX="12.5" PointY="4.1582718567708294" />
+          <ConnectorPoint PointX="12.875" PointY="4.1582718567708294" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="MaintenanceModel.RECONCILIATION" Width="1.5" PointX="8.625" PointY="17.875" Height="3.3263964843750031" />
+        <AssociationConnector Association="MaintenanceModel.RCNCL_BNK_ACC_FK" >
+          <ConnectorPoint PointX="7.40625" PointY="5.451396484375" />
+          <ConnectorPoint PointX="7.40625" PointY="19.634348958333334" />
+          <ConnectorPoint PointX="8.625" PointY="19.634348958333334" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="MaintenanceModel.PAYMENT" Width="1.5" PointX="20.375" PointY="3.5" Height="5.2494108072916674" />
+        <AssociationConnector Association="MaintenanceModel.PYM_BNK_ACC_FK" >
+          <ConnectorPoint PointX="7.875" PointY="3.8549746118012491" />
+          <ConnectorPoint PointX="8.4479186666666664" PointY="3.8549746118012487" />
+          <ConnectorPoint PointX="8.6145853333333342" PointY="3.8549746118012491" />
+          <ConnectorPoint PointX="9.5625" PointY="3.8549746118012491" />
+          <ConnectorPoint PointX="9.5625" PointY="12.475240885416667" />
+          <ConnectorPoint PointX="10.541666666666666" PointY="12.475240885416667" />
+          <ConnectorPoint PointX="10.708333333333334" PointY="12.475240885416667" />
+          <ConnectorPoint PointX="12.041666666666666" PointY="12.475240885416667" />
+          <ConnectorPoint PointX="12.208333333333334" PointY="12.475240885416667" />
+          <ConnectorPoint PointX="12.625" PointY="12.475240885416667" />
+          <ConnectorPoint PointX="12.625" PointY="10.338359375" />
+          <ConnectorPoint PointX="17.25" PointY="10.338359375" />
+          <ConnectorPoint PointX="17.25" PointY="10.1875" />
+          <ConnectorPoint PointX="19.885416666666668" PointY="10.1875" />
+          <ConnectorPoint PointX="20.052083333333332" PointY="10.1875" />
+          <ConnectorPoint PointX="21.131956396484377" PointY="10.1875" />
+          <ConnectorPoint PointX="21.131956396484377" PointY="9.1340136718749978" />
+        </AssociationConnector>
+        <AssociationConnector Association="MaintenanceModel.PYM_BIL_APPLIED_MEMO_FK" >
+          <ConnectorPoint PointX="16.625" PointY="5.09375" />
+          <ConnectorPoint PointX="20.375" PointY="5.09375" />
+        </AssociationConnector>
+        <AssociationConnector Association="MaintenanceModel.PYM_BIL_FK" >
+          <ConnectorPoint PointX="16.625" PointY="9.8287565104166674" />
+          <ConnectorPoint PointX="17.78775947916667" PointY="9.8287565104166674" />
+          <ConnectorPoint PointX="17.954426145833335" PointY="9.8287565104166674" />
+          <ConnectorPoint PointX="19.885416666666668" PointY="9.8287565104166674" />
+          <ConnectorPoint PointX="20.052083333333332" PointY="9.8287565104166674" />
+          <ConnectorPoint PointX="20.722225698242188" PointY="9.8287565104166674" />
+          <ConnectorPoint PointX="20.722225698242188" PointY="9.1340136718749978" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="MaintenanceModel.CHK_REGS" Width="1.5" PointX="15.125" PointY="11.25" Height="5.057109374999996" />
+        <AssociationConnector Association="MaintenanceModel.CKR_BNK_ACC_FK" >
+          <ConnectorPoint PointX="7.875" PointY="4.684437548088118" />
+          <ConnectorPoint PointX="8.4479186666666664" PointY="4.6844375480881171" />
+          <ConnectorPoint PointX="8.6145853333333342" PointY="4.684437548088118" />
+          <ConnectorPoint PointX="9.4791666666666661" PointY="4.6844375480881171" />
+          <ConnectorPoint PointX="9.6458333333333339" PointY="4.684437548088118" />
+          <ConnectorPoint PointX="9.65625" PointY="4.684437548088118" />
+          <ConnectorPoint PointX="9.65625" PointY="12.537740885416667" />
+          <ConnectorPoint PointX="10.541666666666666" PointY="12.537740885416667" />
+          <ConnectorPoint PointX="10.708333333333334" PointY="12.537740885416667" />
+          <ConnectorPoint PointX="12.041666666666666" PointY="12.537740885416667" />
+          <ConnectorPoint PointX="12.208333333333334" PointY="12.537740885416667" />
+          <ConnectorPoint PointX="12.5625" PointY="12.537740885416667" />
+          <ConnectorPoint PointX="12.5625" PointY="10.432109375" />
+          <ConnectorPoint PointX="15.500000499999999" PointY="10.432109375" />
+          <ConnectorPoint PointX="15.500000499999999" PointY="11.25" />
+        </AssociationConnector>
+        <AssociationConnector Association="MaintenanceModel.CKR_PTY_FK" >
+          <ConnectorPoint PointX="10.625" PointY="12.162740885416666" />
+          <ConnectorPoint PointX="10.625" PointY="15.578756510416669" />
+          <ConnectorPoint PointX="15.125" PointY="15.578756510416669" />
+        </AssociationConnector>
+        <AssociationConnector Association="MaintenanceModel.CKR_RCNCL_FK" >
+          <ConnectorPoint PointX="10.125" PointY="19.634348958333334" />
+          <ConnectorPoint PointX="15.875" PointY="19.634348958333334" />
+          <ConnectorPoint PointX="15.875" PointY="16.691712239583335" />
+        </AssociationConnector>
+        <AssociationConnector Association="MaintenanceModel.PYM_CKR_FK" >
+          <ConnectorPoint PointX="16.625" PointY="16.059510091145832" />
+          <ConnectorPoint PointX="21.53125" PointY="16.059510091145832" />
+          <ConnectorPoint PointX="21.53125" PointY="9.1340136718749978" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="MaintenanceModel.GL" Width="1.5" PointX="19.625" PointY="10.5" Height="4.6725065104166674" />
+        <AssociationConnector Association="MaintenanceModel.GL_ACC_FK" >
+          <ConnectorPoint PointX="8.375" PointY="9.9129036458333317" />
+          <ConnectorPoint PointX="8.375" PointY="12.75" />
+          <ConnectorPoint PointX="10.541666666666666" PointY="12.75" />
+          <ConnectorPoint PointX="10.708333333333334" PointY="12.75" />
+          <ConnectorPoint PointX="12.625" PointY="12.75" />
+          <ConnectorPoint PointX="12.625" PointY="14.653300781250003" />
+          <ConnectorPoint PointX="14.541666666666666" PointY="14.653300781250003" />
+          <ConnectorPoint PointX="14.708333333333334" PointY="14.653300781250003" />
+          <ConnectorPoint PointX="14.875" PointY="14.653300781250003" />
+          <ConnectorPoint PointX="14.875" PointY="11" />
+          <ConnectorPoint PointX="15.416667166666665" PointY="11" />
+          <ConnectorPoint PointX="15.583333833333333" PointY="11" />
+          <ConnectorPoint PointX="17.125" PointY="11" />
+          <ConnectorPoint PointX="17.125" PointY="15.489807942708339" />
+          <ConnectorPoint PointX="19.25" PointY="15.489807942708339" />
+          <ConnectorPoint PointX="19.25" PointY="11.332822829739971" />
+          <ConnectorPoint PointX="19.625" PointY="11.332822829739971" />
+        </AssociationConnector>
+        <AssociationConnector Association="MaintenanceModel.GL_BIL_DET_FK" >
+          <ConnectorPoint PointX="18.875" PointY="9.3672086588541656" />
+          <ConnectorPoint PointX="19.96875" PointY="9.3672086588541656" />
+          <ConnectorPoint PointX="19.96875" PointY="10.5" />
+        </AssociationConnector>
+        <AssociationConnector Association="MaintenanceModel.GL_CKR_FK" >
+          <ConnectorPoint PointX="16.625" PointY="15.333557942708335" />
+          <ConnectorPoint PointX="17.041666666666668" PointY="15.333557942708335" />
+          <ConnectorPoint PointX="17.208333333333332" PointY="15.333557942708335" />
+          <ConnectorPoint PointX="19.166666666666668" PointY="15.333557942708335" />
+          <ConnectorPoint PointX="19.333333333333332" PointY="15.333557942708335" />
+          <ConnectorPoint PointX="19.625" PointY="15.333557942708335" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="MaintenanceModel.ECS_INTERFACE_ERRORS" Width="1.5" PointX="5.375" PointY="10.75" Height="1.4033821614583246" />
+        <EntityTypeShape EntityType="MaintenanceModel.RECEIPT" Width="1.5" PointX="17.375" PointY="10.375" Height="4.8648079427083388" />
+        <AssociationConnector Association="MaintenanceModel.REC_ACC_FK" >
+          <ConnectorPoint PointX="8.781252" PointY="9.9129036458333317" />
+          <ConnectorPoint PointX="8.781252" PointY="12.807403971354169" />
+          <ConnectorPoint PointX="10.541666666666666" PointY="12.807403971354169" />
+          <ConnectorPoint PointX="10.708333333333334" PointY="12.807403971354169" />
+          <ConnectorPoint PointX="12.5625" PointY="12.807403971354169" />
+          <ConnectorPoint PointX="12.5625" PointY="14.903300781250003" />
+          <ConnectorPoint PointX="14.625" PointY="14.903300781250003" />
+          <ConnectorPoint PointX="14.625" PointY="10.984375" />
+          <ConnectorPoint PointX="15.416667166666665" PointY="10.984375" />
+          <ConnectorPoint PointX="15.583333833333333" PointY="10.984375" />
+          <ConnectorPoint PointX="17" PointY="10.984375" />
+          <ConnectorPoint PointX="17" PointY="13.119903471354171" />
+          <ConnectorPoint PointX="17.041666666666668" PointY="13.119903471354171" />
+          <ConnectorPoint PointX="17.208333333333332" PointY="13.119903471354171" />
+          <ConnectorPoint PointX="17.375" PointY="13.119903471354171" />
+        </AssociationConnector>
+        <AssociationConnector Association="MaintenanceModel.REC_CKR_FK" >
+          <ConnectorPoint PointX="16.625" PointY="14.242355707031255" />
+          <ConnectorPoint PointX="17.041666666666668" PointY="14.242355707031255" />
+          <ConnectorPoint PointX="17.208333333333332" PointY="14.242355707031255" />
+          <ConnectorPoint PointX="17.375" PointY="14.242355707031255" />
+        </AssociationConnector>
+        <AssociationConnector Association="MaintenanceModel.GL_REC_FK" >
+          <ConnectorPoint PointX="18.875" PointY="13.348815386224155" />
+          <ConnectorPoint PointX="19.166666666666668" PointY="13.348815386224155" />
+          <ConnectorPoint PointX="19.333333333333332" PointY="13.348815386224155" />
+          <ConnectorPoint PointX="19.625" PointY="13.348815386224155" />
+        </AssociationConnector>
+        <AssociationConnector Association="MaintenanceModel.REC_PTY_FK" >
+          <ConnectorPoint PointX="11.375" PointY="5.259715924479174" />
+          <ConnectorPoint PointX="11.8125" PointY="5.259715924479174" />
+          <ConnectorPoint PointX="11.8125" PointY="10.353984375" />
+          <ConnectorPoint PointX="17" PointY="10.353984375" />
+          <ConnectorPoint PointX="17" PointY="10.140625" />
+          <ConnectorPoint PointX="18.37304590625" PointY="10.140625" />
+          <ConnectorPoint PointX="18.37304590625" PointY="10.375" />
+        </AssociationConnector>
+        <AssociationConnector Association="MaintenanceModel.PYM_REC_FK" >
+          <ConnectorPoint PointX="18.875" PointY="10.40625" />
+          <ConnectorPoint PointX="19.885416666666668" PointY="10.40625" />
+          <ConnectorPoint PointX="20.052083333333332" PointY="10.40625" />
+          <ConnectorPoint PointX="21.3281225" PointY="10.40625" />
+          <ConnectorPoint PointX="21.3281225" PointY="9.1340136718749978" />
+        </AssociationConnector>
+        </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

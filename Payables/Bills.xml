@@ -1,0 +1,8 @@
+﻿<bills>
+  <bill>
+    <bil_id></bil_id>
+    <amt></amt>
+    <pty_id></pty_id>
+    <bil_sel></bil_sel>
+  </bill>
+</bills>

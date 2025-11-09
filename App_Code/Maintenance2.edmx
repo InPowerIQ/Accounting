@@ -1,0 +1,898 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="AdminModel2.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="12.1" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="AdminModel2StoreContainer">
+          <EntitySet Name="ACCNT_TYPES" EntityType="AdminModel2.Store.ACCNT_TYPES" store:Type="Tables" Schema="ACC4" />
+          <EntitySet Name="ACCOUNT_MENU_ACCESS" EntityType="AdminModel2.Store.ACCOUNT_MENU_ACCESS" store:Type="Tables" Schema="ACC4" />
+          <EntitySet Name="ACCOUNT_NAMES" EntityType="AdminModel2.Store.ACCOUNT_NAMES" store:Type="Tables" Schema="ACC4" />
+          <EntitySet Name="ACCOUNTING_MENUS" EntityType="AdminModel2.Store.ACCOUNTING_MENUS" store:Type="Tables" Schema="ACC4" />
+          <EntitySet Name="ACCOUNTS" EntityType="AdminModel2.Store.ACCOUNTS" store:Type="Tables" Schema="ACC4" />
+          <EntitySet Name="BANK_ACCOUNTS" EntityType="AdminModel2.Store.BANK_ACCOUNTS" store:Type="Tables" Schema="ACC4" />
+          <EntitySet Name="NAMED_ACCOUNTS" EntityType="AdminModel2.Store.NAMED_ACCOUNTS" store:Type="Tables" Schema="ACC4" />
+          <EntitySet Name="PARTIES" EntityType="AdminModel2.Store.PARTIES" store:Type="Tables" Schema="ACC4" />
+          <EntitySet Name="PARTY_TYPES" EntityType="AdminModel2.Store.PARTY_TYPES" store:Type="Tables" Schema="ACC4" />
+          <EntitySet Name="PARTY_USAGES" EntityType="AdminModel2.Store.PARTY_USAGES" store:Type="Tables" Schema="ACC4" />
+          <AssociationSet Name="ACC_ACC_TYP_FK" Association="AdminModel2.Store.ACC_ACC_TYP_FK">
+            <End Role="ACCNT_TYPES" EntitySet="ACCNT_TYPES" />
+            <End Role="ACCOUNTS" EntitySet="ACCOUNTS" />
+          </AssociationSet>
+          <AssociationSet Name="AM_AM_FK" Association="AdminModel2.Store.AM_AM_FK">
+            <End Role="ACCOUNTING_MENUS" EntitySet="ACCOUNTING_MENUS" />
+            <End Role="ACCOUNTING_MENUS1" EntitySet="ACCOUNTING_MENUS" />
+          </AssociationSet>
+          <AssociationSet Name="AMA_AM_FK" Association="AdminModel2.Store.AMA_AM_FK">
+            <End Role="ACCOUNTING_MENUS" EntitySet="ACCOUNTING_MENUS" />
+            <End Role="ACCOUNT_MENU_ACCESS" EntitySet="ACCOUNT_MENU_ACCESS" />
+          </AssociationSet>
+          <AssociationSet Name="NA_ACC_FK" Association="AdminModel2.Store.NA_ACC_FK">
+            <End Role="ACCOUNTS" EntitySet="ACCOUNTS" />
+            <End Role="NAMED_ACCOUNTS" EntitySet="NAMED_ACCOUNTS" />
+          </AssociationSet>
+          <AssociationSet Name="NA_AN_FK" Association="AdminModel2.Store.NA_AN_FK">
+            <End Role="ACCOUNT_NAMES" EntitySet="ACCOUNT_NAMES" />
+            <End Role="NAMED_ACCOUNTS" EntitySet="NAMED_ACCOUNTS" />
+          </AssociationSet>
+          <AssociationSet Name="PTY_ACC_FK" Association="AdminModel2.Store.PTY_ACC_FK">
+            <End Role="ACCOUNTS" EntitySet="ACCOUNTS" />
+            <End Role="PARTIES" EntitySet="PARTIES" />
+          </AssociationSet>
+          <AssociationSet Name="PTY_USG_PTY_FK" Association="AdminModel2.Store.PTY_USG_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PARTY_USAGES" EntitySet="PARTY_USAGES" />
+          </AssociationSet>
+          <AssociationSet Name="PTY_USG_PTY_TYP_FK" Association="AdminModel2.Store.PTY_USG_PTY_TYP_FK">
+            <End Role="PARTY_TYPES" EntitySet="PARTY_TYPES" />
+            <End Role="PARTY_USAGES" EntitySet="PARTY_USAGES" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="ACCNT_TYPES">
+          <Key>
+            <PropertyRef Name="ACC_TYP_ID" />
+          </Key>
+          <Property Name="ACC_TYP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ACC_TYP_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="CATEGORY" Type="varchar2" Nullable="false" MaxLength="16" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ACCOUNT_MENU_ACCESS">
+          <Key>
+            <PropertyRef Name="ACNT_MNU_ACC_ID" />
+          </Key>
+          <Property Name="ACNT_MNU_ACC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="GRANTED_ROLE" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="ACC_MNU_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ACCOUNT_NAMES">
+          <Key>
+            <PropertyRef Name="ACC_NAME_CODE" />
+          </Key>
+          <Property Name="ACC_NAME_CODE" Type="varchar2" Nullable="false" MaxLength="10" StoreGeneratedPattern="Identity" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ACCOUNTING_MENUS">
+          <Key>
+            <PropertyRef Name="ACC_MNU_ID" />
+          </Key>
+          <Property Name="ACC_MNU_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="MENU_NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="MENU_ACTION" Type="varchar2" MaxLength="128" />
+          <Property Name="NEED_SEPERATOR_BEFORE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="DISPLAY_SEQ" Type="number" Nullable="false" Precision="6" />
+          <Property Name="PARENT_ACC_MNU_ID" Type="number" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="SHOW_RPT_TYP_SEL_OPT_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="DEFAULT_TO_TRDX" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="ACCOUNTS">
+          <Key>
+            <PropertyRef Name="ACC_ID" />
+          </Key>
+          <Property Name="ACC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ACC_TYP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ACC_NUM" Type="varchar2" Nullable="false" MaxLength="15" />
+          <Property Name="NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="EFF_DATE" Type="date" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="BANK_ACCOUNTS">
+          <Key>
+            <PropertyRef Name="BNK_ACC_ID" />
+          </Key>
+          <Property Name="BNK_ACC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="BNK_ACC_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="BNK_ACC_NUM" Type="varchar2" MaxLength="40" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="NAMED_ACCOUNTS">
+          <Key>
+            <PropertyRef Name="NA_ID" />
+          </Key>
+          <Property Name="NA_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ACC_NAME_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="ACC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="OTHER_CRITERIA" Type="varchar2" MaxLength="30" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PARTIES">
+          <Key>
+            <PropertyRef Name="PTY_ID" />
+          </Key>
+          <Property Name="PTY_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PARTY_NUM" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="NAME_F" Type="varchar2" MaxLength="20" />
+          <Property Name="NAME_MI" Type="varchar2" MaxLength="1" />
+          <Property Name="CITY" Type="varchar2" MaxLength="15" />
+          <Property Name="ADDRESS" Type="varchar2" MaxLength="40" />
+          <Property Name="STATE" Type="varchar2" MaxLength="2" />
+          <Property Name="ZIP" Type="varchar2" MaxLength="5" />
+          <Property Name="ZIP_EXT" Type="varchar2" MaxLength="4" />
+          <Property Name="BIRTH_DATE" Type="date" />
+          <Property Name="PHONE_1" Type="varchar2" MaxLength="20" />
+          <Property Name="PHONE_2" Type="varchar2" MaxLength="20" />
+          <Property Name="PHONE_3" Type="varchar2" MaxLength="20" />
+          <Property Name="FAX" Type="varchar2" MaxLength="20" />
+          <Property Name="E_M" Type="varchar2" MaxLength="50" />
+          <Property Name="WEB" Type="varchar2" MaxLength="100" />
+          <Property Name="MEMO" Type="varchar2" MaxLength="80" />
+          <Property Name="GENDER" Type="varchar2" MaxLength="1" />
+          <Property Name="TITLE" Type="varchar2" MaxLength="10" />
+          <Property Name="ACC_ID" Type="number" Precision="10" />
+          <Property Name="SEND_1099_FLAG" Type="varchar2" MaxLength="1" />
+          <Property Name="ADDRESS_2" Type="varchar2" MaxLength="40" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="ADMITTED_FLAG" Type="varchar2" MaxLength="1" />
+          <Property Name="ACA_CLASS_ID" Type="number" Precision="10" />
+          <Property Name="GRD_YR_ID" Type="number" Precision="10" />
+          <Property Name="PARTY_ID_2" Type="varchar2" MaxLength="10" />
+          <Property Name="MIDDLE_NAME" Type="varchar2" MaxLength="20" />
+          <Property Name="PREFERRED_NAME" Type="varchar2" MaxLength="20" />
+          <Property Name="HONORIFIC" Type="varchar2" MaxLength="12" />
+          <Property Name="OTHER_NAME_1" Type="varchar2" MaxLength="20" />
+          <Property Name="OTHER_NAME_2" Type="varchar2" MaxLength="20" />
+          <Property Name="CK1" Type="varchar2" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="PARTY_TYPES">
+          <Key>
+            <PropertyRef Name="PTY_TYP_ID" />
+          </Key>
+          <Property Name="PTY_TYP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_TYP_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PARTY_USAGES">
+          <Key>
+            <PropertyRef Name="PTY_USG_ID" />
+          </Key>
+          <Property Name="PTY_USG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PTY_TYP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PTY_USG_MODIFIER" Type="varchar2" MaxLength="30" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <Association Name="ACC_ACC_TYP_FK">
+          <End Role="ACCNT_TYPES" Type="AdminModel2.Store.ACCNT_TYPES" Multiplicity="1" />
+          <End Role="ACCOUNTS" Type="AdminModel2.Store.ACCOUNTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCNT_TYPES">
+              <PropertyRef Name="ACC_TYP_ID" />
+            </Principal>
+            <Dependent Role="ACCOUNTS">
+              <PropertyRef Name="ACC_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="AM_AM_FK">
+          <End Role="ACCOUNTING_MENUS" Type="AdminModel2.Store.ACCOUNTING_MENUS" Multiplicity="0..1" />
+          <End Role="ACCOUNTING_MENUS1" Type="AdminModel2.Store.ACCOUNTING_MENUS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCOUNTING_MENUS">
+              <PropertyRef Name="ACC_MNU_ID" />
+            </Principal>
+            <Dependent Role="ACCOUNTING_MENUS1">
+              <PropertyRef Name="PARENT_ACC_MNU_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="AMA_AM_FK">
+          <End Role="ACCOUNTING_MENUS" Type="AdminModel2.Store.ACCOUNTING_MENUS" Multiplicity="1" />
+          <End Role="ACCOUNT_MENU_ACCESS" Type="AdminModel2.Store.ACCOUNT_MENU_ACCESS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCOUNTING_MENUS">
+              <PropertyRef Name="ACC_MNU_ID" />
+            </Principal>
+            <Dependent Role="ACCOUNT_MENU_ACCESS">
+              <PropertyRef Name="ACC_MNU_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="NA_ACC_FK">
+          <End Role="ACCOUNTS" Type="AdminModel2.Store.ACCOUNTS" Multiplicity="1" />
+          <End Role="NAMED_ACCOUNTS" Type="AdminModel2.Store.NAMED_ACCOUNTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCOUNTS">
+              <PropertyRef Name="ACC_ID" />
+            </Principal>
+            <Dependent Role="NAMED_ACCOUNTS">
+              <PropertyRef Name="ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="NA_AN_FK">
+          <End Role="ACCOUNT_NAMES" Type="AdminModel2.Store.ACCOUNT_NAMES" Multiplicity="1" />
+          <End Role="NAMED_ACCOUNTS" Type="AdminModel2.Store.NAMED_ACCOUNTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCOUNT_NAMES">
+              <PropertyRef Name="ACC_NAME_CODE" />
+            </Principal>
+            <Dependent Role="NAMED_ACCOUNTS">
+              <PropertyRef Name="ACC_NAME_CODE" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PTY_ACC_FK">
+          <End Role="ACCOUNTS" Type="AdminModel2.Store.ACCOUNTS" Multiplicity="0..1" />
+          <End Role="PARTIES" Type="AdminModel2.Store.PARTIES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCOUNTS">
+              <PropertyRef Name="ACC_ID" />
+            </Principal>
+            <Dependent Role="PARTIES">
+              <PropertyRef Name="ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PTY_USG_PTY_FK">
+          <End Role="PARTIES" Type="AdminModel2.Store.PARTIES" Multiplicity="1" />
+          <End Role="PARTY_USAGES" Type="AdminModel2.Store.PARTY_USAGES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PARTY_USAGES">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PTY_USG_PTY_TYP_FK">
+          <End Role="PARTY_TYPES" Type="AdminModel2.Store.PARTY_TYPES" Multiplicity="1" />
+          <End Role="PARTY_USAGES" Type="AdminModel2.Store.PARTY_USAGES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTY_TYPES">
+              <PropertyRef Name="PTY_TYP_ID" />
+            </Principal>
+            <Dependent Role="PARTY_USAGES">
+              <PropertyRef Name="PTY_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="AdminModel2" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="Maintenance2" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="ACCOUNT_MENU_ACCESS" EntityType="AdminModel2.ACCOUNT_MENU_ACCESS" />
+          <EntitySet Name="ACCOUNT_NAMES" EntityType="AdminModel2.ACCOUNT_NAMES" />
+          <EntitySet Name="BANK_ACCOUNTS" EntityType="AdminModel2.BANK_ACCOUNTS" />
+          <EntitySet Name="NAMED_ACCOUNTS" EntityType="AdminModel2.NAMED_ACCOUNTS" />
+          <EntitySet Name="PARTIES" EntityType="AdminModel2.PARTy" />
+          <EntitySet Name="PARTY_TYPES" EntityType="AdminModel2.PARTY_TYPES" />
+          <EntitySet Name="PARTY_USAGES" EntityType="AdminModel2.PARTY_USAGES" />
+          <AssociationSet Name="NA_AN_FK" Association="AdminModel2.NA_AN_FK">
+            <End EntitySet="ACCOUNT_NAMES" Role="ACCOUNT_NAMES" />
+            <End EntitySet="NAMED_ACCOUNTS" Role="NAMED_ACCOUNTS" />
+          </AssociationSet>
+          <AssociationSet Name="PTY_USG_PTY_FK" Association="AdminModel2.PTY_USG_PTY_FK">
+            <End EntitySet="PARTIES" Role="PARTIES" />
+            <End EntitySet="PARTY_USAGES" Role="PARTY_USAGES" />
+          </AssociationSet>
+          <AssociationSet Name="PTY_USG_PTY_TYP_FK" Association="AdminModel2.PTY_USG_PTY_TYP_FK">
+            <End EntitySet="PARTY_TYPES" Role="PARTY_TYPES" />
+            <End EntitySet="PARTY_USAGES" Role="PARTY_USAGES" />
+          </AssociationSet>
+          <EntitySet Name="ACCOUNTS" EntityType="AdminModel2.ACCOUNT" />
+          <AssociationSet Name="NA_ACC_FK" Association="AdminModel2.NA_ACC_FK">
+            <End EntitySet="ACCOUNTS" Role="ACCOUNT" />
+            <End EntitySet="NAMED_ACCOUNTS" Role="NAMED_ACCOUNTS" />
+          </AssociationSet>
+          <AssociationSet Name="PTY_ACC_FK" Association="AdminModel2.PTY_ACC_FK">
+            <End EntitySet="ACCOUNTS" Role="ACCOUNT" />
+            <End EntitySet="PARTIES" Role="PARTy" />
+          </AssociationSet>
+          <EntitySet Name="ACCNT_TYPES" EntityType="AdminModel2.ACCNT_TYPES" />
+          <AssociationSet Name="ACC_ACC_TYP_FK" Association="AdminModel2.ACC_ACC_TYP_FK">
+            <End EntitySet="ACCNT_TYPES" Role="ACCNT_TYPES" />
+            <End EntitySet="ACCOUNTS" Role="ACCOUNT" />
+          </AssociationSet>
+          <EntitySet Name="ACCOUNTING_MENUS" EntityType="AdminModel2.ACCOUNTING_MENUS" />
+          <AssociationSet Name="AMA_AM_FK" Association="AdminModel2.AMA_AM_FK">
+            <End Role="ACCOUNTING_MENUS" EntitySet="ACCOUNTING_MENUS" />
+            <End Role="ACCOUNT_MENU_ACCESS" EntitySet="ACCOUNT_MENU_ACCESS" />
+          </AssociationSet>
+          <AssociationSet Name="AM_AM_FK" Association="AdminModel2.AM_AM_FK">
+            <End Role="ACCOUNTING_MENUS" EntitySet="ACCOUNTING_MENUS" />
+            <End Role="ACCOUNTING_MENUS1" EntitySet="ACCOUNTING_MENUS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="ACCOUNT_MENU_ACCESS">
+          <Key>
+            <PropertyRef Name="ACNT_MNU_ACC_ID" />
+          </Key>
+          <Property Name="ACNT_MNU_ACC_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" Type="Int32" />
+          <Property Name="GRANTED_ROLE" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="ACC_MNU_ID" Nullable="false" Type="Int32" />
+          <Property Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="CREATION_DATE" Nullable="false" Type="DateTime" />
+          <Property Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="LAST_UPDATE_DATE" Nullable="false" Type="DateTime" />
+          <NavigationProperty Name="ACCOUNTING_MENUS" Relationship="AdminModel2.AMA_AM_FK" FromRole="ACCOUNT_MENU_ACCESS" ToRole="ACCOUNTING_MENUS" />
+        </EntityType>
+        <EntityType Name="ACCOUNT_NAMES">
+          <Key>
+            <PropertyRef Name="ACC_NAME_CODE" />
+          </Key>
+          <Property Name="ACC_NAME_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" annotation:StoreGeneratedPattern="Identity" Type="String" />
+          <Property Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="CREATION_DATE" Nullable="false" Type="DateTime" />
+          <Property Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="LAST_UPDATE_DATE" Nullable="false" Type="DateTime" />
+          <NavigationProperty Name="NAMED_ACCOUNTS" Relationship="AdminModel2.NA_AN_FK" FromRole="ACCOUNT_NAMES" ToRole="NAMED_ACCOUNTS" />
+        </EntityType>
+        <EntityType Name="BANK_ACCOUNTS">
+          <Key>
+            <PropertyRef Name="BNK_ACC_ID" />
+          </Key>
+          <Property Name="BNK_ACC_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" Type="Int32" />
+          <Property Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" Type="Int32" />
+          <Property Name="BNK_ACC_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="DESCRIPTION" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="BNK_ACC_NUM" MaxLength="40" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="CREATION_DATE" Nullable="false" Type="DateTime" />
+          <Property Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="LAST_UPDATE_DATE" Nullable="false" Type="DateTime" />
+        </EntityType>
+        <EntityType Name="NAMED_ACCOUNTS">
+          <Key>
+            <PropertyRef Name="NA_ID" />
+          </Key>
+          <Property Name="NA_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" Type="Int32" />
+          <Property Name="ACC_NAME_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="ACC_ID" Nullable="false" Type="Int32" />
+          <Property Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" Type="Int32" />
+          <Property Name="OTHER_CRITERIA" MaxLength="30" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="CREATION_DATE" Nullable="false" Type="DateTime" />
+          <Property Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="LAST_UPDATE_DATE" Nullable="false" Type="DateTime" />
+          <NavigationProperty Name="ACCOUNT_NAMES" Relationship="AdminModel2.NA_AN_FK" FromRole="NAMED_ACCOUNTS" ToRole="ACCOUNT_NAMES" />
+          <NavigationProperty Name="ACCOUNT" Relationship="AdminModel2.NA_ACC_FK" FromRole="NAMED_ACCOUNTS" ToRole="ACCOUNT" />
+        </EntityType>
+        <EntityType Name="PARTy">
+          <Key>
+            <PropertyRef Name="PTY_ID" />
+          </Key>
+          <Property Name="PTY_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" Type="Int32" />
+          <Property Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" Type="Int32" />
+          <Property Name="PARTY_NUM" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="NAME" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="NAME_F" MaxLength="20" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="NAME_MI" MaxLength="1" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="CITY" MaxLength="15" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="ADDRESS" MaxLength="40" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="STATE" MaxLength="2" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="ZIP" MaxLength="5" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="ZIP_EXT" MaxLength="4" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="BIRTH_DATE" Type="DateTime" />
+          <Property Name="PHONE_1" MaxLength="20" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="PHONE_2" MaxLength="20" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="PHONE_3" MaxLength="20" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="FAX" MaxLength="20" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="E_M" MaxLength="50" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="WEB" MaxLength="100" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="MEMO" MaxLength="80" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="GENDER" MaxLength="1" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="TITLE" MaxLength="10" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="ACC_ID" Type="Int32" />
+          <Property Name="SEND_1099_FLAG" MaxLength="1" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="ADDRESS_2" MaxLength="40" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="CREATION_DATE" Nullable="false" Type="DateTime" />
+          <Property Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="LAST_UPDATE_DATE" Nullable="false" Type="DateTime" />
+          <Property Name="ADMITTED_FLAG" MaxLength="1" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="ACA_CLASS_ID" Type="Int32" />
+          <Property Name="GRD_YR_ID" Type="Int32" />
+          <Property Name="PARTY_ID_2" MaxLength="10" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="MIDDLE_NAME" MaxLength="20" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="PREFERRED_NAME" MaxLength="20" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="HONORIFIC" MaxLength="12" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="OTHER_NAME_1" MaxLength="20" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="OTHER_NAME_2" MaxLength="20" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="CK1" MaxLength="1" FixedLength="false" Unicode="false" Type="String" />
+          <NavigationProperty Name="PARTY_USAGES" Relationship="AdminModel2.PTY_USG_PTY_FK" FromRole="PARTIES" ToRole="PARTY_USAGES" />
+          <NavigationProperty Name="ACCOUNT" Relationship="AdminModel2.PTY_ACC_FK" FromRole="PARTy" ToRole="ACCOUNT" />
+        </EntityType>
+        <EntityType Name="PARTY_TYPES">
+          <Key>
+            <PropertyRef Name="PTY_TYP_ID" />
+          </Key>
+          <Property Name="PTY_TYP_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" Type="Int32" />
+          <Property Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" Type="Int32" />
+          <Property Name="PTY_TYP_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="CREATION_DATE" Nullable="false" Type="DateTime" />
+          <Property Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="LAST_UPDATE_DATE" Nullable="false" Type="DateTime" />
+          <NavigationProperty Name="PARTY_USAGES" Relationship="AdminModel2.PTY_USG_PTY_TYP_FK" FromRole="PARTY_TYPES" ToRole="PARTY_USAGES" />
+        </EntityType>
+        <EntityType Name="PARTY_USAGES">
+          <Key>
+            <PropertyRef Name="PTY_USG_ID" />
+          </Key>
+          <Property Name="PTY_USG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" Type="Int32" />
+          <Property Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" Type="Int32" />
+          <Property Name="PTY_ID" Nullable="false" Type="Int32" />
+          <Property Name="PTY_TYP_ID" Nullable="false" Type="Int32" />
+          <Property Name="PTY_USG_MODIFIER" MaxLength="30" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="CREATION_DATE" Nullable="false" Type="DateTime" />
+          <Property Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="LAST_UPDATE_DATE" Nullable="false" Type="DateTime" />
+          <NavigationProperty Name="PARTy" Relationship="AdminModel2.PTY_USG_PTY_FK" FromRole="PARTY_USAGES" ToRole="PARTIES" />
+          <NavigationProperty Name="PARTY_TYPES" Relationship="AdminModel2.PTY_USG_PTY_TYP_FK" FromRole="PARTY_USAGES" ToRole="PARTY_TYPES" />
+        </EntityType>
+        <Association Name="NA_AN_FK">
+          <End Type="AdminModel2.ACCOUNT_NAMES" Multiplicity="1" Role="ACCOUNT_NAMES" />
+          <End Type="AdminModel2.NAMED_ACCOUNTS" Multiplicity="*" Role="NAMED_ACCOUNTS" />
+          <ReferentialConstraint>
+            <Principal Role="ACCOUNT_NAMES">
+              <PropertyRef Name="ACC_NAME_CODE" />
+            </Principal>
+            <Dependent Role="NAMED_ACCOUNTS">
+              <PropertyRef Name="ACC_NAME_CODE" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PTY_USG_PTY_FK">
+          <End Type="AdminModel2.PARTy" Multiplicity="1" Role="PARTIES" />
+          <End Type="AdminModel2.PARTY_USAGES" Multiplicity="*" Role="PARTY_USAGES" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PARTY_USAGES">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PTY_USG_PTY_TYP_FK">
+          <End Type="AdminModel2.PARTY_TYPES" Multiplicity="1" Role="PARTY_TYPES" />
+          <End Type="AdminModel2.PARTY_USAGES" Multiplicity="*" Role="PARTY_USAGES" />
+          <ReferentialConstraint>
+            <Principal Role="PARTY_TYPES">
+              <PropertyRef Name="PTY_TYP_ID" />
+            </Principal>
+            <Dependent Role="PARTY_USAGES">
+              <PropertyRef Name="PTY_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="ACCOUNT">
+          <Key>
+            <PropertyRef Name="ACC_ID" />
+          </Key>
+          <Property Name="ACC_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" Type="Int32" />
+          <Property Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" Type="Int32" />
+          <Property Name="ACC_TYP_ID" Nullable="false" Type="Int32" />
+          <Property Name="ACC_NUM" Nullable="false" MaxLength="15" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="NAME" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="EFF_DATE" Type="DateTime" />
+          <Property Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="CREATION_DATE" Nullable="false" Type="DateTime" />
+          <Property Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="LAST_UPDATE_DATE" Nullable="false" Type="DateTime" />
+          <NavigationProperty Name="NAMED_ACCOUNTS" Relationship="AdminModel2.NA_ACC_FK" FromRole="ACCOUNT" ToRole="NAMED_ACCOUNTS" />
+          <NavigationProperty Name="PARTIES" Relationship="AdminModel2.PTY_ACC_FK" FromRole="ACCOUNT" ToRole="PARTy" />
+          <NavigationProperty Name="ACCNT_TYPES" Relationship="AdminModel2.ACC_ACC_TYP_FK" FromRole="ACCOUNT" ToRole="ACCNT_TYPES" />
+        </EntityType>
+        <Association Name="NA_ACC_FK">
+          <End Type="AdminModel2.ACCOUNT" Multiplicity="1" Role="ACCOUNT" />
+          <End Type="AdminModel2.NAMED_ACCOUNTS" Multiplicity="*" Role="NAMED_ACCOUNTS" />
+          <ReferentialConstraint>
+            <Principal Role="ACCOUNT">
+              <PropertyRef Name="ACC_ID" />
+            </Principal>
+            <Dependent Role="NAMED_ACCOUNTS">
+              <PropertyRef Name="ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PTY_ACC_FK">
+          <End Type="AdminModel2.ACCOUNT" Multiplicity="0..1" Role="ACCOUNT" />
+          <End Type="AdminModel2.PARTy" Multiplicity="*" Role="PARTy" />
+          <ReferentialConstraint>
+            <Principal Role="ACCOUNT">
+              <PropertyRef Name="ACC_ID" />
+            </Principal>
+            <Dependent Role="PARTy">
+              <PropertyRef Name="ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="ACCNT_TYPES">
+          <Key>
+            <PropertyRef Name="ACC_TYP_ID" />
+          </Key>
+          <Property Name="ACC_TYP_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" Type="Int32" />
+          <Property Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" Type="Int32" />
+          <Property Name="ACC_TYP_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="DESCRIPTION" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="CATEGORY" Nullable="false" MaxLength="16" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="CREATION_DATE" Nullable="false" Type="DateTime" />
+          <Property Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="LAST_UPDATE_DATE" Nullable="false" Type="DateTime" />
+          <NavigationProperty Name="ACCOUNTS" Relationship="AdminModel2.ACC_ACC_TYP_FK" FromRole="ACCNT_TYPES" ToRole="ACCOUNT" />
+        </EntityType>
+        <Association Name="ACC_ACC_TYP_FK">
+          <End Type="AdminModel2.ACCNT_TYPES" Multiplicity="1" Role="ACCNT_TYPES" />
+          <End Type="AdminModel2.ACCOUNT" Multiplicity="*" Role="ACCOUNT" />
+          <ReferentialConstraint>
+            <Principal Role="ACCNT_TYPES">
+              <PropertyRef Name="ACC_TYP_ID" />
+            </Principal>
+            <Dependent Role="ACCOUNT">
+              <PropertyRef Name="ACC_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="ACCOUNTING_MENUS">
+          <Key>
+            <PropertyRef Name="ACC_MNU_ID" />
+          </Key>
+          <Property Type="Int32" Name="ACC_MNU_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="MENU_NAME" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MENU_ACTION" MaxLength="128" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NEED_SEPERATOR_BEFORE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="DISPLAY_SEQ" Nullable="false" />
+          <Property Type="Int32" Name="PARENT_ACC_MNU_ID" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="SHOW_RPT_TYP_SEL_OPT_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DEFAULT_TO_TRDX" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="ACCOUNT_MENU_ACCESS" Relationship="AdminModel2.AMA_AM_FK" FromRole="ACCOUNTING_MENUS" ToRole="ACCOUNT_MENU_ACCESS" />
+          <NavigationProperty Name="ACCOUNTING_MENUS1" Relationship="AdminModel2.AM_AM_FK" FromRole="ACCOUNTING_MENUS" ToRole="ACCOUNTING_MENUS1" />
+          <NavigationProperty Name="ACCOUNTING_MENUS2" Relationship="AdminModel2.AM_AM_FK" FromRole="ACCOUNTING_MENUS1" ToRole="ACCOUNTING_MENUS" />
+        </EntityType>
+        <Association Name="AMA_AM_FK">
+          <End Type="AdminModel2.ACCOUNTING_MENUS" Role="ACCOUNTING_MENUS" Multiplicity="1" />
+          <End Type="AdminModel2.ACCOUNT_MENU_ACCESS" Role="ACCOUNT_MENU_ACCESS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCOUNTING_MENUS">
+              <PropertyRef Name="ACC_MNU_ID" />
+            </Principal>
+            <Dependent Role="ACCOUNT_MENU_ACCESS">
+              <PropertyRef Name="ACC_MNU_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="AM_AM_FK">
+          <End Type="AdminModel2.ACCOUNTING_MENUS" Role="ACCOUNTING_MENUS" Multiplicity="0..1" />
+          <End Type="AdminModel2.ACCOUNTING_MENUS" Role="ACCOUNTING_MENUS1" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCOUNTING_MENUS">
+              <PropertyRef Name="ACC_MNU_ID" />
+            </Principal>
+            <Dependent Role="ACCOUNTING_MENUS1">
+              <PropertyRef Name="PARENT_ACC_MNU_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="AdminModel2StoreContainer" CdmEntityContainer="Maintenance2">
+          <EntitySetMapping Name="ACCOUNT_MENU_ACCESS">
+            <EntityTypeMapping TypeName="AdminModel2.ACCOUNT_MENU_ACCESS">
+              <MappingFragment StoreEntitySet="ACCOUNT_MENU_ACCESS">
+                <ScalarProperty Name="ACNT_MNU_ACC_ID" ColumnName="ACNT_MNU_ACC_ID" />
+                <ScalarProperty Name="GRANTED_ROLE" ColumnName="GRANTED_ROLE" />
+                <ScalarProperty Name="ACC_MNU_ID" ColumnName="ACC_MNU_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ACCOUNT_NAMES">
+            <EntityTypeMapping TypeName="AdminModel2.ACCOUNT_NAMES">
+              <MappingFragment StoreEntitySet="ACCOUNT_NAMES">
+                <ScalarProperty Name="ACC_NAME_CODE" ColumnName="ACC_NAME_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BANK_ACCOUNTS">
+            <EntityTypeMapping TypeName="AdminModel2.BANK_ACCOUNTS">
+              <MappingFragment StoreEntitySet="BANK_ACCOUNTS">
+                <ScalarProperty Name="BNK_ACC_ID" ColumnName="BNK_ACC_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="BNK_ACC_CODE" ColumnName="BNK_ACC_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="BNK_ACC_NUM" ColumnName="BNK_ACC_NUM" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="NAMED_ACCOUNTS">
+            <EntityTypeMapping TypeName="AdminModel2.NAMED_ACCOUNTS">
+              <MappingFragment StoreEntitySet="NAMED_ACCOUNTS">
+                <ScalarProperty Name="NA_ID" ColumnName="NA_ID" />
+                <ScalarProperty Name="ACC_NAME_CODE" ColumnName="ACC_NAME_CODE" />
+                <ScalarProperty Name="ACC_ID" ColumnName="ACC_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="OTHER_CRITERIA" ColumnName="OTHER_CRITERIA" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PARTIES">
+            <EntityTypeMapping TypeName="AdminModel2.PARTy">
+              <MappingFragment StoreEntitySet="PARTIES">
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PARTY_NUM" ColumnName="PARTY_NUM" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="NAME_F" ColumnName="NAME_F" />
+                <ScalarProperty Name="NAME_MI" ColumnName="NAME_MI" />
+                <ScalarProperty Name="CITY" ColumnName="CITY" />
+                <ScalarProperty Name="ADDRESS" ColumnName="ADDRESS" />
+                <ScalarProperty Name="STATE" ColumnName="STATE" />
+                <ScalarProperty Name="ZIP" ColumnName="ZIP" />
+                <ScalarProperty Name="ZIP_EXT" ColumnName="ZIP_EXT" />
+                <ScalarProperty Name="BIRTH_DATE" ColumnName="BIRTH_DATE" />
+                <ScalarProperty Name="PHONE_1" ColumnName="PHONE_1" />
+                <ScalarProperty Name="PHONE_2" ColumnName="PHONE_2" />
+                <ScalarProperty Name="PHONE_3" ColumnName="PHONE_3" />
+                <ScalarProperty Name="FAX" ColumnName="FAX" />
+                <ScalarProperty Name="E_M" ColumnName="E_M" />
+                <ScalarProperty Name="WEB" ColumnName="WEB" />
+                <ScalarProperty Name="MEMO" ColumnName="MEMO" />
+                <ScalarProperty Name="GENDER" ColumnName="GENDER" />
+                <ScalarProperty Name="TITLE" ColumnName="TITLE" />
+                <ScalarProperty Name="ACC_ID" ColumnName="ACC_ID" />
+                <ScalarProperty Name="SEND_1099_FLAG" ColumnName="SEND_1099_FLAG" />
+                <ScalarProperty Name="ADDRESS_2" ColumnName="ADDRESS_2" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="ADMITTED_FLAG" ColumnName="ADMITTED_FLAG" />
+                <ScalarProperty Name="ACA_CLASS_ID" ColumnName="ACA_CLASS_ID" />
+                <ScalarProperty Name="GRD_YR_ID" ColumnName="GRD_YR_ID" />
+                <ScalarProperty Name="PARTY_ID_2" ColumnName="PARTY_ID_2" />
+                <ScalarProperty Name="MIDDLE_NAME" ColumnName="MIDDLE_NAME" />
+                <ScalarProperty Name="PREFERRED_NAME" ColumnName="PREFERRED_NAME" />
+                <ScalarProperty Name="HONORIFIC" ColumnName="HONORIFIC" />
+                <ScalarProperty Name="OTHER_NAME_1" ColumnName="OTHER_NAME_1" />
+                <ScalarProperty Name="OTHER_NAME_2" ColumnName="OTHER_NAME_2" />
+                <ScalarProperty Name="CK1" ColumnName="CK1" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PARTY_TYPES">
+            <EntityTypeMapping TypeName="AdminModel2.PARTY_TYPES">
+              <MappingFragment StoreEntitySet="PARTY_TYPES">
+                <ScalarProperty Name="PTY_TYP_ID" ColumnName="PTY_TYP_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PTY_TYP_CODE" ColumnName="PTY_TYP_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PARTY_USAGES">
+            <EntityTypeMapping TypeName="AdminModel2.PARTY_USAGES">
+              <MappingFragment StoreEntitySet="PARTY_USAGES">
+                <ScalarProperty Name="PTY_USG_ID" ColumnName="PTY_USG_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="PTY_TYP_ID" ColumnName="PTY_TYP_ID" />
+                <ScalarProperty Name="PTY_USG_MODIFIER" ColumnName="PTY_USG_MODIFIER" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ACCOUNTS">
+            <EntityTypeMapping TypeName="AdminModel2.ACCOUNT">
+              <MappingFragment StoreEntitySet="ACCOUNTS">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="EFF_DATE" ColumnName="EFF_DATE" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="ACC_NUM" ColumnName="ACC_NUM" />
+                <ScalarProperty Name="ACC_TYP_ID" ColumnName="ACC_TYP_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="ACC_ID" ColumnName="ACC_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ACCNT_TYPES">
+            <EntityTypeMapping TypeName="AdminModel2.ACCNT_TYPES">
+              <MappingFragment StoreEntitySet="ACCNT_TYPES">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CATEGORY" ColumnName="CATEGORY" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ACC_TYP_CODE" ColumnName="ACC_TYP_CODE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="ACC_TYP_ID" ColumnName="ACC_TYP_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ACCOUNTING_MENUS">
+            <EntityTypeMapping TypeName="AdminModel2.ACCOUNTING_MENUS">
+              <MappingFragment StoreEntitySet="ACCOUNTING_MENUS">
+                <ScalarProperty Name="DEFAULT_TO_TRDX" ColumnName="DEFAULT_TO_TRDX" />
+                <ScalarProperty Name="SHOW_RPT_TYP_SEL_OPT_FLAG" ColumnName="SHOW_RPT_TYP_SEL_OPT_FLAG" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="PARENT_ACC_MNU_ID" ColumnName="PARENT_ACC_MNU_ID" />
+                <ScalarProperty Name="DISPLAY_SEQ" ColumnName="DISPLAY_SEQ" />
+                <ScalarProperty Name="NEED_SEPERATOR_BEFORE_FLAG" ColumnName="NEED_SEPERATOR_BEFORE_FLAG" />
+                <ScalarProperty Name="MENU_ACTION" ColumnName="MENU_ACTION" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="MENU_NAME" ColumnName="MENU_NAME" />
+                <ScalarProperty Name="ACC_MNU_ID" ColumnName="ACC_MNU_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="False" />
+        <DesignerProperty Name="EnablePluralization" Value="False" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="Maintenance2">
+        <EntityTypeShape EntityType="AdminModel2.ACCOUNT_MENU_ACCESS" PointX="3" PointY="1.625" Width="1.5" Height="2.5571907552083335" IsExpanded="true" />
+        <EntityTypeShape EntityType="AdminModel2.ACCOUNT_NAMES" PointX="0.75" PointY="6.25" Width="1.5" Height="2.3648893229166683" IsExpanded="true" />
+        <EntityTypeShape EntityType="AdminModel2.BANK_ACCOUNTS" PointX="5.75" PointY="5.75" Width="1.5" Height="2.7494921874999996" IsExpanded="true" />
+        <EntityTypeShape EntityType="AdminModel2.NAMED_ACCOUNTS" PointX="3" PointY="6" Width="1.5" Height="2.9417936197916665" IsExpanded="true" />
+        <EntityTypeShape EntityType="AdminModel2.PARTy" PointX="5.75" PointY="11.875" Width="1.5" Height="8.5185351562500031" IsExpanded="true" />
+        <EntityTypeShape EntityType="AdminModel2.PARTY_TYPES" PointX="5.75" PointY="1.125" Width="1.5" Height="2.7494921874999996" IsExpanded="true" />
+        <EntityTypeShape EntityType="AdminModel2.PARTY_USAGES" PointX="8" PointY="1" Width="1.5" Height="3.1340950520833313" IsExpanded="true" />
+        <AssociationConnector ManuallyRouted="false" Association="AdminModel2.NA_AN_FK">
+          <ConnectorPoint PointX="2.25" PointY="7.4324446614583337" />
+          <ConnectorPoint PointX="3" PointY="7.4324446614583337" />
+        </AssociationConnector>
+        <AssociationConnector ManuallyRouted="false" Association="AdminModel2.PTY_USG_PTY_FK">
+          <ConnectorPoint PointX="7.25" PointY="16.230418294270834" />
+          <ConnectorPoint PointX="8.75" PointY="16.230418294270834" />
+          <ConnectorPoint PointX="8.75" PointY="4.1340950520833317" />
+        </AssociationConnector>
+        <AssociationConnector ManuallyRouted="false" Association="AdminModel2.PTY_USG_PTY_TYP_FK">
+          <ConnectorPoint PointX="7.25" PointY="2.49974609375" />
+          <ConnectorPoint PointX="8" PointY="2.49974609375" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="AdminModel2.ACCOUNT" PointX="0.75" PointY="11.625" Width="1.5" Height="3.3263964843749996" />
+        <AssociationConnector Association="AdminModel2.NA_ACC_FK">
+          <ConnectorPoint PointX="2.25" PointY="12.903648681640625" />
+          <ConnectorPoint PointX="3.75" PointY="12.903648681640625" />
+          <ConnectorPoint PointX="3.75" PointY="9.1340950520833335" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdminModel2.PTY_ACC_FK">
+          <ConnectorPoint PointX="2.25" PointY="14.086173299153646" />
+          <ConnectorPoint PointX="5.75" PointY="14.086173299153646" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="AdminModel2.ACCNT_TYPES" PointX="0.75" PointY="15.875" Width="1.5" Height="2.9417936197916674" />
+        <AssociationConnector Association="AdminModel2.ACC_ACC_TYP_FK">
+          <ConnectorPoint PointX="1.5" PointY="15.875" />
+          <ConnectorPoint PointX="1.5" PointY="15.143697916666666" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="AdminModel2.ACCOUNTING_MENUS" Width="1.5" PointX="0.75" PointY="0.875" Height="4.0956022135416674" />
+        <AssociationConnector Association="AdminModel2.AMA_AM_FK" >
+          <ConnectorPoint PointX="2.25" PointY="2.9035953776041663" />
+          <ConnectorPoint PointX="3" PointY="2.9035953776041663" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdminModel2.AM_AM_FK" >
+          <ConnectorPoint PointX="1.2819230769230767" PointY="4.9706022135416674" />
+          <ConnectorPoint PointX="1.2819230769230767" PointY="5.2206022135416674" />
+          <ConnectorPoint PointX="1.7284615384615383" PointY="5.2206022135416674" />
+          <ConnectorPoint PointX="1.7284615384615383" PointY="4.9706022135416674" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

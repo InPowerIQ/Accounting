@@ -1,0 +1,811 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="PayReceivModel.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="11.2" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="PayReceivModelStoreContainer">
+          <EntitySet Name="ACCOUNTS" EntityType="PayReceivModel.Store.ACCOUNTS" store:Type="Tables" Schema="ACC4" />
+          <EntitySet Name="BANK_ACCOUNTS" EntityType="PayReceivModel.Store.BANK_ACCOUNTS" store:Type="Tables" Schema="ACC4" />
+          <EntitySet Name="BILL_DETAILS" EntityType="PayReceivModel.Store.BILL_DETAILS" store:Type="Tables" Schema="ACC4" />
+          <EntitySet Name="BILLS" EntityType="PayReceivModel.Store.BILLS" store:Type="Tables" Schema="ACC4" />
+          <EntitySet Name="ECS_INTERFACE_ERRORS" EntityType="PayReceivModel.Store.ECS_INTERFACE_ERRORS" store:Type="Tables" Schema="ACC4" />
+          <EntitySet Name="PARTIES" EntityType="PayReceivModel.Store.PARTIES" store:Type="Tables" Schema="ACC4" />
+          <EntitySet Name="PAYMENTS" EntityType="PayReceivModel.Store.PAYMENTS" store:Type="Tables" Schema="ACC4" />
+          <AssociationSet Name="BIL_ACC_FK" Association="PayReceivModel.Store.BIL_ACC_FK">
+            <End Role="ACCOUNTS" EntitySet="ACCOUNTS" />
+            <End Role="BILLS" EntitySet="BILLS" />
+          </AssociationSet>
+          <AssociationSet Name="BIL_DET_ACC_FK" Association="PayReceivModel.Store.BIL_DET_ACC_FK">
+            <End Role="ACCOUNTS" EntitySet="ACCOUNTS" />
+            <End Role="BILL_DETAILS" EntitySet="BILL_DETAILS" />
+          </AssociationSet>
+          <AssociationSet Name="BIL_DET_BIL_FK" Association="PayReceivModel.Store.BIL_DET_BIL_FK">
+            <End Role="BILLS" EntitySet="BILLS" />
+            <End Role="BILL_DETAILS" EntitySet="BILL_DETAILS" />
+          </AssociationSet>
+          <AssociationSet Name="BIL_PTY_FK" Association="PayReceivModel.Store.BIL_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="BILLS" EntitySet="BILLS" />
+          </AssociationSet>
+          <AssociationSet Name="PTY_ACC_FK" Association="PayReceivModel.Store.PTY_ACC_FK">
+            <End Role="ACCOUNTS" EntitySet="ACCOUNTS" />
+            <End Role="PARTIES" EntitySet="PARTIES" />
+          </AssociationSet>
+          <AssociationSet Name="PYM_BIL_APPLIED_MEMO_FK" Association="PayReceivModel.Store.PYM_BIL_APPLIED_MEMO_FK">
+            <End Role="BILLS" EntitySet="BILLS" />
+            <End Role="PAYMENTS" EntitySet="PAYMENTS" />
+          </AssociationSet>
+          <AssociationSet Name="PYM_BIL_FK" Association="PayReceivModel.Store.PYM_BIL_FK">
+            <End Role="BILLS" EntitySet="BILLS" />
+            <End Role="PAYMENTS" EntitySet="PAYMENTS" />
+          </AssociationSet>
+          <AssociationSet Name="PYM_BNK_ACC_FK" Association="PayReceivModel.Store.PYM_BNK_ACC_FK">
+            <End Role="BANK_ACCOUNTS" EntitySet="BANK_ACCOUNTS" />
+            <End Role="PAYMENTS" EntitySet="PAYMENTS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="ACCOUNTS">
+          <Key>
+            <PropertyRef Name="ACC_ID" />
+          </Key>
+          <Property Name="ACC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ACC_TYP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ACC_NUM" Type="varchar2" Nullable="false" MaxLength="15" />
+          <Property Name="NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="EFF_DATE" Type="date" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="BANK_ACCOUNTS">
+          <Key>
+            <PropertyRef Name="BNK_ACC_ID" />
+          </Key>
+          <Property Name="BNK_ACC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="BNK_ACC_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="BNK_ACC_NUM" Type="varchar2" MaxLength="40" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="BILL_DETAILS">
+          <Key>
+            <PropertyRef Name="BIL_DET_ID" />
+          </Key>
+          <Property Name="BIL_DET_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ACC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="BIL_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="LINE_NUM" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ITEM_CODE" Type="varchar2" MaxLength="10" />
+          <Property Name="ITEM_DESCRIPTION" Type="varchar2" MaxLength="80" />
+          <Property Name="QTY" Type="number" Nullable="false" Precision="12" Scale="4" />
+          <Property Name="PRICE" Type="number" Nullable="false" Precision="12" Scale="4" />
+          <Property Name="MEMO" Type="varchar2" MaxLength="80" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="BILLS">
+          <Key>
+            <PropertyRef Name="BIL_ID" />
+          </Key>
+          <Property Name="BIL_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="INV_NUM" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="BIL_TYPE" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="DATE_BILLED" Type="date" Nullable="false" />
+          <Property Name="DATE_DUE" Type="date" Nullable="false" />
+          <Property Name="PO_NUM" Type="varchar2" MaxLength="10" />
+          <Property Name="MEMO" Type="varchar2" MaxLength="40" />
+          <Property Name="ACC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="MEMO_TYPE" Type="varchar2" MaxLength="1" />
+          <Property Name="GL_DATE" Type="date" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ECS_INTERFACE_ERRORS">
+          <Key>
+            <PropertyRef Name="ERROR_CODE" />
+          </Key>
+          <Property Name="ERROR_CODE" Type="varchar2" Nullable="false" MaxLength="5" />
+          <Property Name="ERR_MSG" Type="varchar2" Nullable="false" MaxLength="80" />
+        </EntityType>
+        <EntityType Name="PARTIES">
+          <Key>
+            <PropertyRef Name="PTY_ID" />
+          </Key>
+          <Property Name="PTY_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PARTY_NUM" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="NAME_F" Type="varchar2" MaxLength="20" />
+          <Property Name="NAME_MI" Type="varchar2" MaxLength="1" />
+          <Property Name="CITY" Type="varchar2" MaxLength="15" />
+          <Property Name="ADDRESS" Type="varchar2" MaxLength="40" />
+          <Property Name="STATE" Type="varchar2" MaxLength="2" />
+          <Property Name="ZIP" Type="varchar2" MaxLength="5" />
+          <Property Name="ZIP_EXT" Type="varchar2" MaxLength="4" />
+          <Property Name="BIRTH_DATE" Type="date" />
+          <Property Name="PHONE_1" Type="varchar2" MaxLength="20" />
+          <Property Name="PHONE_2" Type="varchar2" MaxLength="20" />
+          <Property Name="PHONE_3" Type="varchar2" MaxLength="20" />
+          <Property Name="FAX" Type="varchar2" MaxLength="20" />
+          <Property Name="E_M" Type="varchar2" MaxLength="50" />
+          <Property Name="WEB" Type="varchar2" MaxLength="100" />
+          <Property Name="MEMO" Type="varchar2" MaxLength="80" />
+          <Property Name="GENDER" Type="varchar2" MaxLength="1" />
+          <Property Name="TITLE" Type="varchar2" MaxLength="10" />
+          <Property Name="ACC_ID" Type="number" Precision="10" />
+          <Property Name="SEND_1099_FLAG" Type="varchar2" MaxLength="1" />
+          <Property Name="ADDRESS_2" Type="varchar2" MaxLength="40" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="ADMITTED_FLAG" Type="varchar2" MaxLength="1" />
+          <Property Name="ACA_CLASS_ID" Type="number" Precision="10" />
+          <Property Name="GRD_YR_ID" Type="number" Precision="10" />
+          <Property Name="PARTY_ID_2" Type="varchar2" MaxLength="10" />
+          <Property Name="MIDDLE_NAME" Type="varchar2" MaxLength="20" />
+          <Property Name="PREFERRED_NAME" Type="varchar2" MaxLength="20" />
+          <Property Name="HONORIFIC" Type="varchar2" MaxLength="12" />
+          <Property Name="OTHER_NAME_1" Type="varchar2" MaxLength="20" />
+          <Property Name="OTHER_NAME_2" Type="varchar2" MaxLength="20" />
+          <Property Name="CK1" Type="varchar2" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="PAYMENTS">
+          <Key>
+            <PropertyRef Name="PYM_ID" />
+          </Key>
+          <Property Name="PYM_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="BIL_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PYM_NUM" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PYM_TYPE" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PYM_DATE" Type="date" Nullable="false" />
+          <Property Name="AMOUNT" Type="number" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="CKR_ID" Type="number" Precision="10" />
+          <Property Name="DOC_NUM" Type="number" Precision="6" />
+          <Property Name="MEDIUM" Type="varchar2" MaxLength="2" />
+          <Property Name="PO_NUM" Type="varchar2" MaxLength="10" />
+          <Property Name="MEMO" Type="varchar2" MaxLength="40" />
+          <Property Name="BNK_ACC_ID" Type="number" Precision="10" />
+          <Property Name="BIL_ID_APPLIED_MEMO" Type="number" Precision="10" />
+          <Property Name="RCP_ID" Type="number" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <Association Name="BIL_ACC_FK">
+          <End Role="ACCOUNTS" Type="PayReceivModel.Store.ACCOUNTS" Multiplicity="1" />
+          <End Role="BILLS" Type="PayReceivModel.Store.BILLS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCOUNTS">
+              <PropertyRef Name="ACC_ID" />
+            </Principal>
+            <Dependent Role="BILLS">
+              <PropertyRef Name="ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="BIL_DET_ACC_FK">
+          <End Role="ACCOUNTS" Type="PayReceivModel.Store.ACCOUNTS" Multiplicity="1" />
+          <End Role="BILL_DETAILS" Type="PayReceivModel.Store.BILL_DETAILS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCOUNTS">
+              <PropertyRef Name="ACC_ID" />
+            </Principal>
+            <Dependent Role="BILL_DETAILS">
+              <PropertyRef Name="ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="BIL_DET_BIL_FK">
+          <End Role="BILLS" Type="PayReceivModel.Store.BILLS" Multiplicity="1" />
+          <End Role="BILL_DETAILS" Type="PayReceivModel.Store.BILL_DETAILS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BILLS">
+              <PropertyRef Name="BIL_ID" />
+            </Principal>
+            <Dependent Role="BILL_DETAILS">
+              <PropertyRef Name="BIL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="BIL_PTY_FK">
+          <End Role="PARTIES" Type="PayReceivModel.Store.PARTIES" Multiplicity="1" />
+          <End Role="BILLS" Type="PayReceivModel.Store.BILLS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="BILLS">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PTY_ACC_FK">
+          <End Role="ACCOUNTS" Type="PayReceivModel.Store.ACCOUNTS" Multiplicity="0..1" />
+          <End Role="PARTIES" Type="PayReceivModel.Store.PARTIES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCOUNTS">
+              <PropertyRef Name="ACC_ID" />
+            </Principal>
+            <Dependent Role="PARTIES">
+              <PropertyRef Name="ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PYM_BIL_APPLIED_MEMO_FK">
+          <End Role="BILLS" Type="PayReceivModel.Store.BILLS" Multiplicity="0..1" />
+          <End Role="PAYMENTS" Type="PayReceivModel.Store.PAYMENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BILLS">
+              <PropertyRef Name="BIL_ID" />
+            </Principal>
+            <Dependent Role="PAYMENTS">
+              <PropertyRef Name="BIL_ID_APPLIED_MEMO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PYM_BIL_FK">
+          <End Role="BILLS" Type="PayReceivModel.Store.BILLS" Multiplicity="1" />
+          <End Role="PAYMENTS" Type="PayReceivModel.Store.PAYMENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BILLS">
+              <PropertyRef Name="BIL_ID" />
+            </Principal>
+            <Dependent Role="PAYMENTS">
+              <PropertyRef Name="BIL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PYM_BNK_ACC_FK">
+          <End Role="BANK_ACCOUNTS" Type="PayReceivModel.Store.BANK_ACCOUNTS" Multiplicity="0..1" />
+          <End Role="PAYMENTS" Type="PayReceivModel.Store.PAYMENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BANK_ACCOUNTS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Principal>
+            <Dependent Role="PAYMENTS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="PayReceivModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="PayReceiv" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="ACCOUNTS" EntityType="PayReceivModel.ACCOUNT" />
+          <EntitySet Name="BANK_ACCOUNTS" EntityType="PayReceivModel.BANK_ACCOUNTS" />
+          <EntitySet Name="BILL_DETAILS" EntityType="PayReceivModel.BILL_DETAILS" />
+          <EntitySet Name="BILLS" EntityType="PayReceivModel.BILL" />
+          <EntitySet Name="ECS_INTERFACE_ERRORS" EntityType="PayReceivModel.ECS_INTERFACE_ERRORS" />
+          <EntitySet Name="PARTIES" EntityType="PayReceivModel.PARTy" />
+          <EntitySet Name="PAYMENTS" EntityType="PayReceivModel.PAYMENT" />
+          <AssociationSet Name="BIL_ACC_FK" Association="PayReceivModel.BIL_ACC_FK">
+            <End Role="ACCOUNTS" EntitySet="ACCOUNTS" />
+            <End Role="BILLS" EntitySet="BILLS" />
+          </AssociationSet>
+          <AssociationSet Name="BIL_DET_ACC_FK" Association="PayReceivModel.BIL_DET_ACC_FK">
+            <End Role="ACCOUNTS" EntitySet="ACCOUNTS" />
+            <End Role="BILL_DETAILS" EntitySet="BILL_DETAILS" />
+          </AssociationSet>
+          <AssociationSet Name="PTY_ACC_FK" Association="PayReceivModel.PTY_ACC_FK">
+            <End Role="ACCOUNTS" EntitySet="ACCOUNTS" />
+            <End Role="PARTIES" EntitySet="PARTIES" />
+          </AssociationSet>
+          <AssociationSet Name="PYM_BNK_ACC_FK" Association="PayReceivModel.PYM_BNK_ACC_FK">
+            <End Role="BANK_ACCOUNTS" EntitySet="BANK_ACCOUNTS" />
+            <End Role="PAYMENTS" EntitySet="PAYMENTS" />
+          </AssociationSet>
+          <AssociationSet Name="BIL_DET_BIL_FK" Association="PayReceivModel.BIL_DET_BIL_FK">
+            <End Role="BILLS" EntitySet="BILLS" />
+            <End Role="BILL_DETAILS" EntitySet="BILL_DETAILS" />
+          </AssociationSet>
+          <AssociationSet Name="BIL_PTY_FK" Association="PayReceivModel.BIL_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="BILLS" EntitySet="BILLS" />
+          </AssociationSet>
+          <AssociationSet Name="PYM_BIL_APPLIED_MEMO_FK" Association="PayReceivModel.PYM_BIL_APPLIED_MEMO_FK">
+            <End Role="BILLS" EntitySet="BILLS" />
+            <End Role="PAYMENTS" EntitySet="PAYMENTS" />
+          </AssociationSet>
+          <AssociationSet Name="PYM_BIL_FK" Association="PayReceivModel.PYM_BIL_FK">
+            <End Role="BILLS" EntitySet="BILLS" />
+            <End Role="PAYMENTS" EntitySet="PAYMENTS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="ACCOUNT">
+          <Key>
+            <PropertyRef Name="ACC_ID" />
+          </Key>
+          <Property Name="ACC_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ACC_TYP_ID" Type="Int32" Nullable="false" />
+          <Property Name="ACC_NUM" Type="String" Nullable="false" MaxLength="15" Unicode="false" FixedLength="false" />
+          <Property Name="NAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="EFF_DATE" Type="DateTime" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="BILLS" Relationship="PayReceivModel.BIL_ACC_FK" FromRole="ACCOUNTS" ToRole="BILLS" />
+          <NavigationProperty Name="BILL_DETAILS" Relationship="PayReceivModel.BIL_DET_ACC_FK" FromRole="ACCOUNTS" ToRole="BILL_DETAILS" />
+          <NavigationProperty Name="PARTIES" Relationship="PayReceivModel.PTY_ACC_FK" FromRole="ACCOUNTS" ToRole="PARTIES" />
+        </EntityType>
+        <EntityType Name="BANK_ACCOUNTS">
+          <Key>
+            <PropertyRef Name="BNK_ACC_ID" />
+          </Key>
+          <Property Name="BNK_ACC_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BNK_ACC_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="BNK_ACC_NUM" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="PAYMENTS" Relationship="PayReceivModel.PYM_BNK_ACC_FK" FromRole="BANK_ACCOUNTS" ToRole="PAYMENTS" />
+        </EntityType>
+        <EntityType Name="BILL_DETAILS">
+          <Key>
+            <PropertyRef Name="BIL_DET_ID" />
+          </Key>
+          <Property Name="BIL_DET_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ACC_ID" Type="Int32" Nullable="false" />
+          <Property Name="BIL_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="LINE_NUM" Type="Int32" Nullable="false" />
+          <Property Name="ITEM_CODE" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="ITEM_DESCRIPTION" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <Property Name="QTY" Type="Decimal" Nullable="false" Precision="12" Scale="4" />
+          <Property Name="PRICE" Type="Decimal" Nullable="false" Precision="12" Scale="4" />
+          <Property Name="MEMO" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="ACCOUNT" Relationship="PayReceivModel.BIL_DET_ACC_FK" FromRole="BILL_DETAILS" ToRole="ACCOUNTS" />
+          <NavigationProperty Name="BILL" Relationship="PayReceivModel.BIL_DET_BIL_FK" FromRole="BILL_DETAILS" ToRole="BILLS" />
+        </EntityType>
+        <EntityType Name="BILL">
+          <Key>
+            <PropertyRef Name="BIL_ID" />
+          </Key>
+          <Property Name="BIL_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_ID" Type="Int32" Nullable="false" />
+          <Property Name="INV_NUM" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="BIL_TYPE" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="DATE_BILLED" Type="DateTime" Nullable="false" />
+          <Property Name="DATE_DUE" Type="DateTime" Nullable="false" />
+          <Property Name="PO_NUM" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="MEMO" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="ACC_ID" Type="Int32" Nullable="false" />
+          <Property Name="MEMO_TYPE" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="GL_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="ACCOUNT" Relationship="PayReceivModel.BIL_ACC_FK" FromRole="BILLS" ToRole="ACCOUNTS" />
+          <NavigationProperty Name="BILL_DETAILS" Relationship="PayReceivModel.BIL_DET_BIL_FK" FromRole="BILLS" ToRole="BILL_DETAILS" />
+          <NavigationProperty Name="PARTy" Relationship="PayReceivModel.BIL_PTY_FK" FromRole="BILLS" ToRole="PARTIES" />
+          <NavigationProperty Name="PAYMENTS" Relationship="PayReceivModel.PYM_BIL_APPLIED_MEMO_FK" FromRole="BILLS" ToRole="PAYMENTS" />
+          <NavigationProperty Name="PAYMENTS1" Relationship="PayReceivModel.PYM_BIL_FK" FromRole="BILLS" ToRole="PAYMENTS" />
+        </EntityType>
+        <EntityType Name="ECS_INTERFACE_ERRORS">
+          <Key>
+            <PropertyRef Name="ERROR_CODE" />
+          </Key>
+          <Property Name="ERROR_CODE" Type="String" Nullable="false" MaxLength="5" Unicode="false" FixedLength="false" />
+          <Property Name="ERR_MSG" Type="String" Nullable="false" MaxLength="80" Unicode="false" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="PARTy">
+          <Key>
+            <PropertyRef Name="PTY_ID" />
+          </Key>
+          <Property Name="PTY_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PARTY_NUM" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="NAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="NAME_F" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="NAME_MI" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="CITY" Type="String" MaxLength="15" Unicode="false" FixedLength="false" />
+          <Property Name="ADDRESS" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="STATE" Type="String" MaxLength="2" Unicode="false" FixedLength="false" />
+          <Property Name="ZIP" Type="String" MaxLength="5" Unicode="false" FixedLength="false" />
+          <Property Name="ZIP_EXT" Type="String" MaxLength="4" Unicode="false" FixedLength="false" />
+          <Property Name="BIRTH_DATE" Type="DateTime" />
+          <Property Name="PHONE_1" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="PHONE_2" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="PHONE_3" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="FAX" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="E_M" Type="String" MaxLength="50" Unicode="false" FixedLength="false" />
+          <Property Name="WEB" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="MEMO" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <Property Name="GENDER" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="TITLE" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="ACC_ID" Type="Int32" />
+          <Property Name="SEND_1099_FLAG" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ADDRESS_2" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="ADMITTED_FLAG" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ACA_CLASS_ID" Type="Int32" />
+          <Property Name="GRD_YR_ID" Type="Int32" />
+          <Property Name="PARTY_ID_2" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="MIDDLE_NAME" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="PREFERRED_NAME" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="HONORIFIC" Type="String" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="OTHER_NAME_1" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="OTHER_NAME_2" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="CK1" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="ACCOUNT" Relationship="PayReceivModel.PTY_ACC_FK" FromRole="PARTIES" ToRole="ACCOUNTS" />
+          <NavigationProperty Name="BILLS" Relationship="PayReceivModel.BIL_PTY_FK" FromRole="PARTIES" ToRole="BILLS" />
+        </EntityType>
+        <EntityType Name="PAYMENT">
+          <Key>
+            <PropertyRef Name="PYM_ID" />
+          </Key>
+          <Property Name="PYM_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BIL_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PYM_NUM" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PYM_TYPE" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PYM_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="AMOUNT" Type="Decimal" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="CKR_ID" Type="Int32" />
+          <Property Name="DOC_NUM" Type="Int32" />
+          <Property Name="MEDIUM" Type="String" MaxLength="2" Unicode="false" FixedLength="false" />
+          <Property Name="PO_NUM" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="MEMO" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="BNK_ACC_ID" Type="Int32" />
+          <Property Name="BIL_ID_APPLIED_MEMO" Type="Int32" />
+          <Property Name="RCP_ID" Type="Int32" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="BANK_ACCOUNTS" Relationship="PayReceivModel.PYM_BNK_ACC_FK" FromRole="PAYMENTS" ToRole="BANK_ACCOUNTS" />
+          <NavigationProperty Name="BILL" Relationship="PayReceivModel.PYM_BIL_APPLIED_MEMO_FK" FromRole="PAYMENTS" ToRole="BILLS" />
+          <NavigationProperty Name="BILL1" Relationship="PayReceivModel.PYM_BIL_FK" FromRole="PAYMENTS" ToRole="BILLS" />
+        </EntityType>
+        <Association Name="BIL_ACC_FK">
+          <End Role="ACCOUNTS" Type="PayReceivModel.ACCOUNT" Multiplicity="1" />
+          <End Role="BILLS" Type="PayReceivModel.BILL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCOUNTS">
+              <PropertyRef Name="ACC_ID" />
+            </Principal>
+            <Dependent Role="BILLS">
+              <PropertyRef Name="ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="BIL_DET_ACC_FK">
+          <End Role="ACCOUNTS" Type="PayReceivModel.ACCOUNT" Multiplicity="1" />
+          <End Role="BILL_DETAILS" Type="PayReceivModel.BILL_DETAILS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCOUNTS">
+              <PropertyRef Name="ACC_ID" />
+            </Principal>
+            <Dependent Role="BILL_DETAILS">
+              <PropertyRef Name="ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PTY_ACC_FK">
+          <End Role="ACCOUNTS" Type="PayReceivModel.ACCOUNT" Multiplicity="0..1" />
+          <End Role="PARTIES" Type="PayReceivModel.PARTy" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCOUNTS">
+              <PropertyRef Name="ACC_ID" />
+            </Principal>
+            <Dependent Role="PARTIES">
+              <PropertyRef Name="ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PYM_BNK_ACC_FK">
+          <End Role="BANK_ACCOUNTS" Type="PayReceivModel.BANK_ACCOUNTS" Multiplicity="0..1" />
+          <End Role="PAYMENTS" Type="PayReceivModel.PAYMENT" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BANK_ACCOUNTS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Principal>
+            <Dependent Role="PAYMENTS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="BIL_DET_BIL_FK">
+          <End Role="BILLS" Type="PayReceivModel.BILL" Multiplicity="1" />
+          <End Role="BILL_DETAILS" Type="PayReceivModel.BILL_DETAILS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BILLS">
+              <PropertyRef Name="BIL_ID" />
+            </Principal>
+            <Dependent Role="BILL_DETAILS">
+              <PropertyRef Name="BIL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="BIL_PTY_FK">
+          <End Role="PARTIES" Type="PayReceivModel.PARTy" Multiplicity="1" />
+          <End Role="BILLS" Type="PayReceivModel.BILL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="BILLS">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PYM_BIL_APPLIED_MEMO_FK">
+          <End Role="BILLS" Type="PayReceivModel.BILL" Multiplicity="0..1" />
+          <End Role="PAYMENTS" Type="PayReceivModel.PAYMENT" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BILLS">
+              <PropertyRef Name="BIL_ID" />
+            </Principal>
+            <Dependent Role="PAYMENTS">
+              <PropertyRef Name="BIL_ID_APPLIED_MEMO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PYM_BIL_FK">
+          <End Role="BILLS" Type="PayReceivModel.BILL" Multiplicity="1" />
+          <End Role="PAYMENTS" Type="PayReceivModel.PAYMENT" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BILLS">
+              <PropertyRef Name="BIL_ID" />
+            </Principal>
+            <Dependent Role="PAYMENTS">
+              <PropertyRef Name="BIL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="PayReceivModelStoreContainer" CdmEntityContainer="PayReceiv">
+          <EntitySetMapping Name="ACCOUNTS">
+            <EntityTypeMapping TypeName="PayReceivModel.ACCOUNT">
+              <MappingFragment StoreEntitySet="ACCOUNTS">
+                <ScalarProperty Name="ACC_ID" ColumnName="ACC_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="ACC_TYP_ID" ColumnName="ACC_TYP_ID" />
+                <ScalarProperty Name="ACC_NUM" ColumnName="ACC_NUM" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="EFF_DATE" ColumnName="EFF_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BANK_ACCOUNTS">
+            <EntityTypeMapping TypeName="PayReceivModel.BANK_ACCOUNTS">
+              <MappingFragment StoreEntitySet="BANK_ACCOUNTS">
+                <ScalarProperty Name="BNK_ACC_ID" ColumnName="BNK_ACC_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="BNK_ACC_CODE" ColumnName="BNK_ACC_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="BNK_ACC_NUM" ColumnName="BNK_ACC_NUM" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BILL_DETAILS">
+            <EntityTypeMapping TypeName="PayReceivModel.BILL_DETAILS">
+              <MappingFragment StoreEntitySet="BILL_DETAILS">
+                <ScalarProperty Name="BIL_DET_ID" ColumnName="BIL_DET_ID" />
+                <ScalarProperty Name="ACC_ID" ColumnName="ACC_ID" />
+                <ScalarProperty Name="BIL_ID" ColumnName="BIL_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="LINE_NUM" ColumnName="LINE_NUM" />
+                <ScalarProperty Name="ITEM_CODE" ColumnName="ITEM_CODE" />
+                <ScalarProperty Name="ITEM_DESCRIPTION" ColumnName="ITEM_DESCRIPTION" />
+                <ScalarProperty Name="QTY" ColumnName="QTY" />
+                <ScalarProperty Name="PRICE" ColumnName="PRICE" />
+                <ScalarProperty Name="MEMO" ColumnName="MEMO" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BILLS">
+            <EntityTypeMapping TypeName="PayReceivModel.BILL">
+              <MappingFragment StoreEntitySet="BILLS">
+                <ScalarProperty Name="BIL_ID" ColumnName="BIL_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="INV_NUM" ColumnName="INV_NUM" />
+                <ScalarProperty Name="BIL_TYPE" ColumnName="BIL_TYPE" />
+                <ScalarProperty Name="DATE_BILLED" ColumnName="DATE_BILLED" />
+                <ScalarProperty Name="DATE_DUE" ColumnName="DATE_DUE" />
+                <ScalarProperty Name="PO_NUM" ColumnName="PO_NUM" />
+                <ScalarProperty Name="MEMO" ColumnName="MEMO" />
+                <ScalarProperty Name="ACC_ID" ColumnName="ACC_ID" />
+                <ScalarProperty Name="MEMO_TYPE" ColumnName="MEMO_TYPE" />
+                <ScalarProperty Name="GL_DATE" ColumnName="GL_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ECS_INTERFACE_ERRORS">
+            <EntityTypeMapping TypeName="PayReceivModel.ECS_INTERFACE_ERRORS">
+              <MappingFragment StoreEntitySet="ECS_INTERFACE_ERRORS">
+                <ScalarProperty Name="ERROR_CODE" ColumnName="ERROR_CODE" />
+                <ScalarProperty Name="ERR_MSG" ColumnName="ERR_MSG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PARTIES">
+            <EntityTypeMapping TypeName="PayReceivModel.PARTy">
+              <MappingFragment StoreEntitySet="PARTIES">
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PARTY_NUM" ColumnName="PARTY_NUM" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="NAME_F" ColumnName="NAME_F" />
+                <ScalarProperty Name="NAME_MI" ColumnName="NAME_MI" />
+                <ScalarProperty Name="CITY" ColumnName="CITY" />
+                <ScalarProperty Name="ADDRESS" ColumnName="ADDRESS" />
+                <ScalarProperty Name="STATE" ColumnName="STATE" />
+                <ScalarProperty Name="ZIP" ColumnName="ZIP" />
+                <ScalarProperty Name="ZIP_EXT" ColumnName="ZIP_EXT" />
+                <ScalarProperty Name="BIRTH_DATE" ColumnName="BIRTH_DATE" />
+                <ScalarProperty Name="PHONE_1" ColumnName="PHONE_1" />
+                <ScalarProperty Name="PHONE_2" ColumnName="PHONE_2" />
+                <ScalarProperty Name="PHONE_3" ColumnName="PHONE_3" />
+                <ScalarProperty Name="FAX" ColumnName="FAX" />
+                <ScalarProperty Name="E_M" ColumnName="E_M" />
+                <ScalarProperty Name="WEB" ColumnName="WEB" />
+                <ScalarProperty Name="MEMO" ColumnName="MEMO" />
+                <ScalarProperty Name="GENDER" ColumnName="GENDER" />
+                <ScalarProperty Name="TITLE" ColumnName="TITLE" />
+                <ScalarProperty Name="ACC_ID" ColumnName="ACC_ID" />
+                <ScalarProperty Name="SEND_1099_FLAG" ColumnName="SEND_1099_FLAG" />
+                <ScalarProperty Name="ADDRESS_2" ColumnName="ADDRESS_2" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="ADMITTED_FLAG" ColumnName="ADMITTED_FLAG" />
+                <ScalarProperty Name="ACA_CLASS_ID" ColumnName="ACA_CLASS_ID" />
+                <ScalarProperty Name="GRD_YR_ID" ColumnName="GRD_YR_ID" />
+                <ScalarProperty Name="PARTY_ID_2" ColumnName="PARTY_ID_2" />
+                <ScalarProperty Name="MIDDLE_NAME" ColumnName="MIDDLE_NAME" />
+                <ScalarProperty Name="PREFERRED_NAME" ColumnName="PREFERRED_NAME" />
+                <ScalarProperty Name="HONORIFIC" ColumnName="HONORIFIC" />
+                <ScalarProperty Name="OTHER_NAME_1" ColumnName="OTHER_NAME_1" />
+                <ScalarProperty Name="OTHER_NAME_2" ColumnName="OTHER_NAME_2" />
+                <ScalarProperty Name="CK1" ColumnName="CK1" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PAYMENTS">
+            <EntityTypeMapping TypeName="PayReceivModel.PAYMENT">
+              <MappingFragment StoreEntitySet="PAYMENTS">
+                <ScalarProperty Name="PYM_ID" ColumnName="PYM_ID" />
+                <ScalarProperty Name="BIL_ID" ColumnName="BIL_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PYM_NUM" ColumnName="PYM_NUM" />
+                <ScalarProperty Name="PYM_TYPE" ColumnName="PYM_TYPE" />
+                <ScalarProperty Name="PYM_DATE" ColumnName="PYM_DATE" />
+                <ScalarProperty Name="AMOUNT" ColumnName="AMOUNT" />
+                <ScalarProperty Name="CKR_ID" ColumnName="CKR_ID" />
+                <ScalarProperty Name="DOC_NUM" ColumnName="DOC_NUM" />
+                <ScalarProperty Name="MEDIUM" ColumnName="MEDIUM" />
+                <ScalarProperty Name="PO_NUM" ColumnName="PO_NUM" />
+                <ScalarProperty Name="MEMO" ColumnName="MEMO" />
+                <ScalarProperty Name="BNK_ACC_ID" ColumnName="BNK_ACC_ID" />
+                <ScalarProperty Name="BIL_ID_APPLIED_MEMO" ColumnName="BIL_ID_APPLIED_MEMO" />
+                <ScalarProperty Name="RCP_ID" ColumnName="RCP_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="False" />
+        <DesignerProperty Name="EnablePluralization" Value="True" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="PayReceiv">
+        <EntityTypeShape EntityType="PayReceivModel.ACCOUNT" Width="1.5" PointX="0.75" PointY="9.875" Height="3.5186979166666674" IsExpanded="true" />
+        <EntityTypeShape EntityType="PayReceivModel.BANK_ACCOUNTS" Width="1.5" PointX="8.25" PointY="17.25" Height="2.9417936197916674" IsExpanded="true" />
+        <EntityTypeShape EntityType="PayReceivModel.BILL_DETAILS" Width="1.5" PointX="7.5" PointY="12" Height="4.0956022135416674" IsExpanded="true" />
+        <EntityTypeShape EntityType="PayReceivModel.BILL" Width="1.5" PointX="5.25" PointY="13.25" Height="5.0571093749999978" IsExpanded="true" />
+        <EntityTypeShape EntityType="PayReceivModel.ECS_INTERFACE_ERRORS" Width="1.5" PointX="0.75" PointY="0.75" Height="1.4033821614583317" IsExpanded="true" />
+        <EntityTypeShape EntityType="PayReceivModel.PARTy" Width="1.5" PointX="3" PointY="13" Height="8.7108365885416674" IsExpanded="true" />
+        <EntityTypeShape EntityType="PayReceivModel.PAYMENT" Width="1.5" PointX="10.5" PointY="13.125" Height="5.2494108072916674" IsExpanded="true" />
+        <AssociationConnector Association="PayReceivModel.BIL_ACC_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="11.40625" />
+          <ConnectorPoint PointX="6" PointY="11.40625" />
+          <ConnectorPoint PointX="6" PointY="13.25" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayReceivModel.BIL_DET_ACC_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="12.46875" />
+          <ConnectorPoint PointX="5.916666666666667" PointY="12.46875" />
+          <ConnectorPoint PointX="6.083333333333333" PointY="12.46875" />
+          <ConnectorPoint PointX="7.5" PointY="12.46875" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayReceivModel.PTY_ACC_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="13.196848958333334" />
+          <ConnectorPoint PointX="3" PointY="13.196848958333334" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayReceivModel.PYM_BNK_ACC_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="9.75" PointY="17.812205403645834" />
+          <ConnectorPoint PointX="10.5" PointY="17.812205403645834" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayReceivModel.BIL_DET_BIL_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="6.75" PointY="14.672801106770834" />
+          <ConnectorPoint PointX="7.5" PointY="14.672801106770834" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayReceivModel.BIL_PTY_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="4.5" PointY="15.778554687499998" />
+          <ConnectorPoint PointX="5.25" PointY="15.778554687499998" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayReceivModel.PYM_BIL_APPLIED_MEMO_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="6.75" PointY="16.672801106770834" />
+          <ConnectorPoint PointX="10.5" PointY="16.672801106770834" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayReceivModel.PYM_BIL_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="6.75" PointY="16.352951660156251" />
+          <ConnectorPoint PointX="10.5" PointY="16.352951660156251" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

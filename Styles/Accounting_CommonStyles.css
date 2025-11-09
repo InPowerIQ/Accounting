@@ -1,0 +1,46 @@
+﻿  
+div.RadGrid .rgSelectedRow
+{
+   background-color: rgb(151, 184, 232) !important;
+}
+
+.RadGrid_WebBlue .rgMasterTable .rgSelectedCell, .RadGrid_WebBlue .rgSelectedRow
+
+{
+    background-color: rgb(151, 184, 232)  !important;
+    background: rgb(151, 184, 232) !important;
+}
+
+div.RadGrid .rgBatchCurrent
+{
+    vertical-align: top !important;     
+}
+
+[id$='Frozen'] {
+  overflow:scroll !important;  
+}
+
+body
+{
+    background-color: #ffffff !important;
+}
+
+[class$='riDisabled'] 
+{
+    color: #000000 !important;             
+}
+
+ .RadComboBox_WebBlue .rcbDisabled
+{     
+    opacity: 1 !important;         
+}
+
+.RadWindow ul   /* Added by Karthik on 05-02-2017 for Radwindow tabstrip alignment issue on chrome 58.0.302 version */
+{
+    float:left !important;
+}
+
+.RadWindow .rwControlButtons
+{
+    float:right !important;
+}

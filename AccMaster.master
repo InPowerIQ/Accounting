@@ -1,0 +1,383 @@
+﻿<%@ Master Language="VB" AutoEventWireup="false" CodeFile="AccMaster.master.vb" Inherits="AccMaster" %>
+
+<%@ Register TagPrefix="telerik" Namespace="Telerik.Web.UI" Assembly="Telerik.Web.UI" %>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head runat="server">
+    <title>OrchestrateHR Accounting</title>
+    <link href="~/Styles/Acc_StyleSheet.css" rel="stylesheet" type="text/css" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server">
+    </asp:ContentPlaceHolder>
+    <style type="text/css">
+        input::-ms-clear, input::-ms-reveal {
+            display: none;
+        }
+
+        .InfoStyle {
+            vertical-align: top !important;
+            font-weight: normal !important;
+            color: blue !important;
+        }
+    </style>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <telerik:RadScriptManager ID="rsmAccMaster" runat="server" EnablePageMethods="true">
+            <Scripts>
+                <asp:ScriptReference Assembly="Telerik.Web.UI" Name="Telerik.Web.UI.Common.Core.js"></asp:ScriptReference>
+                <asp:ScriptReference Assembly="Telerik.Web.UI" Name="Telerik.Web.UI.Common.jQuery.js"></asp:ScriptReference>
+                <asp:ScriptReference Assembly="Telerik.Web.UI" Name="Telerik.Web.UI.Common.jQueryInclude.js"></asp:ScriptReference>
+            </Scripts>
+        </telerik:RadScriptManager>
+        <telerik:RadAjaxManagerProxy ID="rampAccMaster" runat="server">
+        </telerik:RadAjaxManagerProxy>
+        <div class="page">
+            <div class="header">
+                <table width="100%" cellpadding="0" cellspacing="0">
+                    <tr>
+                        <td style="width: 30%">
+                            <div style="height: 21px; background-color: #4b6c9e; padding-left: 10px">
+                                <asp:Label ID="lblHead" runat="server" Text="ECS Accounting" Style="font-size: 16px; white-space: nowrap"
+                                    ForeColor="White" Font-Bold="true" SkinID="none"></asp:Label>
+                            </div>
+                        </td>
+                        <td style="width: 30%">
+                            <div style="height: 21px; background-color: #4b6c9e; padding-left: 10px">
+                                <asp:Label ID="lblOrganization" runat="server" Style="font-size: 16px; white-space: nowrap"
+                                    ForeColor="White" Font-Bold="true" SkinID="none"></asp:Label>
+                            </div>
+                        </td>
+                        <td align="right" style="padding-right: 5px; width: 70%">
+                            <telerik:RadComboBox ID="rcbUserName" runat="server" MarkFirstMatch="True" AutoPostBack="true"
+                                Width="35%" OnClientDropDownOpening="rcbUserName_OnClientDropDownOpening" NoWrap="true"
+                                Style="z-index: 21474836400">
+                                <Items>
+                                    <telerik:RadComboBoxItem runat="server" Text="Change Password" Value="ChangePassword" />
+                                    <telerik:RadComboBoxItem runat="server" Text="Logout" Value="Logout" />
+                                </Items>
+                            </telerik:RadComboBox>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div id="contentDiv" runat="server" class="main" style="margin-left: 2px; padding-left: 0px;">
+                <asp:ContentPlaceHolder ID="MainContent" runat="server">
+                </asp:ContentPlaceHolder>
+            </div>
+        </div>
+        <telerik:RadScriptBlock ID="rsbAcc" runat="server">
+            <script type="text/javascript">
+
+                // To hide the caps lock ON warning in textbox
+                if (document.msCapsLockWarningOff == false) {
+                    document.msCapsLockWarningOff = true;
+                }
+
+                window.onload = function () {
+                    var screenHeight, screenWidth;
+                    if (typeof (window.innerWidth) == 'number') {
+                        //Non-IE                  
+                        screenHeight = window.innerHeight;
+                    } else if (document.documentElement && (document.documentElement.clientWidth || document.documentElement.clientHeight)) {
+                        //IE 6+ in 'standards compliant mode'                   
+                        screenHeight = document.documentElement.clientHeight;
+                    } else if (document.body && (document.body.clientWidth || document.body.clientHeight)) {
+                        //IE 4 compatible                  
+                        screenHeight = document.body.clientHeight;
+                    }
+
+                    document.getElementById("<% =contentDiv.ClientID %>").style.height = screenHeight - 40 + "px";
+                }
+
+                function rcbUserName_OnClientDropDownOpening(sender, args) {
+                    sender.get_items().getItem(0).set_visible(false);
+                }
+
+                // To restrict using enter key            
+                function rtb_OnKeyPress(sender, args) {
+                    if (args.get_domEvent() != null) {
+                        // when the keybord event is Enter key event             
+                        if (args._keyCode == 13) {
+                            document.getElementById("<%= rtbNewPassword.ClientID%>").type = 'password';
+                            document.getElementById('<%=imgShowEyeNp.ClientID %>').src = "Picture/ShowPwd.png";
+                            document.getElementById("<%= rtbConfirmPassword.ClientID%>").type = 'password';
+                            document.getElementById('<%=imgShowEyeCnp.ClientID %>').src = "Picture/ShowPwd.png";
+                            $find("<%= rbChangePassword.ClientID %>").click();
+                            args.set_cancel(true);
+                        }
+                    }
+
+                    var label = "Caps lock is on";
+                    var shifton = false;
+                    var evtobj = window.event ? event : args;
+                    if (evtobj.shiftKey) {
+                        shifton = evtobj.shiftKey;
+                    }
+                    if ((args.get_keyCode() >= 97 && args.get_keyCode() <= 122 && shifton) || (args.get_keyCode() >= 65 && args.get_keyCode() <= 90 && !shifton)) {
+                        document.getElementById("<%= trCapsLock.ClientID%>").style.display = "";
+                        document.getElementById("<%= lblCapsLock.ClientID%>").innerHTML = label;
+                        document.getElementById("<%= lblErrMsg.ClientID%>").innerHTML = "";
+                        document.getElementById("<%= vsValidate.ClientID%>").innerHTML = "";
+                    }
+                    else {
+                        document.getElementById("<%= trCapsLock.ClientID%>").style.display = "none";
+                        document.getElementById("<%= lblCapsLock.ClientID%>").innerHTML = "";
+                    }
+                }
+
+                //clear new password text box and confirm password text box
+                function clear(sender, args) {
+                    $find('<%= rtbNewPassword.ClientID %>').clear();
+                    $find('<%= rtbConfirmPassword.ClientID %>').clear();
+                    //clear error message from label
+                    document.getElementById("<%= trHideCapsLock.ClientID%>").style.display = "";
+                    document.getElementById("<%= lblErrMsg.ClientID%>").innerHTML = "";
+                    document.getElementById("<%= trCapsLock.ClientID%>").style.display = "none";                    
+                    document.getElementById("<%= vsValidate.ClientID%>").innerHTML = "";
+                    sender.set_autoPostBack(false);
+                }
+
+                // Poorna K added on 03-20-2020 ---------------start-------------------
+
+                function imgShowEyeNp_Click(sender, args) {
+                    var ReplaceImg;
+                    if (sender.src.match("ShowPwd")) {
+                        document.getElementById("<%= rtbNewPassword.ClientID%>").type = 'text';
+                        ReplaceImg = "Picture/HidePwd.png";
+                        sender.src = ReplaceImg;
+                        sender.title = "To Hide Password";
+                    }
+                    else {
+                        document.getElementById("<%= rtbNewPassword.ClientID%>").type = 'password';
+                        ReplaceImg = "Picture/ShowPwd.png";
+                        sender.src = ReplaceImg;
+                        sender.title = "To Show Password";
+                    }
+                    return false;
+                }
+
+                function imgShowEyeCnp_Click(sender, args) {
+                    var ReplaceImg;
+                    if (sender.src.match("ShowPwd")) {
+                        document.getElementById("<%= rtbConfirmPassword.ClientID%>").type = 'text';
+                        ReplaceImg = "Picture/HidePwd.png";
+                        sender.src = ReplaceImg;
+                        sender.title = "To Hide Password";
+                    }
+                    else {
+                        document.getElementById("<%= rtbConfirmPassword.ClientID%>").type = 'password';
+                        ReplaceImg = "Picture/ShowPwd.png";
+                        sender.src = ReplaceImg;
+                        sender.title = "To Show Password";
+                    }
+                    return false;
+                }
+
+                function rtbNewPassword_OnKeyUp(sender, args) {
+                    var rtbNewPassword = $find("<%= rtbNewPassword.ClientID%>").get_textBoxValue();
+                    if (rtbNewPassword == "") {
+                        document.getElementById("<%= rtbNewPassword.ClientID%>").type = 'password';
+                        document.getElementById('<%= imgShowEyeNp.ClientID %>').src = "Picture/ShowPwd.png";
+                        document.getElementById("<%= tdShowEyeNp.ClientID%>").style.display = "none";
+                        document.getElementById("<%= tdHide.ClientID%>").style.display = "";
+                    }
+                    else {
+                        document.getElementById("<%= tdShowEyeNp.ClientID%>").style.display = "";
+                        document.getElementById("<%= tdHide.ClientID%>").style.display = "none";
+                    }
+                }
+
+                function rtbConfirmPassword_OnKeyUp(sender, args) {
+                    var rtbConfirmPassword = $find('<%= rtbConfirmPassword.ClientID %>').get_textBoxValue();
+                    if (rtbConfirmPassword == "") {
+                        document.getElementById("<%= rtbConfirmPassword.ClientID%>").type = 'password';
+                        document.getElementById('<%= imgShowEyeCnp.ClientID %>').src = "Picture/ShowPwd.png";
+                        document.getElementById("<%= tdShowEyeCnp.ClientID%>").style.display = "none";
+                        document.getElementById("<%= tdConfirmHideEye.ClientID%>").style.display = "";
+                    }
+                    else {
+                        document.getElementById("<%= tdShowEyeCnp.ClientID%>").style.display = "";
+                        document.getElementById("<%= tdConfirmHideEye.ClientID%>").style.display = "none";
+                    }
+                }
+
+                function rbChangePassword_OnClientClicking(sender, args) {                    
+                    if (!Page_ClientValidate("vgChangePassword")) {
+                        args.set_cancel(true);
+                        document.getElementById("<%= trHideCapsLock.ClientID%>").style.display = "";
+                        document.getElementById("<%= trCapsLock.ClientID%>").style.display = "none";
+                        document.getElementById("<%= lblErrMsg.ClientID%>").innerHTML = "";
+                        return false;
+                    }
+                    document.getElementById("<%= rtbNewPassword.ClientID%>").type = 'password';
+                    document.getElementById('<%= imgShowEyeNp.ClientID %>').src = "Picture/ShowPwd.png";
+                    document.getElementById("<%= rtbConfirmPassword.ClientID%>").type = 'password';
+                    document.getElementById('<%= imgShowEyeCnp.ClientID %>').src = "Picture/ShowPwd.png";
+                }
+
+            </script>
+        </telerik:RadScriptBlock>
+        <telerik:RadWindow ID="rwChangePassword" runat="server" DestroyOnClose="True" Height="370px"
+            Modal="true" KeepInScreenBounds="true" Width="580px" ShowContentDuringLoad="false"
+            ReloadOnShow="false" EnableShadow="true" Behaviors="Move" Title="Change Password"
+            VisibleOnPageLoad="false" IconUrl="~/Picture/ORCHRfaviconOld.ico" VisibleStatusbar="False">
+            <ContentTemplate>
+                <div>
+                    <table id="tableResetPassword" runat="server" width="100%" cellpadding="3" cellspacing="3">
+                        <tr>
+                            <td colspan="3" align="center">
+                                <table>
+                                    <tr>
+                                        <td width="150px" align="left">
+                                            <asp:Label ID="lblUserName" runat="server" Text="User Name"></asp:Label>
+                                        </td>
+                                        <td width="200px" align="left">
+                                            <asp:Label ID="lblUsrName" runat="server" SkinID="NoBold"></asp:Label>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td align="left">
+                                            <asp:Label ID="lblNewPassword" runat="server" Text="New Password"></asp:Label>
+                                        </td>
+                                        <td align="left">
+                                            <telerik:RadTextBox ID="rtbNewPassword" runat="server" Width="190px" TextMode="Password" AutoCompleteType="Disabled" autocomplete="off"
+                                                MaxLength="30" ClientEvents-OnKeyPress="rtb_OnKeyPress" onkeyup="rtbNewPassword_OnKeyUp(this,event)" oncopy="return false"
+                                                onpaste="return false" oncut="return false">
+                                            </telerik:RadTextBox>
+                                            <asp:Label ID="lblNewPwMandate" runat="server" Text="*" ForeColor="red"></asp:Label>
+                                            <asp:RequiredFieldValidator ID="rfvNewPassword" runat="server" ControlToValidate="rtbNewPassword"
+                                                Display="None" ValidationGroup="vgChangePassword" ErrorMessage="Please enter New Password"
+                                                ForeColor="red"></asp:RequiredFieldValidator>
+                                            <asp:RegularExpressionValidator ID="regExpValNewPwd" Display="None" runat="server"
+                                                ControlToValidate="rtbNewPassword" ForeColor="Red" ValidationExpression="[^'@]*"
+                                                ValidationGroup="vgChangePassword" ErrorMessage="Password does not meet requirements."></asp:RegularExpressionValidator>
+                                        </td>
+                                        <td id="tdHide" runat="server">
+                                            <asp:Label ID="lblHide" runat="server" Text="" Width="25px" Height="28px"></asp:Label>
+                                        </td>
+                                        <td id="tdShowEyeNp" valign="top" align="left" runat="server">
+                                            <asp:ImageButton ID="imgShowEyeNp" runat="server" Height="25px" ImageUrl="~/Picture/ShowPwd.png" Style="cursor: pointer;"
+                                                OnClientClick="return imgShowEyeNp_Click(this);" />
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td align="left">
+                                            <asp:Label ID="lblConfirmPassword" runat="server" Text="Confirm Password"></asp:Label>
+                                        </td>
+                                        <td align="left">
+                                            <telerik:RadTextBox ID="rtbConfirmPassword" runat="server" Width="190px" TextMode="Password" AutoCompleteType="Disabled" autocomplete="off"
+                                                MaxLength="30" ClientEvents-OnKeyPress="rtb_OnKeyPress" onkeyup="rtbConfirmPassword_OnKeyUp(this,event)" oncopy="return false"
+                                                onpaste="return false" oncut="return false">
+                                            </telerik:RadTextBox>
+                                            <asp:Label ID="lblConPwMandate" runat="server" Text="*" ForeColor="red"></asp:Label>
+                                            <asp:RequiredFieldValidator ID="rfvConfirmPassword" runat="server" ControlToValidate="rtbConfirmPassword"
+                                                ValidationGroup="vgChangePassword" ErrorMessage="Please enter Confirm Password"
+                                                ForeColor="red" Display="None"></asp:RequiredFieldValidator>
+                                            <br />
+                                            <asp:CompareValidator ID="cvPassword" runat="server" ControlToValidate="rtbConfirmPassword"
+                                                ControlToCompare="rtbNewPassword" ErrorMessage="New Password and Confirm Password must be same"
+                                                Display="None" ValidationGroup="vgChangePassword" ForeColor="red"></asp:CompareValidator>
+                                        </td>
+                                        <td id="tdConfirmHideEye" runat="server">
+                                            <asp:Label ID="lblConfirmHide" runat="server" Text="" Width="25px" Height="28px"></asp:Label>
+                                        </td>
+                                        <td id="tdShowEyeCnp" valign="top" align="left" runat="server">
+                                            <asp:ImageButton ID="imgShowEyeCnp" runat="server" Height="25px" ImageUrl="~/Picture/ShowPwd.png" Style="cursor: pointer;"
+                                                OnClientClick="return imgShowEyeCnp_Click(this);" />
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="3" align="center">
+                                <telerik:RadButton ID="rbChangePassword" runat="server" Text="Change Password" Width="125px"
+                                    ValidationGroup="vgChangePassword" OnClientClicking="rbChangePassword_OnClientClicking">
+                                </telerik:RadButton>
+                                &nbsp;&nbsp;
+                            <telerik:RadButton ID="rbClose" runat="server" Text="Close" Width="125px">
+                            </telerik:RadButton>
+                            </td>
+                        </tr>
+                        <tr align="center">
+                            <td colspan="5">
+                                <table>
+                                    <tr id="trCapsLock" runat="server" style="display: none;">
+                                        <td id="tdImgCapsLock" runat="server" align="center">
+                                            <asp:ImageButton ID="imgCapsLock" runat="server" Width="18px" Height="18px" ImageUrl="~/Picture/warning_red.png" OnClientClick="return false;" />
+                                        </td>
+                                        <td colspan="2" style="vertical-align: middle;">
+                                            <asp:Label ID="lblCapsLock" runat="server" ForeColor="Red"></asp:Label>
+                                        </td>
+                                    </tr>
+                                    <tr id="trHideCapsLock" runat="server">
+                                        <td>
+                                            <asp:Label ID="lblErrMsg" runat="server" ForeColor="Red" SkinID="None" BackColor="White"
+                                                Font-Names="Verdana" Font-Size="8pt"></asp:Label>
+                                            <asp:ValidationSummary ID="vsValidate" runat="server" ValidationGroup="vgChangePassword"
+                                                DisplayMode="List" ForeColor="Red" BackColor="White" Font-Names="Verdana" Font-Size="8pt" />
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                        <tr align="center">
+                            <td colspan="3">
+                                <fieldset>
+                                    <table>
+                                        <tr>
+                                            <td valign="top">
+                                                <asp:ImageButton ID="imgPwdLenInfo" runat="server" ImageUrl="~/Picture/Information.png" Style="cursor: pointer;" OnClientClick="return false;" />
+                                            </td>
+                                            <td>
+                                                <asp:Label ID="lblPwdLenInfo" runat="server" Text="The Password should be minimum 9 characters and maximum 30 characters."
+                                                    CssClass="InfoStyle"></asp:Label>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td valign="top">
+                                                <asp:ImageButton ID="imgPwdInfo" runat="server" ImageUrl="~/Picture/Information.png" Style="cursor: pointer;" OnClientClick="return false;" />
+                                            </td>
+                                            <td>
+                                                <asp:Label ID="lblPwdInfo" runat="server" Text="The Password must contain two uppercase, two lowercase, two numeric and two special characters."
+                                                    CssClass="InfoStyle"></asp:Label>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <asp:ImageButton ID="imgSpclCharInfo" runat="server" ImageUrl="~/Picture/Information.png" Style="cursor: pointer;" OnClientClick="return false;" />
+                                            </td>
+                                            <td>
+                                                <asp:Label ID="lblSpclCharInfo" runat="server" Text="Allowed special characters `~!#$%^&*()_-+={}[]\/<>,.?:|(space)"
+                                                    CssClass="InfoStyle"></asp:Label>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </fieldset>
+                            </td>
+                        </tr>
+                    </table>
+                    <table id="tblRedirect" runat="server" width="100%" visible="false" style="height: 160px;">
+                        <tr>
+                            <td valign="middle" align="center">
+                                <table>
+                                    <tr>
+                                        <td valign="top" align="center">
+                                            <asp:Label ID="lblSussMsg" runat="server" ForeColor="Blue" SkinID="None"></asp:Label>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td align="center">
+                                            <asp:LinkButton ID="lnkLogin" runat="server" ForeColor="Blue" Text="Login Page" Visible="false"></asp:LinkButton>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </ContentTemplate>
+        </telerik:RadWindow>
+    </form>
+</body>
+</html>

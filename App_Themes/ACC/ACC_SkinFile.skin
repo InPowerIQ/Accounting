@@ -1,0 +1,74 @@
+<%--
+Default skin template. The following skins are provided as examples only.
+
+1. Named control skin. The SkinId should be uniquely defined because
+   duplicate SkinId's per control type are not allowed in the same theme.
+
+<asp:GridView runat="server" SkinId="gridviewSkin" BackColor="White" >
+   <AlternatingRowStyle BackColor="Blue" />
+</asp:GridView>
+
+2. Default skin. The SkinId is not defined. Only one default 
+   control skin per control type is allowed in the same theme.
+
+<asp:Image runat="server" ImageUrl="~/images/image1.jpg" />
+--%>
+
+<asp:Label Font-Name="segoe ui" fore-color="black"  Font-Size="12px" Font-Weight="500" Font-Bold="True" runat="server" style="vertical-align: middle" />
+<asp:Label SkinID="NoBold"          Font-Name="segoe ui" Font-Size="12px" Font-Weight="500" Font-Bold="False" runat="server" style="vertical-align: middle" />
+<asp:Label SkinID="Contantlabel"    Font-Name="segoe ui" Font-Size="12px"    Font-Weight="500"   Font-Bold="True"  ForeColor="#0000ff"   runat="server" style="vertical-align: middle" />
+<asp:Label SkinID="clserror"        Font-Name="segoe ui" Font-Size="9pt"   Font-Bold="True"  ForeColor="#ff0000"     runat="server" style="vertical-align: middle"  />
+<asp:linkbutton Font-Name="segoe ui" Font-size="12px" runat="server" />
+<asp:linkbutton SkinID="lnktxt"     Font-Name="segoe ui" Font-Size="12px"    Font-Weight="500"   Font-Bold="False"    runat="server" />
+
+<asp:RadioButton SkinID="rdoBold" Font-Name="segoe ui" Font-Size="12px" Font-Weight="500" Font-Bold="True" runat="server" />
+
+<asp:RadioButtonList skinID="rdolBold" fore-color="black" Font-Name="segoe ui" Font-Size="9pt" Font-Weight="500" runat="server" style="vertical-align: middle" />
+
+<asp:Button Font-Name="segoe ui" Font-Size="12px" Font-Weight="500" Font-Bold="True" BorderColor="Black" 
+BackColor="#F5F5DC" BorderStyle="Outset" BorderWidth="1px" runat="server" />
+<asp:Button SkinID="btnSolid" Font-Name="segoe ui" Font-Size="12px" Font-Weight="500" Font-Bold="True" BorderColor="Black" BackColor="#F5F5DC"  BorderWidth="1px" runat="server" />
+
+<asp:DropDownList  Font-Name="segoe ui" Font-Size="12px" Font-Weight="500" Font-Bold="false" runat="server" />
+<asp:CheckBox Font-Name="segoe ui" Font-Size="12px" Font-Weight="500" Font-Bold="True" runat="server" />
+
+<asp:GridView Font-Name="segoe ui" BackColor="#E3EAEB" Font-Size="9pt" Font-Weight="500" Font-Bold="False" runat="server" Cellpadding=5 GridLines="Vertical" >
+ <AlternatingRowStyle BackColor="White"/>
+  <HeaderStyle BackColor="#17375D" Font-Bold="True" ForeColor="White"/>
+  <PagerStyle BackColor="#E3EAEB" ForeColor="Black"/>
+  </asp:GridView>
+
+<asp:GridView SkinID="SmallSizegv" Font-Name="segoe ui" BackColor="#E3EAEB" Font-Size="11pt" Font-Bold="False" runat="server" Cellpadding=3 GridLines="Vertical" >
+ <AlternatingRowStyle BackColor="White"/>
+  <RowStyle Height="14px" />
+  <HeaderStyle BackColor="#17375D" Font-Bold="True" ForeColor="White"/>
+  <PagerStyle BackColor="#E3EAEB" ForeColor="Black"/>
+  </asp:GridView>
+
+<asp:GridView Font-Name="segoe ui" SkinID="ParChildgv" BackColor="#E3EAEB" Font-Size="9pt" Font-Weight="500" Font-Bold="False" runat="server" Cellpadding=5 GridLines="Both" >
+ <AlternatingRowStyle BackColor="White"/>
+  <HeaderStyle BackColor="#17375D" Font-Bold="True" ForeColor="White"/>
+  <PagerStyle BackColor="#E3EAEB" ForeColor="Black"/>
+  </asp:GridView>
+
+<asp:DetailsView Font-Name="segoe ui"  Font-Size="12px" Font-Weight="500" Font-Bold="False" runat="server" Cellpadding=5 GridLines="Both" >
+    <HeaderStyle BackColor="#17375D" Font-Bold="True" ForeColor="White"/>
+    <FieldHeaderStyle Font-Bold="True" />
+</asp:DetailsView>
+<asp:GridView SkinID="NoDesign" Font-Name="segoe ui" Font-Size="12px" Font-Weight="500" Font-Bold="False" runat="server" Cellpadding=5 GridLines="Both" >
+</asp:GridView>
+
+<asp:HyperLink Font-Name="segoe ui" fore-color="Blue"  Font-Size="12px" Font-Weight="500" Font-Bold="True" runat="server" />
+<asp:TextBox Font-Name="segoe ui" Font-Size="12px" Font-Weight="500" Font-Bold="False" runat="server" />
+
+<asp:CheckBox SkinID="chkNoBold" Font-Name="segoe ui" Font-Size="12px" Font-Weight="500" Font-Bold="False" runat="server" />
+
+<asp:RadioButton SkinID="rdoNoBold" Font-Name="segoe ui" Font-Size="12px" Font-Weight="500" Font-Bold="False" runat="server" />
+
+<asp:RequiredFieldValidator Font-Names="Verdana" Font-Size="8pt" ForeColor="Red" runat="server"></asp:RequiredFieldValidator>
+
+<asp:CompareValidator Font-Names="Verdana" Font-Size="8pt" ForeColor="Red" runat="server"></asp:CompareValidator>
+
+<asp:Menu Font-Name="segoe ui" runat="server" />
+
+<telerik:RadGrid AlternatingItemStyle-BackColor="#E0E0E0" runat="server" ></telerik:RadGrid>

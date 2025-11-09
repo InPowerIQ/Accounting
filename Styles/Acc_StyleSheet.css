@@ -1,0 +1,212 @@
+﻿/* DEFAULTS
+----------------------------------------------------------*/
+
+body
+{
+    background: #b6b7bc;
+    font-size: .80em;
+    font-family: "Helvetica Neue" , "Lucida Grande" , "Segoe UI" , Arial, Helvetica, Verdana, sans-serif;
+    margin: 0px;
+    padding: 0px;
+    color: #696969;
+}
+
+
+/* PRIMARY LAYOUT ELEMENTS   
+----------------------------------------------------------*/
+
+.page
+{
+    width: 99%;
+    background-color: #fff;
+    margin: 5px 5px 5px 5px;
+    border: 1px solid #496077;
+}
+
+.header
+{
+    position: relative;
+    margin: 0px;
+    padding: 0px;
+    background: #4b6c9e;
+    width: 100%;
+}
+
+.header h1
+{
+    font-weight: 600;
+    margin: 0px;
+    padding: 0px 0px 0px 20px;
+    color: #f9f9f9;
+    border: none;
+    line-height: 2em;
+    font-size: 2em;
+}
+
+.main
+{
+    padding: 0px 1px;
+}
+
+
+/* FORM ELEMENTS   
+----------------------------------------------------------*/
+
+fieldset
+{
+    margin: 1em 0px;
+    padding: 1em;
+    border-color: #33cc33;
+    border-style: solid;
+}
+
+fieldset p
+{
+    margin: 2px 12px 10px 10px;
+}
+
+fieldset.login label, fieldset.register label, fieldset.changePassword label
+{
+    display: block;
+}
+
+fieldset label.inline
+{
+    display: inline;
+}
+
+legend
+{
+    font-size: 1.1em;
+    font-weight: 600;
+    padding: 2px 4px 8px 4px;
+}
+
+
+div.accountInfo
+{
+    width: 42%;
+}
+
+/* MISC  
+----------------------------------------------------------*/
+
+.title
+{
+    display: block;
+    float: left;
+    text-align: left;
+    width: auto;
+}
+
+.loginDisplay
+{
+    font-size: 1.1em;
+    display: block;
+    text-align: right;
+    padding: 10px;
+    color: White;
+}
+
+
+.failureNotification
+{
+    font-size: 1.2em;
+    color: Red;
+}
+
+.submitButton
+{
+    text-align: right;
+    padding-right: 10px;
+}
+
+
+.restrictionZone
+{
+    position: absolute;
+    width: 99%;
+    top: 56px;
+}
+
+.menuZone
+{
+    width: 98%;
+    height: 30px;
+}
+
+.taskbar
+{
+    position: absolute;
+    display: block;
+    width: 1500px;
+    height: 22px;
+    float: right;
+}
+
+div.RadTabStrip .rtsLevel
+{
+    width: auto;
+}
+
+.MenuItem
+{
+    background-color: Gray;
+    height: 1px;
+    border: none;
+}
+
+
+
+/** Customize the site map (bread crumb) */
+
+.qsf-demo-canvas .breadcrumb .RadSiteMap
+{
+    border-left: 140px solid #ffa800;
+}
+
+
+
+.qsf-demo-canvas .breadcrumb ul.rsmFlow
+{
+    padding-bottom: 0;
+}
+
+
+
+.qsf-demo-canvas .breadcrumb .rsmOneLevel li.rsmItem, .qsf-demo-canvas .breadcrumb .rsmOneLevel .rsmItem a.rsmLink
+{
+    color: #333;
+}
+
+
+
+.qsf-demo-canvas .breadcrumb .rsmOneLevel .rsmItem a.rsmLink:hover
+{
+    color: #555;
+    text-decoration: underline;
+    background: none;
+}
+
+.clsError
+{
+    font-size: 10px;
+    color: #ff0000;
+    font-style: italic;
+    font-family: "segoe ui" , Verdana, Arial, Helvetica, sans-serif;
+}
+
+.RadWindow .rwTable
+{
+    width: 99%;
+}
+
+div.RadGrid .rgSelectedRow
+{
+    background-color: rgb(151, 184, 232) !important;
+}
+
+.rmSlide
+{
+    z-index: 1200000000 !important;
+}

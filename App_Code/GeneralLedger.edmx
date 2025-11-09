@@ -1,0 +1,604 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="GLedger.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="11.2" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="GLedgerStoreContainer">
+          <EntitySet Name="ACCOUNTS" EntityType="GLedger.Store.ACCOUNTS" store:Type="Tables" Schema="ACC4" />
+          <EntitySet Name="BANK_ACCOUNTS" EntityType="GLedger.Store.BANK_ACCOUNTS" store:Type="Tables" Schema="ACC4" />
+          <EntitySet Name="CHK_REGS" EntityType="GLedger.Store.CHK_REGS" store:Type="Tables" Schema="ACC4" />
+          <EntitySet Name="GLS" EntityType="GLedger.Store.GLS" store:Type="Tables" Schema="ACC4" />
+          <EntitySet Name="PARTIES" EntityType="GLedger.Store.PARTIES" store:Type="Tables" Schema="ACC4" />
+          <AssociationSet Name="CKR_BNK_ACC_FK" Association="GLedger.Store.CKR_BNK_ACC_FK">
+            <End Role="BANK_ACCOUNTS" EntitySet="BANK_ACCOUNTS" />
+            <End Role="CHK_REGS" EntitySet="CHK_REGS" />
+          </AssociationSet>
+          <AssociationSet Name="CKR_PTY_FK" Association="GLedger.Store.CKR_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="CHK_REGS" EntitySet="CHK_REGS" />
+          </AssociationSet>
+          <AssociationSet Name="GL_ACC_FK" Association="GLedger.Store.GL_ACC_FK">
+            <End Role="ACCOUNTS" EntitySet="ACCOUNTS" />
+            <End Role="GLS" EntitySet="GLS" />
+          </AssociationSet>
+          <AssociationSet Name="GL_CKR_FK" Association="GLedger.Store.GL_CKR_FK">
+            <End Role="CHK_REGS" EntitySet="CHK_REGS" />
+            <End Role="GLS" EntitySet="GLS" />
+          </AssociationSet>
+          <AssociationSet Name="PTY_ACC_FK" Association="GLedger.Store.PTY_ACC_FK">
+            <End Role="ACCOUNTS" EntitySet="ACCOUNTS" />
+            <End Role="PARTIES" EntitySet="PARTIES" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="ACCOUNTS">
+          <Key>
+            <PropertyRef Name="ACC_ID" />
+          </Key>
+          <Property Name="ACC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ACC_TYP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ACC_NUM" Type="varchar2" Nullable="false" MaxLength="15" />
+          <Property Name="NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="EFF_DATE" Type="date" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="BANK_ACCOUNTS">
+          <Key>
+            <PropertyRef Name="BNK_ACC_ID" />
+          </Key>
+          <Property Name="BNK_ACC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="BNK_ACC_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="BNK_ACC_NUM" Type="varchar2" MaxLength="40" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CHK_REGS">
+          <Key>
+            <PropertyRef Name="CKR_ID" />
+          </Key>
+          <Property Name="CKR_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CKR_TYPE" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="CKR_DATE" Type="date" Nullable="false" />
+          <Property Name="PTY_ID" Type="number" Precision="10" />
+          <Property Name="DOC_NUM" Type="number" Precision="6" />
+          <Property Name="AMOUNT_CHK" Type="number" Precision="12" Scale="2" />
+          <Property Name="AMOUNT_DEP" Type="number" Precision="12" Scale="2" />
+          <Property Name="MEMO" Type="varchar2" MaxLength="40" />
+          <Property Name="CKR_BATCH" Type="number" Precision="10" />
+          <Property Name="BNK_ACC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="RCNCL_ID" Type="number" Precision="10" />
+          <Property Name="GL_DATE" Type="date" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="GLS">
+          <Key>
+            <PropertyRef Name="GL_ID" />
+          </Key>
+          <Property Name="GL_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ACC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="GL_TYPE" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="GL_DATE" Type="date" Nullable="false" />
+          <Property Name="CKR_ID" Type="number" Precision="10" />
+          <Property Name="ALT_ACCNT" Type="varchar2" MaxLength="10" />
+          <Property Name="AMOUNT_DB" Type="number" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="AMOUNT_CR" Type="number" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="MEMO" Type="varchar2" MaxLength="40" />
+          <Property Name="BIL_DET_ID" Type="number" Precision="10" />
+          <Property Name="RCP_ID" Type="number" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PARTIES">
+          <Key>
+            <PropertyRef Name="PTY_ID" />
+          </Key>
+          <Property Name="PTY_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PARTY_NUM" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="NAME_F" Type="varchar2" MaxLength="20" />
+          <Property Name="NAME_MI" Type="varchar2" MaxLength="1" />
+          <Property Name="CITY" Type="varchar2" MaxLength="15" />
+          <Property Name="ADDRESS" Type="varchar2" MaxLength="40" />
+          <Property Name="STATE" Type="varchar2" MaxLength="2" />
+          <Property Name="ZIP" Type="varchar2" MaxLength="5" />
+          <Property Name="ZIP_EXT" Type="varchar2" MaxLength="4" />
+          <Property Name="BIRTH_DATE" Type="date" />
+          <Property Name="PHONE_1" Type="varchar2" MaxLength="20" />
+          <Property Name="PHONE_2" Type="varchar2" MaxLength="20" />
+          <Property Name="PHONE_3" Type="varchar2" MaxLength="20" />
+          <Property Name="FAX" Type="varchar2" MaxLength="20" />
+          <Property Name="E_M" Type="varchar2" MaxLength="50" />
+          <Property Name="WEB" Type="varchar2" MaxLength="100" />
+          <Property Name="MEMO" Type="varchar2" MaxLength="80" />
+          <Property Name="GENDER" Type="varchar2" MaxLength="1" />
+          <Property Name="TITLE" Type="varchar2" MaxLength="10" />
+          <Property Name="ACC_ID" Type="number" Precision="10" />
+          <Property Name="SEND_1099_FLAG" Type="varchar2" MaxLength="1" />
+          <Property Name="ADDRESS_2" Type="varchar2" MaxLength="40" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="ADMITTED_FLAG" Type="varchar2" MaxLength="1" />
+          <Property Name="ACA_CLASS_ID" Type="number" Precision="10" />
+          <Property Name="GRD_YR_ID" Type="number" Precision="10" />
+          <Property Name="PARTY_ID_2" Type="varchar2" MaxLength="10" />
+          <Property Name="MIDDLE_NAME" Type="varchar2" MaxLength="20" />
+          <Property Name="PREFERRED_NAME" Type="varchar2" MaxLength="20" />
+          <Property Name="HONORIFIC" Type="varchar2" MaxLength="12" />
+          <Property Name="OTHER_NAME_1" Type="varchar2" MaxLength="20" />
+          <Property Name="OTHER_NAME_2" Type="varchar2" MaxLength="20" />
+          <Property Name="CK1" Type="varchar2" MaxLength="1" />
+        </EntityType>
+        <Association Name="CKR_BNK_ACC_FK">
+          <End Role="BANK_ACCOUNTS" Type="GLedger.Store.BANK_ACCOUNTS" Multiplicity="1" />
+          <End Role="CHK_REGS" Type="GLedger.Store.CHK_REGS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BANK_ACCOUNTS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Principal>
+            <Dependent Role="CHK_REGS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CKR_PTY_FK">
+          <End Role="PARTIES" Type="GLedger.Store.PARTIES" Multiplicity="0..1" />
+          <End Role="CHK_REGS" Type="GLedger.Store.CHK_REGS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="CHK_REGS">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="GL_ACC_FK">
+          <End Role="ACCOUNTS" Type="GLedger.Store.ACCOUNTS" Multiplicity="1" />
+          <End Role="GLS" Type="GLedger.Store.GLS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCOUNTS">
+              <PropertyRef Name="ACC_ID" />
+            </Principal>
+            <Dependent Role="GLS">
+              <PropertyRef Name="ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="GL_CKR_FK">
+          <End Role="CHK_REGS" Type="GLedger.Store.CHK_REGS" Multiplicity="0..1" />
+          <End Role="GLS" Type="GLedger.Store.GLS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CHK_REGS">
+              <PropertyRef Name="CKR_ID" />
+            </Principal>
+            <Dependent Role="GLS">
+              <PropertyRef Name="CKR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PTY_ACC_FK">
+          <End Role="ACCOUNTS" Type="GLedger.Store.ACCOUNTS" Multiplicity="0..1" />
+          <End Role="PARTIES" Type="GLedger.Store.PARTIES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCOUNTS">
+              <PropertyRef Name="ACC_ID" />
+            </Principal>
+            <Dependent Role="PARTIES">
+              <PropertyRef Name="ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="GLedger" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="GeneralLedger" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="ACCOUNTS" EntityType="GLedger.ACCOUNT" />
+          <EntitySet Name="BANK_ACCOUNTS" EntityType="GLedger.BANK_ACCOUNTS" />
+          <EntitySet Name="CHK_REGS" EntityType="GLedger.CHK_REGS" />
+          <EntitySet Name="GLS" EntityType="GLedger.GL" />
+          <EntitySet Name="PARTIES" EntityType="GLedger.PARTy" />
+          <AssociationSet Name="GL_ACC_FK" Association="GLedger.GL_ACC_FK">
+            <End Role="ACCOUNTS" EntitySet="ACCOUNTS" />
+            <End Role="GLS" EntitySet="GLS" />
+          </AssociationSet>
+          <AssociationSet Name="PTY_ACC_FK" Association="GLedger.PTY_ACC_FK">
+            <End Role="ACCOUNTS" EntitySet="ACCOUNTS" />
+            <End Role="PARTIES" EntitySet="PARTIES" />
+          </AssociationSet>
+          <AssociationSet Name="CKR_BNK_ACC_FK" Association="GLedger.CKR_BNK_ACC_FK">
+            <End Role="BANK_ACCOUNTS" EntitySet="BANK_ACCOUNTS" />
+            <End Role="CHK_REGS" EntitySet="CHK_REGS" />
+          </AssociationSet>
+          <AssociationSet Name="CKR_PTY_FK" Association="GLedger.CKR_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="CHK_REGS" EntitySet="CHK_REGS" />
+          </AssociationSet>
+          <AssociationSet Name="GL_CKR_FK" Association="GLedger.GL_CKR_FK">
+            <End Role="CHK_REGS" EntitySet="CHK_REGS" />
+            <End Role="GLS" EntitySet="GLS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="ACCOUNT">
+          <Key>
+            <PropertyRef Name="ACC_ID" />
+          </Key>
+          <Property Name="ACC_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ACC_TYP_ID" Type="Int32" Nullable="false" />
+          <Property Name="ACC_NUM" Type="String" Nullable="false" MaxLength="15" Unicode="false" FixedLength="false" />
+          <Property Name="NAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="EFF_DATE" Type="DateTime" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="GLS" Relationship="GLedger.GL_ACC_FK" FromRole="ACCOUNTS" ToRole="GLS" />
+          <NavigationProperty Name="PARTIES" Relationship="GLedger.PTY_ACC_FK" FromRole="ACCOUNTS" ToRole="PARTIES" />
+        </EntityType>
+        <EntityType Name="BANK_ACCOUNTS">
+          <Key>
+            <PropertyRef Name="BNK_ACC_ID" />
+          </Key>
+          <Property Name="BNK_ACC_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BNK_ACC_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="BNK_ACC_NUM" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="CHK_REGS" Relationship="GLedger.CKR_BNK_ACC_FK" FromRole="BANK_ACCOUNTS" ToRole="CHK_REGS" />
+        </EntityType>
+        <EntityType Name="CHK_REGS">
+          <Key>
+            <PropertyRef Name="CKR_ID" />
+          </Key>
+          <Property Name="CKR_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CKR_TYPE" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="CKR_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="PTY_ID" Type="Int32" />
+          <Property Name="DOC_NUM" Type="Int32" />
+          <Property Name="AMOUNT_CHK" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="AMOUNT_DEP" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="MEMO" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="CKR_BATCH" Type="Int32" />
+          <Property Name="BNK_ACC_ID" Type="Int32" Nullable="false" />
+          <Property Name="RCNCL_ID" Type="Int32" />
+          <Property Name="GL_DATE" Type="DateTime" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="BANK_ACCOUNTS" Relationship="GLedger.CKR_BNK_ACC_FK" FromRole="CHK_REGS" ToRole="BANK_ACCOUNTS" />
+          <NavigationProperty Name="PARTy" Relationship="GLedger.CKR_PTY_FK" FromRole="CHK_REGS" ToRole="PARTIES" />
+          <NavigationProperty Name="GLS" Relationship="GLedger.GL_CKR_FK" FromRole="CHK_REGS" ToRole="GLS" />
+        </EntityType>
+        <EntityType Name="GL">
+          <Key>
+            <PropertyRef Name="GL_ID" />
+          </Key>
+          <Property Name="GL_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ACC_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GL_TYPE" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="GL_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="CKR_ID" Type="Int32" />
+          <Property Name="ALT_ACCNT" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="AMOUNT_DB" Type="Decimal" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="AMOUNT_CR" Type="Decimal" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="MEMO" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="BIL_DET_ID" Type="Int32" />
+          <Property Name="RCP_ID" Type="Int32" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="ACCOUNT" Relationship="GLedger.GL_ACC_FK" FromRole="GLS" ToRole="ACCOUNTS" />
+          <NavigationProperty Name="CHK_REGS" Relationship="GLedger.GL_CKR_FK" FromRole="GLS" ToRole="CHK_REGS" />
+        </EntityType>
+        <EntityType Name="PARTy">
+          <Key>
+            <PropertyRef Name="PTY_ID" />
+          </Key>
+          <Property Name="PTY_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PARTY_NUM" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="NAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="NAME_F" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="NAME_MI" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="CITY" Type="String" MaxLength="15" Unicode="false" FixedLength="false" />
+          <Property Name="ADDRESS" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="STATE" Type="String" MaxLength="2" Unicode="false" FixedLength="false" />
+          <Property Name="ZIP" Type="String" MaxLength="5" Unicode="false" FixedLength="false" />
+          <Property Name="ZIP_EXT" Type="String" MaxLength="4" Unicode="false" FixedLength="false" />
+          <Property Name="BIRTH_DATE" Type="DateTime" />
+          <Property Name="PHONE_1" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="PHONE_2" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="PHONE_3" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="FAX" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="E_M" Type="String" MaxLength="50" Unicode="false" FixedLength="false" />
+          <Property Name="WEB" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="MEMO" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <Property Name="GENDER" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="TITLE" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="ACC_ID" Type="Int32" />
+          <Property Name="SEND_1099_FLAG" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ADDRESS_2" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="ADMITTED_FLAG" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ACA_CLASS_ID" Type="Int32" />
+          <Property Name="GRD_YR_ID" Type="Int32" />
+          <Property Name="PARTY_ID_2" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="MIDDLE_NAME" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="PREFERRED_NAME" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="HONORIFIC" Type="String" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="OTHER_NAME_1" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="OTHER_NAME_2" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="CK1" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="ACCOUNT" Relationship="GLedger.PTY_ACC_FK" FromRole="PARTIES" ToRole="ACCOUNTS" />
+          <NavigationProperty Name="CHK_REGS" Relationship="GLedger.CKR_PTY_FK" FromRole="PARTIES" ToRole="CHK_REGS" />
+        </EntityType>
+        <Association Name="GL_ACC_FK">
+          <End Role="ACCOUNTS" Type="GLedger.ACCOUNT" Multiplicity="1" />
+          <End Role="GLS" Type="GLedger.GL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCOUNTS">
+              <PropertyRef Name="ACC_ID" />
+            </Principal>
+            <Dependent Role="GLS">
+              <PropertyRef Name="ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PTY_ACC_FK">
+          <End Role="ACCOUNTS" Type="GLedger.ACCOUNT" Multiplicity="0..1" />
+          <End Role="PARTIES" Type="GLedger.PARTy" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCOUNTS">
+              <PropertyRef Name="ACC_ID" />
+            </Principal>
+            <Dependent Role="PARTIES">
+              <PropertyRef Name="ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CKR_BNK_ACC_FK">
+          <End Role="BANK_ACCOUNTS" Type="GLedger.BANK_ACCOUNTS" Multiplicity="1" />
+          <End Role="CHK_REGS" Type="GLedger.CHK_REGS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BANK_ACCOUNTS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Principal>
+            <Dependent Role="CHK_REGS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CKR_PTY_FK">
+          <End Role="PARTIES" Type="GLedger.PARTy" Multiplicity="0..1" />
+          <End Role="CHK_REGS" Type="GLedger.CHK_REGS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="CHK_REGS">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="GL_CKR_FK">
+          <End Role="CHK_REGS" Type="GLedger.CHK_REGS" Multiplicity="0..1" />
+          <End Role="GLS" Type="GLedger.GL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CHK_REGS">
+              <PropertyRef Name="CKR_ID" />
+            </Principal>
+            <Dependent Role="GLS">
+              <PropertyRef Name="CKR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="GLedgerStoreContainer" CdmEntityContainer="GeneralLedger">
+          <EntitySetMapping Name="ACCOUNTS">
+            <EntityTypeMapping TypeName="GLedger.ACCOUNT">
+              <MappingFragment StoreEntitySet="ACCOUNTS">
+                <ScalarProperty Name="ACC_ID" ColumnName="ACC_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="ACC_TYP_ID" ColumnName="ACC_TYP_ID" />
+                <ScalarProperty Name="ACC_NUM" ColumnName="ACC_NUM" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="EFF_DATE" ColumnName="EFF_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BANK_ACCOUNTS">
+            <EntityTypeMapping TypeName="GLedger.BANK_ACCOUNTS">
+              <MappingFragment StoreEntitySet="BANK_ACCOUNTS">
+                <ScalarProperty Name="BNK_ACC_ID" ColumnName="BNK_ACC_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="BNK_ACC_CODE" ColumnName="BNK_ACC_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="BNK_ACC_NUM" ColumnName="BNK_ACC_NUM" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CHK_REGS">
+            <EntityTypeMapping TypeName="GLedger.CHK_REGS">
+              <MappingFragment StoreEntitySet="CHK_REGS">
+                <ScalarProperty Name="CKR_ID" ColumnName="CKR_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CKR_TYPE" ColumnName="CKR_TYPE" />
+                <ScalarProperty Name="CKR_DATE" ColumnName="CKR_DATE" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="DOC_NUM" ColumnName="DOC_NUM" />
+                <ScalarProperty Name="AMOUNT_CHK" ColumnName="AMOUNT_CHK" />
+                <ScalarProperty Name="AMOUNT_DEP" ColumnName="AMOUNT_DEP" />
+                <ScalarProperty Name="MEMO" ColumnName="MEMO" />
+                <ScalarProperty Name="CKR_BATCH" ColumnName="CKR_BATCH" />
+                <ScalarProperty Name="BNK_ACC_ID" ColumnName="BNK_ACC_ID" />
+                <ScalarProperty Name="RCNCL_ID" ColumnName="RCNCL_ID" />
+                <ScalarProperty Name="GL_DATE" ColumnName="GL_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GLS">
+            <EntityTypeMapping TypeName="GLedger.GL">
+              <MappingFragment StoreEntitySet="GLS">
+                <ScalarProperty Name="GL_ID" ColumnName="GL_ID" />
+                <ScalarProperty Name="ACC_ID" ColumnName="ACC_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="GL_TYPE" ColumnName="GL_TYPE" />
+                <ScalarProperty Name="GL_DATE" ColumnName="GL_DATE" />
+                <ScalarProperty Name="CKR_ID" ColumnName="CKR_ID" />
+                <ScalarProperty Name="ALT_ACCNT" ColumnName="ALT_ACCNT" />
+                <ScalarProperty Name="AMOUNT_DB" ColumnName="AMOUNT_DB" />
+                <ScalarProperty Name="AMOUNT_CR" ColumnName="AMOUNT_CR" />
+                <ScalarProperty Name="MEMO" ColumnName="MEMO" />
+                <ScalarProperty Name="BIL_DET_ID" ColumnName="BIL_DET_ID" />
+                <ScalarProperty Name="RCP_ID" ColumnName="RCP_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PARTIES">
+            <EntityTypeMapping TypeName="GLedger.PARTy">
+              <MappingFragment StoreEntitySet="PARTIES">
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PARTY_NUM" ColumnName="PARTY_NUM" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="NAME_F" ColumnName="NAME_F" />
+                <ScalarProperty Name="NAME_MI" ColumnName="NAME_MI" />
+                <ScalarProperty Name="CITY" ColumnName="CITY" />
+                <ScalarProperty Name="ADDRESS" ColumnName="ADDRESS" />
+                <ScalarProperty Name="STATE" ColumnName="STATE" />
+                <ScalarProperty Name="ZIP" ColumnName="ZIP" />
+                <ScalarProperty Name="ZIP_EXT" ColumnName="ZIP_EXT" />
+                <ScalarProperty Name="BIRTH_DATE" ColumnName="BIRTH_DATE" />
+                <ScalarProperty Name="PHONE_1" ColumnName="PHONE_1" />
+                <ScalarProperty Name="PHONE_2" ColumnName="PHONE_2" />
+                <ScalarProperty Name="PHONE_3" ColumnName="PHONE_3" />
+                <ScalarProperty Name="FAX" ColumnName="FAX" />
+                <ScalarProperty Name="E_M" ColumnName="E_M" />
+                <ScalarProperty Name="WEB" ColumnName="WEB" />
+                <ScalarProperty Name="MEMO" ColumnName="MEMO" />
+                <ScalarProperty Name="GENDER" ColumnName="GENDER" />
+                <ScalarProperty Name="TITLE" ColumnName="TITLE" />
+                <ScalarProperty Name="ACC_ID" ColumnName="ACC_ID" />
+                <ScalarProperty Name="SEND_1099_FLAG" ColumnName="SEND_1099_FLAG" />
+                <ScalarProperty Name="ADDRESS_2" ColumnName="ADDRESS_2" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="ADMITTED_FLAG" ColumnName="ADMITTED_FLAG" />
+                <ScalarProperty Name="ACA_CLASS_ID" ColumnName="ACA_CLASS_ID" />
+                <ScalarProperty Name="GRD_YR_ID" ColumnName="GRD_YR_ID" />
+                <ScalarProperty Name="PARTY_ID_2" ColumnName="PARTY_ID_2" />
+                <ScalarProperty Name="MIDDLE_NAME" ColumnName="MIDDLE_NAME" />
+                <ScalarProperty Name="PREFERRED_NAME" ColumnName="PREFERRED_NAME" />
+                <ScalarProperty Name="HONORIFIC" ColumnName="HONORIFIC" />
+                <ScalarProperty Name="OTHER_NAME_1" ColumnName="OTHER_NAME_1" />
+                <ScalarProperty Name="OTHER_NAME_2" ColumnName="OTHER_NAME_2" />
+                <ScalarProperty Name="CK1" ColumnName="CK1" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="False" />
+        <DesignerProperty Name="EnablePluralization" Value="True" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="GeneralLedger" ZoomLevel="65">
+        <EntityTypeShape EntityType="GLedger.ACCOUNT" Width="1.5" PointX="0.75" PointY="6.875" Height="3.3263964843749996" IsExpanded="true" />
+        <EntityTypeShape EntityType="GLedger.BANK_ACCOUNTS" Width="1.5" PointX="3" PointY="19.25" Height="2.9417936197916674" IsExpanded="true" />
+        <EntityTypeShape EntityType="GLedger.CHK_REGS" Width="1.5" PointX="5.25" PointY="11.25" Height="4.8648079427083317" IsExpanded="true" />
+        <EntityTypeShape EntityType="GLedger.GL" Width="1.5" PointX="3" PointY="3.25" Height="4.480205078125" IsExpanded="true" />
+        <EntityTypeShape EntityType="GLedger.PARTy" Width="1.5" PointX="3" PointY="9.375" Height="8.7108365885416674" IsExpanded="true" />
+        <AssociationConnector Association="GLedger.GL_ACC_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="7.3026025390625" />
+          <ConnectorPoint PointX="3" PointY="7.3026025390625" />
+        </AssociationConnector>
+        <AssociationConnector Association="GLedger.PTY_ACC_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="9.7881982421875" />
+          <ConnectorPoint PointX="3" PointY="9.7881982421875" />
+        </AssociationConnector>
+        <AssociationConnector Association="GLedger.CKR_BNK_ACC_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="4.5" PointY="20.720896809895834" />
+          <ConnectorPoint PointX="6" PointY="20.720896809895834" />
+          <ConnectorPoint PointX="6" PointY="16.114807942708332" />
+        </AssociationConnector>
+        <AssociationConnector Association="GLedger.CKR_PTY_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="4.5" PointY="13.682403971354166" />
+          <ConnectorPoint PointX="5.25" PointY="13.682403971354166" />
+        </AssociationConnector>
+        <AssociationConnector Association="GLedger.GL_CKR_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="6" PointY="11.25" />
+          <ConnectorPoint PointX="6" PointY="5.4901025390625" />
+          <ConnectorPoint PointX="4.5" PointY="5.4901025390625" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>
